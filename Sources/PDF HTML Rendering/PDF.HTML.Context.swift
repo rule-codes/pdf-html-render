@@ -6,7 +6,7 @@ public import Byte
 import Copy_on_Write_Macro
 import Dictionary
 public import Dictionary_Ordered
-import Dictionary_Ordered_Primitive
+import Dictionary_Ordered_Core
 public import HTML_Rendering_Core
 import Hash_Indexed_Primitive
 import Layout

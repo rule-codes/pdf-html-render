@@ -29,7 +29,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/css-html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
         .package(url: "https://github.com/rule-codes/pdf-standard", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
@@ -39,10 +38,6 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/dictionary",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/dictionary-ordered",
             branch: "main"
         ),
         .package(
@@ -105,7 +100,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/point", branch: "main", traits: ["Affine", "Tagged"]),
         .package(url: "https://github.com/rule-codes/predicate", branch: "main", traits: ["Always"]),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main", traits: ["Always", "Byte", "Either", "Map", "Optic", "Pair", "Repetition"]),
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte", "Casing"]),
         .package(url: "https://github.com/rule-codes/time", branch: "main", traits: ["Affine"]),
@@ -123,7 +118,7 @@ let package = Package(
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "ISO 32000", package: "iso-32000"),
                 .product(name: "PDF Standard", package: "pdf-standard"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "W3C CSS Fonts", package: "w3c-css"),
                 .product(name: "W3C CSS Text", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
@@ -134,9 +129,9 @@ let package = Package(
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(
                     name: "Dictionary Ordered",
-                    package: "dictionary-ordered"
+                    package: "dictionary"
                 ),
-                .product(name: "Dictionary Ordered Primitive", package: "dictionary-ordered"),
+                .product(name: "Dictionary Ordered Core", package: "dictionary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Stack", package: "stack"),
                 .product(name: "Property", package: "property"),
@@ -171,7 +166,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .target(name: "PDF HTML Rendering"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .target(name: "PDF HTML Rendering Test Support"),
                 .product(name: "Binary", package: "binary"),
             ],
