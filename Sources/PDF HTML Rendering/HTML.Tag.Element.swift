@@ -78,7 +78,7 @@ extension HTML.Tag.Element {
         switch style {
         case .double:
             let third = width / 3
-            let offsetY = third.retag(Extent.Y<UserSpace>.self)
+            let offsetY = third.retag(Space::Space.Extent.Y<UserSpace>.self)
             let topY = from.y - offsetY
             let bottomY = from.y + offsetY
             context.pdf.emit.line(

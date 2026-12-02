@@ -1699,7 +1699,7 @@ extension PDF.HTML.Context {
         if let tableCtx = context.table {
             cellContentHeight =
                 (context.pdf.layout.box.lly - tableCtx.bounds.lly)
-                .retag(Extent.Y<UserSpace>.self) + tableCtx.cell.padding.height
+                .retag(Space::Space.Extent.Y<UserSpace>.self) + tableCtx.cell.padding.height
         } else {
             cellContentHeight = .init(0)
         }
