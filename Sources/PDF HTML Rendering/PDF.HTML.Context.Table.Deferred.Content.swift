@@ -1,9 +1,9 @@
 import PDF_Rendering
 
-extension PDF.HTML.Context.Table.Deferred {
+extension ISO.`32000`.HTML.Context.Table.Deferred {
 
     public struct Content {
-        let x: PDF.UserSpace.X
-        let width: PDF.UserSpace.Width
+        let x: ISO.`32000`.UserSpace.X
+        let width: ISO.`32000`.UserSpace.Width
     }
 }

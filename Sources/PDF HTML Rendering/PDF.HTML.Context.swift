@@ -21,20 +21,20 @@ import Renderer_Document
 import Storage
 import Store
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     @CoW
     public struct Context {
 
-        public var pdf: PDF.Context
+        public var pdf: ISO.`32000`.Context
 
-        public private(set) var configuration: PDF.HTML.Configuration
+        public private(set) var configuration: ISO.`32000`.HTML.Configuration
 
         public var table: Context.Table?
 
-        public var pendingTableBorderColor: PDF.Color?
+        public var pendingTableBorderColor: ISO.`32000`.Color?
 
-        public var pendingTableBorderWidth: PDF.UserSpace.Size<1>?
+        public var pendingTableBorderWidth: ISO.`32000`.UserSpace.Size<1>?
 
         public var pendingSideBorderTop: Element.Scope.PendingSideBorder?
         public var pendingSideBorderRight: Element.Scope.PendingSideBorder?
@@ -47,13 +47,13 @@ extension PDF.HTML {
 
         public var link: Link = .init()
 
-        public var pendingBottomMargin: PDF.UserSpace.Height = .init(0)
+        public var pendingBottomMargin: ISO.`32000`.UserSpace.Height = .init(0)
 
         public var avoidPageBreakAfter: Bool = false
         public var forcePageBreakAfter: Bool = false
         public var avoidPageBreakInside: Bool = false
 
-        public var speculativeSnapshot: PDF.HTML.Context?
+        public var speculativeSnapshot: ISO.`32000`.HTML.Context?
 
         /// The characters met so far that no built-in encoding holds, once each in order.
         /// The renderer's text callbacks cannot throw, so they are held here and thrown
@@ -76,15 +76,15 @@ extension PDF.HTML {
 
         public var insideTitleBlock: Bool = false
 
-        public var parsedStylesheet: PDF.HTML.CSS.Stylesheet = PDF.HTML.CSS.Stylesheet()
+        public var parsedStylesheet: ISO.`32000`.HTML.CSS.Stylesheet = ISO.`32000`.HTML.CSS.Stylesheet()
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func applyCollapsedMargin(
-        top topMargin: PDF.UserSpace.Height,
-        bottom bottomMargin: PDF.UserSpace.Height
+        top topMargin: ISO.`32000`.UserSpace.Height,
+        bottom bottomMargin: ISO.`32000`.UserSpace.Height
     ) {
 
         if pdf.inline.hasRuns {
@@ -105,10 +105,10 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func withSavedStyleState(
-        _ body: (inout PDF.HTML.Context) -> Void
+        _ body: (inout ISO.`32000`.HTML.Context) -> Void
     ) {
         let snapshot = Style.Snapshot(from: self)
         body(&self)
@@ -116,17 +116,17 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func measureContentHeight(
-        _ render: (inout PDF.HTML.Context) -> Void
-    ) -> PDF.UserSpace.Height {
+        _ render: (inout ISO.`32000`.HTML.Context) -> Void
+    ) -> ISO.`32000`.UserSpace.Height {
         let snapshot = Snapshot(from: pdf)
         let configuration = configuration
         let pendingBottomMargin = pendingBottomMargin
 
         return pdf.measure { measureContext in
-            var tempContext = PDF.HTML.Context(pdf: measureContext, configuration: configuration)
+            var tempContext = ISO.`32000`.HTML.Context(pdf: measureContext, configuration: configuration)
             tempContext.pendingBottomMargin = pendingBottomMargin
             snapshot.restore(to: &tempContext.pdf)
             render(&tempContext)
@@ -136,9 +136,9 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
     public mutating func with<T>(
-        _ keyPath: WritableKeyPath<PDF.HTML.Context, T>,
+        _ keyPath: WritableKeyPath<ISO.`32000`.HTML.Context, T>,
         _ body: (inout T) -> Void
     ) {
         var value = self[keyPath: keyPath]
@@ -147,9 +147,9 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
     public mutating func with<T>(
-        _ keyPath: WritableKeyPath<PDF.HTML.Context, T?>,
+        _ keyPath: WritableKeyPath<ISO.`32000`.HTML.Context, T?>,
         _ body: (inout T) -> Void
     ) {
         guard var value = self[keyPath: keyPath] else { return }
@@ -158,7 +158,7 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func applyParsedCSSRules(forTagName tagName: String) {
         for rule in parsedStylesheet.rules {
@@ -186,7 +186,7 @@ extension PDF.HTML.Context {
             guard matches else { continue }
 
             for decl in rule.declarations {
-                PDF.HTML.CSS.Apply.apply(
+                ISO.`32000`.HTML.CSS.Apply.apply(
                     declaration: decl,
                     to: &self,
                     configuration: configuration
@@ -196,7 +196,7 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func interpret(_ action: Renderer::Renderer.Document.Action) {
         switch action {
@@ -269,7 +269,7 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public mutating func text(_ content: borrowing String) {
 
@@ -287,9 +287,9 @@ extension PDF.HTML.Context {
             recording.commands.append(.text(copy))
 
             if recording.currentCellColumn != nil {
-                let runs: [PDF.Context.Text.Run]
-                do throws(PDF.Context.Text.Error) {
-                    runs = try PDF.Context.Text.Run.runs(
+                let runs: [ISO.`32000`.Context.Text.Run]
+                do throws(ISO.`32000`.Context.Text.Error) {
+                    runs = try ISO.`32000`.Context.Text.Run.runs(
                         encoding: copy,
                         font: pdf.style.font,
                         fontSize: pdf.style.fontSize,
@@ -303,8 +303,8 @@ extension PDF.HTML.Context {
                     of: [Byte(UInt8.ascii.space)],
                     atSize: pdf.style.fontSize
                 )
-                var maxToken: PDF.UserSpace.Width = .init(0)
-                var lineWidth: PDF.UserSpace.Width = .init(0)
+                var maxToken: ISO.`32000`.UserSpace.Width = .init(0)
+                var lineWidth: ISO.`32000`.UserSpace.Width = .init(0)
                 for run in runs {
                     var tokenStart = 0
                     for (i, byte) in run.bytes.enumerated() {
@@ -341,9 +341,9 @@ extension PDF.HTML.Context {
         }
         section.activeHeading?.text += copy
 
-        let runs: [PDF.Context.Text.Run]
-        do throws(PDF.Context.Text.Error) {
-            runs = try PDF.Context.Text.Run.runs(
+        let runs: [ISO.`32000`.Context.Text.Run]
+        do throws(ISO.`32000`.Context.Text.Error) {
+            runs = try ISO.`32000`.Context.Text.Run.runs(
                 encoding: copy,
                 font: pdf.style.font,
                 fontSize: pdf.style.fontSize,
@@ -390,8 +390,8 @@ extension PDF.HTML.Context {
         pdf.advance(spacing)
         let layoutBox = pdf.layout.box
         pdf.emit.line(
-            from: PDF.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
-            to: PDF.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
+            from: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
+            to: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
             color: .gray(0.5),
             width: .init(1)
         )
@@ -404,8 +404,8 @@ extension PDF.HTML.Context {
             return
         }
         pdf.flush.inline()
-        do throws(PDF.Context.Text.Error) {
-            let run = try PDF.Context.Text.Run(
+        do throws(ISO.`32000`.Context.Text.Error) {
+            let run = try ISO.`32000`.Context.Text.Run(
                 encoding: alt.isEmpty ? "[image]" : "[\(alt)]",
                 font: pdf.style.font.italic,
                 fontSize: pdf.style.fontSize,
@@ -530,7 +530,7 @@ extension PDF.HTML.Context {
 
     private static func captureCellWidthHint(
         from property: Any,
-        into recording: inout PDF.HTML.Context.Table.Recording
+        into recording: inout ISO.`32000`.HTML.Context.Table.Recording
     ) {
         let unwrapped: Any
         let mirror = Mirror(reflecting: property)
@@ -548,7 +548,7 @@ extension PDF.HTML.Context {
 
     private static func captureCellPaddingHint(
         from property: Any,
-        into recording: inout PDF.HTML.Context.Table.Recording
+        into recording: inout ISO.`32000`.HTML.Context.Table.Recording
     ) {
         let unwrapped: Any
         let mirror = Mirror(reflecting: property)
@@ -588,7 +588,7 @@ extension PDF.HTML.Context {
         if context.pdf.inline.hasRuns {
             context.pdf.flush.inline()
         }
-        PDF.Context._pushBlock(&context.pdf, role: role, style: style)
+        ISO.`32000`.Context._pushBlock(&context.pdf, role: role, style: style)
     }
 
     public static func _popBlock(_ context: inout Self) {
@@ -596,7 +596,7 @@ extension PDF.HTML.Context {
         if context.pdf.inline.hasRuns {
             context.pdf.flush.inline()
         }
-        PDF.Context._popBlock(&context.pdf)
+        ISO.`32000`.Context._popBlock(&context.pdf)
     }
 
     public static func _pushInline(
@@ -605,12 +605,12 @@ extension PDF.HTML.Context {
         style: Renderer::Renderer.Document.Style
     ) {
         if record(.pushInline(role: role, style: style), context: &context) { return }
-        PDF.Context._pushInline(&context.pdf, role: role, style: style)
+        ISO.`32000`.Context._pushInline(&context.pdf, role: role, style: style)
     }
 
     public static func _popInline(_ context: inout Self) {
         if record(.popInline, context: &context) { return }
-        PDF.Context._popInline(&context.pdf)
+        ISO.`32000`.Context._popInline(&context.pdf)
     }
 
     public static func _pushList(
@@ -619,22 +619,22 @@ extension PDF.HTML.Context {
         start: Int?
     ) {
         if record(.pushList(kind: kind, start: start), context: &context) { return }
-        PDF.Context._pushList(&context.pdf, kind: kind, start: start)
+        ISO.`32000`.Context._pushList(&context.pdf, kind: kind, start: start)
     }
 
     public static func _popList(_ context: inout Self) {
         if record(.popList, context: &context) { return }
-        PDF.Context._popList(&context.pdf)
+        ISO.`32000`.Context._popList(&context.pdf)
     }
 
     public static func _pushItem(_ context: inout Self) {
         if record(.pushItem, context: &context) { return }
-        PDF.Context._pushItem(&context.pdf)
+        ISO.`32000`.Context._pushItem(&context.pdf)
     }
 
     public static func _popItem(_ context: inout Self) {
         if record(.popItem, context: &context) { return }
-        PDF.Context._popItem(&context.pdf)
+        ISO.`32000`.Context._popItem(&context.pdf)
     }
 
     public static func _pushLink(
@@ -645,12 +645,12 @@ extension PDF.HTML.Context {
             context.table?.recording?.commands.append(.pushLink(destination: copy destination))
             return
         }
-        PDF.Context._pushLink(&context.pdf, destination: destination)
+        ISO.`32000`.Context._pushLink(&context.pdf, destination: destination)
     }
 
     public static func _popLink(_ context: inout Self) {
         if record(.popLink, context: &context) { return }
-        PDF.Context._popLink(&context.pdf)
+        ISO.`32000`.Context._popLink(&context.pdf)
     }
 
     public static func _pushAttributes(_ context: inout Self) {
@@ -859,12 +859,12 @@ extension PDF.HTML.Context {
                 )
             {
                 let currentSize = context.pdf.style.fontSize
-                let marginTop = PDF.UserSpace.Size<1>(
+                let marginTop = ISO.`32000`.UserSpace.Size<1>(
                     margins.top,
                     currentSize: currentSize,
                     baseFontSize: context.configuration.defaultFontSize
                 ).height
-                let marginBottom = PDF.UserSpace.Size<1>(
+                let marginBottom = ISO.`32000`.UserSpace.Size<1>(
                     margins.bottom,
                     currentSize: currentSize,
                     baseFontSize: context.configuration.defaultFontSize
@@ -913,9 +913,9 @@ extension PDF.HTML.Context {
                     let pad = recording.currentCellPadding
                     if pad > 0 {
                         recording.currentCellMaxWidth +=
-                            PDF.UserSpace.Width(pad)
+                            ISO.`32000`.UserSpace.Width(pad)
                         recording.currentCellMinWidth +=
-                            PDF.UserSpace.Width(pad)
+                            ISO.`32000`.UserSpace.Width(pad)
                     }
                     let prevMin = recording.columnMinContentWidths[col] ?? .init(0)
                     let prevMax = recording.columnMaxContentWidths[col] ?? .init(0)
@@ -949,7 +949,7 @@ extension PDF.HTML.Context {
             if context.insideStyleBlock {
                 let buffer = context.currentStyleBlockBuffer
                 context.collectedStyleBlocks.append(buffer)
-                let parsed = PDF.HTML.CSS.Stylesheet.Parser.parse(buffer)
+                let parsed = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(buffer)
                 context.parsedStylesheet.rules.append(contentsOf: parsed.rules)
                 context.currentStyleBlockBuffer = ""
                 context.insideStyleBlock = false
@@ -1017,7 +1017,7 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     mutating func applyBoxModel() {
         if let marginTop = pdf.margin.top, marginTop > .zero {
@@ -1050,10 +1050,10 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
     private static func handleVoidElement(
         _ tagName: String,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         switch tagName {
         case "br":
@@ -1074,8 +1074,8 @@ extension PDF.HTML.Context {
             context.pdf.advance(spacing)
             let layoutBox = context.pdf.layout.box
             context.pdf.emit.line(
-                from: PDF.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
-                to: PDF.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
+                from: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
+                to: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
                 color: .gray(0.5),
                 width: .init(1)
             )
@@ -1087,11 +1087,11 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     private static func pushBlockElement(
         _ tagName: String,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         switch tagName {
 
@@ -1101,7 +1101,7 @@ extension PDF.HTML.Context {
             let cellPadding = context.configuration.table.cell.padding
             let defaultRowHeight = context.pdf.style.line.height + cellPadding.height * 2
             let tableX = context.pdf.layout.box.llx
-            let tableBounds = PDF.UserSpace.Rectangle(
+            let tableBounds = ISO.`32000`.UserSpace.Rectangle(
                 x: tableX,
                 y: tableStartY,
                 width: availableWidth,
@@ -1170,9 +1170,9 @@ extension PDF.HTML.Context {
                 }
 
                 tableCtx.currentColumn = 0
-                tableCtx.maxCellHeightInCurrentRow = PDF.UserSpace.Height(0)
+                tableCtx.maxCellHeightInCurrentRow = ISO.`32000`.UserSpace.Height(0)
                 tableCtx.pendingCellBorders = []
-                tableCtx.bounds = PDF.UserSpace.Rectangle(
+                tableCtx.bounds = ISO.`32000`.UserSpace.Rectangle(
                     x: tableCtx.bounds.llx,
                     y: context.pdf.layout.box.lly,
                     width: tableCtx.bounds.width,
@@ -1212,7 +1212,7 @@ extension PDF.HTML.Context {
                     let contentY = tableCtx.bounds.lly + cellPadding.height
                     let contentHeight = tableCtx.bounds.height - cellPadding.height * 2
 
-                    context.pdf.layout.box = PDF.UserSpace.Rectangle(
+                    context.pdf.layout.box = ISO.`32000`.UserSpace.Rectangle(
                         x: contentX,
                         y: contentY,
                         width: contentWidth,
@@ -1254,7 +1254,7 @@ extension PDF.HTML.Context {
 
         case "li":
             let marker = context.pdf.nextListMarker()
-            let markerWidth: PDF.UserSpace.Width
+            let markerWidth: ISO.`32000`.UserSpace.Width
             switch marker {
             case .text(let bytes, let font):
                 markerWidth = font.winAnsi.width(of: bytes, atSize: context.pdf.style.fontSize)
@@ -1280,7 +1280,7 @@ extension PDF.HTML.Context {
 
     private static func popBlockElement(
         _ scope: Element.Scope,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         switch scope.tagName {
         case "table":
@@ -1355,14 +1355,14 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
     private static func pushInlineElement(
         _ tagName: String,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         if tagName == "q" {
 
-            let openQuote = PDF.Context.Text.Run(
+            let openQuote = ISO.`32000`.Context.Text.Run(
                 bytes: [Byte(bitPattern: 0x93)],
                 font: context.pdf.style.font,
                 fontSize: context.pdf.style.fontSize,
@@ -1376,11 +1376,11 @@ extension PDF.HTML.Context {
 
     private static func popInlineElement(
         _ tagName: String,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         if tagName == "q" {
 
-            let closeQuote = PDF.Context.Text.Run(
+            let closeQuote = ISO.`32000`.Context.Text.Run(
                 bytes: [Byte(bitPattern: 0x94)],
                 font: context.pdf.style.font,
                 fontSize: context.pdf.style.fontSize,
@@ -1393,11 +1393,11 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
     private static func pushHeading(
         level: Int,
         tagName: String,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         let headingFontSize = context.configuration.headingSize(level: level)
         let headingLineHeight = (headingFontSize * context.pdf.style.lineHeight).height
@@ -1414,11 +1414,11 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     private static func finalizeFirstRow(
         _ recording: Table.Recording,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         guard var tableCtx = context.table, recording.columnCount > 0 else { return }
 
@@ -1441,7 +1441,7 @@ extension PDF.HTML.Context {
             !tableCtx.hasExplicitWidth
             && !hasPercentHints
             && measuredCount > 0
-        var columnWidths: [PDF.UserSpace.Width] = []
+        var columnWidths: [ISO.`32000`.UserSpace.Width] = []
         columnWidths.reserveCapacity(n)
         if useShrinkToFit {
             var rawWidths: [Double] = []
@@ -1502,7 +1502,7 @@ extension PDF.HTML.Context {
 
     private static func replay(
         _ commands: [Table.Recording.Command],
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         for command in commands {
             switch command {
@@ -1591,11 +1591,11 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     private static func popTableRow(
         scope: Element.Scope,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         guard var tableCtx = context.table else { return }
 
@@ -1614,7 +1614,7 @@ extension PDF.HTML.Context {
         for pending in tableCtx.pendingCellBorders {
             let cellX = tableCtx.xForColumn(pending.column)
             let cellWidth = tableCtx.widthForColumns(pending.column, count: pending.colspan)
-            let cellBounds = PDF.UserSpace.Rectangle(
+            let cellBounds = ISO.`32000`.UserSpace.Rectangle(
                 x: cellX,
                 y: rowStartY,
                 width: cellWidth,
@@ -1636,7 +1636,7 @@ extension PDF.HTML.Context {
             )
         }
 
-        let rowBounds = PDF.UserSpace.Rectangle(
+        let rowBounds = ISO.`32000`.UserSpace.Rectangle(
             x: tableCtx.bounds.llx,
             y: rowStartY,
             width: tableCtx.bounds.width,
@@ -1661,8 +1661,8 @@ extension PDF.HTML.Context {
 
                 let cellX = tableCtx.xForColumn(col)
                 context.pdf.emit.line(
-                    from: PDF.UserSpace.Coordinate(x: cellX, y: rowStartY),
-                    to: PDF.UserSpace.Coordinate(x: cellX, y: rowEndY),
+                    from: ISO.`32000`.UserSpace.Coordinate(x: cellX, y: rowStartY),
+                    to: ISO.`32000`.UserSpace.Coordinate(x: cellX, y: rowEndY),
                     color: borderColor,
                     width: borderWidth
                 )
@@ -1685,7 +1685,7 @@ extension PDF.HTML.Context {
     private static func popTableCell(
         scope: Element.Scope,
         isHeader: Bool,
-        context: inout PDF.HTML.Context
+        context: inout ISO.`32000`.HTML.Context
     ) {
         if context.pdf.inline.hasRuns {
             context.pdf.flush.inline()
@@ -1695,7 +1695,7 @@ extension PDF.HTML.Context {
         let rowspan = context.attributes["rowspan"].flatMap { Int($0) } ?? 1
         let textAlignment = context.pdf.style.textAlign
 
-        let cellContentHeight: PDF.UserSpace.Height
+        let cellContentHeight: ISO.`32000`.UserSpace.Height
         if let tableCtx = context.table {
             cellContentHeight =
                 (context.pdf.layout.box.lly - tableCtx.bounds.lly)
@@ -1732,13 +1732,13 @@ extension PDF.HTML.Context {
         right: Element.Scope.PendingSideBorder?,
         bottom: Element.Scope.PendingSideBorder?,
         left: Element.Scope.PendingSideBorder?,
-        bounds: PDF.UserSpace.Rectangle,
-        context: inout PDF.HTML.Context
+        bounds: ISO.`32000`.UserSpace.Rectangle,
+        context: inout ISO.`32000`.HTML.Context
     ) {
         if let top {
             HTML.Tag.Element<Never>.drawHorizontalBorder(
-                from: PDF.UserSpace.Coordinate(x: bounds.llx, y: bounds.lly),
-                to: PDF.UserSpace.Coordinate(x: bounds.urx, y: bounds.lly),
+                from: ISO.`32000`.UserSpace.Coordinate(x: bounds.llx, y: bounds.lly),
+                to: ISO.`32000`.UserSpace.Coordinate(x: bounds.urx, y: bounds.lly),
                 color: top.color,
                 width: top.width.width,
                 style: top.style,
@@ -1747,8 +1747,8 @@ extension PDF.HTML.Context {
         }
         if let bottom {
             HTML.Tag.Element<Never>.drawHorizontalBorder(
-                from: PDF.UserSpace.Coordinate(x: bounds.llx, y: bounds.ury),
-                to: PDF.UserSpace.Coordinate(x: bounds.urx, y: bounds.ury),
+                from: ISO.`32000`.UserSpace.Coordinate(x: bounds.llx, y: bounds.ury),
+                to: ISO.`32000`.UserSpace.Coordinate(x: bounds.urx, y: bounds.ury),
                 color: bottom.color,
                 width: bottom.width.width,
                 style: bottom.style,
@@ -1757,8 +1757,8 @@ extension PDF.HTML.Context {
         }
         if let left {
             HTML.Tag.Element<Never>.drawVerticalBorder(
-                from: PDF.UserSpace.Coordinate(x: bounds.llx, y: bounds.lly),
-                to: PDF.UserSpace.Coordinate(x: bounds.llx, y: bounds.ury),
+                from: ISO.`32000`.UserSpace.Coordinate(x: bounds.llx, y: bounds.lly),
+                to: ISO.`32000`.UserSpace.Coordinate(x: bounds.llx, y: bounds.ury),
                 color: left.color,
                 width: left.width.width,
                 style: left.style,
@@ -1767,8 +1767,8 @@ extension PDF.HTML.Context {
         }
         if let right {
             HTML.Tag.Element<Never>.drawVerticalBorder(
-                from: PDF.UserSpace.Coordinate(x: bounds.urx, y: bounds.lly),
-                to: PDF.UserSpace.Coordinate(x: bounds.urx, y: bounds.ury),
+                from: ISO.`32000`.UserSpace.Coordinate(x: bounds.urx, y: bounds.lly),
+                to: ISO.`32000`.UserSpace.Coordinate(x: bounds.urx, y: bounds.ury),
                 color: right.color,
                 width: right.width.width,
                 style: right.style,
@@ -1778,10 +1778,10 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     /// Holds the characters of a text the renderer could not encode, for the pages to throw.
-    mutating func refuse(_ error: PDF.Context.Text.Error) {
+    mutating func refuse(_ error: ISO.`32000`.Context.Text.Error) {
         switch error {
         case .unencodable(let scalars):
             for scalar in scalars where !unencodable.contains(scalar) {
@@ -1791,7 +1791,7 @@ extension PDF.HTML.Context {
     }
 
     /// Throws for the characters held by ``refuse(_:)``.
-    func check() throws(PDF.Context.Text.Error) {
+    func check() throws(ISO.`32000`.Context.Text.Error) {
         guard unencodable.isEmpty else { throw .unencodable(unencodable) }
     }
 }

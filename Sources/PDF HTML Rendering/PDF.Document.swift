@@ -1,16 +1,15 @@
 import HTML_Rendering_Core
 import ISO_32000
 import PDF_Rendering
-import PDF_Standard
 
-extension PDF.Document {
+extension ISO.`32000`.Document {
 
     public init<H: HTML_Rendering_Core::HTML.View>(
         info: ISO.`32000`.Document.Info? = nil,
-        configuration: PDF.HTML.Configuration = .init(),
+        configuration: ISO.`32000`.HTML.Configuration = .init(),
         generateOutline: Bool = false,
         @HTML_Rendering_Core::HTML.Builder _ html: () -> H
-    ) throws(PDF.Context.Text.Error) {
+    ) throws(ISO.`32000`.Context.Text.Error) {
 
         let viewer = ISO.`32000`.Viewer(
             hideToolbar: configuration.viewer.hideToolbar,
@@ -39,7 +38,7 @@ extension PDF.Document {
 
         if generateOutline {
 
-            let result = try PDF.HTML.render(
+            let result = try ISO.`32000`.HTML.render(
                 configuration: configuration,
                 html: html
             )
@@ -66,7 +65,7 @@ extension PDF.Document {
             )
         } else {
 
-            let pages = try PDF.HTML.pages(
+            let pages = try ISO.`32000`.HTML.pages(
                 configuration: configuration,
                 content: html
             )

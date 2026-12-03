@@ -1,6 +1,6 @@
 import ISO_32000
 
-extension PDF.HTML.Configuration.Viewer {
+extension ISO.`32000`.HTML.Configuration.Viewer {
 
     public struct View: Sendable, Equatable {
 

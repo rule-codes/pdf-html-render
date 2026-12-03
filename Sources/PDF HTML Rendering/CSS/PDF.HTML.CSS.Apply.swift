@@ -5,17 +5,17 @@ import W3C_CSS_Fonts
 import W3C_CSS_Text
 import W3C_CSS_Values
 
-extension PDF.HTML.CSS {
+extension ISO.`32000`.HTML.CSS {
 
     public enum Apply {}
 }
 
-extension PDF.HTML.CSS.Apply {
+extension ISO.`32000`.HTML.CSS.Apply {
 
     public static func apply(
-        declaration: PDF.HTML.CSS.Declaration,
-        to context: inout PDF.HTML.Context,
-        configuration: PDF.HTML.Configuration
+        declaration: ISO.`32000`.HTML.CSS.Declaration,
+        to context: inout ISO.`32000`.HTML.Context,
+        configuration: ISO.`32000`.HTML.Configuration
     ) {
         switch declaration.property {
         case "line-height":
@@ -35,8 +35,8 @@ extension PDF.HTML.CSS.Apply {
 
     private static func applyLineHeight(
         _ value: String,
-        to context: inout PDF.HTML.Context,
-        configuration: PDF.HTML.Configuration
+        to context: inout ISO.`32000`.HTML.Context,
+        configuration: ISO.`32000`.HTML.Configuration
     ) {
         let trimmed = String(value.trimming(where: \.isWhitespace))
         if trimmed == "normal" {
@@ -67,8 +67,8 @@ extension PDF.HTML.CSS.Apply {
 
     private static func applyFontSize(
         _ value: String,
-        to context: inout PDF.HTML.Context,
-        configuration: PDF.HTML.Configuration
+        to context: inout ISO.`32000`.HTML.Context,
+        configuration: ISO.`32000`.HTML.Configuration
     ) {
         guard let modifier = parseFontSize(value) else { return }
         modifier.apply(to: &context.pdf, configuration: configuration)
@@ -124,8 +124,8 @@ extension PDF.HTML.CSS.Apply {
 
     private static func applyFontWeight(
         _ value: String,
-        to context: inout PDF.HTML.Context,
-        configuration: PDF.HTML.Configuration
+        to context: inout ISO.`32000`.HTML.Context,
+        configuration: ISO.`32000`.HTML.Configuration
     ) {
         let trimmed = String(value.trimming(where: \.isWhitespace))
         let modifier: W3C_CSS_Fonts::FontWeight?

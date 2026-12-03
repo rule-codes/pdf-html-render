@@ -1,6 +1,6 @@
 import PDF_Rendering
 
-extension PDF.HTML.Context.Table {
+extension ISO.`32000`.HTML.Context.Table {
 
     public struct Header: Sendable {
 
@@ -10,11 +10,11 @@ extension PDF.HTML.Context.Table {
 
         public var pendingCells: [Cell] = []
 
-        public var rowHeight: PDF.UserSpace.Height = .zero
+        public var rowHeight: ISO.`32000`.UserSpace.Height = .zero
     }
 }
 
-extension PDF.HTML.Context.Table.Header {
+extension ISO.`32000`.HTML.Context.Table.Header {
 
     public var hasHeader: Bool { cells != nil && !(cells?.isEmpty ?? true) }
 

@@ -52,7 +52,7 @@ extension PDFOutputSnapshotTests.Snapshot {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document { SampleDocument() }
         }
 
@@ -95,7 +95,7 @@ extension PDFOutputSnapshotTests.Snapshot {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document { TableDocument() }
         }
 
@@ -117,7 +117,7 @@ extension PDFOutputSnapshotTests.Snapshot {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document { MultiPageDocument() }
         }
 
@@ -141,7 +141,7 @@ extension PDFOutputSnapshotTests.Snapshot {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document { StyledDocument() }
         }
 

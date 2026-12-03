@@ -61,7 +61,7 @@ extension Array where Element == Byte {
     }
 }
 
-private func pageBytes(_ pages: [PDF.Page]) -> [Byte] {
+private func pageBytes(_ pages: [ISO.`32000`.Page]) -> [Byte] {
     Array(pages.flatMap { $0.contents }.flatMap { $0.data })
 }
 
@@ -82,7 +82,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let positions = bytes.tjPositions()
             let pos = positions.first { $0.text.contains("ANCHOR") }
             try #require(pos != nil, "ANCHOR text should appear in content stream")
@@ -105,7 +105,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let positions = bytes.tjPositions()
             let leftPos = positions.first { $0.text.contains("LEFT") }
             let rightPos = positions.first { $0.text.contains("RIGHT") }
@@ -138,7 +138,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let strokes = bytes.countStrokes()
             #expect(
                 strokes < 14,
@@ -164,9 +164,9 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            var config = PDF.HTML.Configuration()
+            var config = ISO.`32000`.HTML.Configuration()
             config.table.border.width = 0
-            let bytes = pageBytes(try PDF.HTML.pages(configuration: config) { TestView() })
+            let bytes = pageBytes(try ISO.`32000`.HTML.pages(configuration: config) { TestView() })
             let strokes = bytes.countStrokes()
             #expect(
                 strokes == 0,
@@ -186,7 +186,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let positions = bytes.tjPositions()
             let alpha = positions.first { $0.text.contains("ALPHA") }
             let beta = positions.first { $0.text.contains("BETA") }
@@ -212,8 +212,8 @@ extension `BaselineEmpirical Tests` {
                     .css.whiteSpace(nowrap ? .nowrap : .normal)
                 }
             }
-            let normalBytes = try pageBytes(PDF.HTML.pages { WideText(nowrap: false) })
-            let nowrapBytes = try pageBytes(PDF.HTML.pages { WideText(nowrap: true) })
+            let normalBytes = try pageBytes(ISO.`32000`.HTML.pages { WideText(nowrap: false) })
+            let nowrapBytes = try pageBytes(ISO.`32000`.HTML.pages { WideText(nowrap: true) })
             let normalLineBreaks = normalBytes.tjPositions().filter { $0.y < 0 }.count
             let nowrapLineBreaks = nowrapBytes.tjPositions().filter { $0.y < 0 }.count
             #expect(
@@ -239,7 +239,7 @@ extension `BaselineEmpirical Tests` {
                     .css.width(.percent(100))
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let positions = bytes.tjPositions()
             let right = positions.first { $0.text.contains("RIGHT") }
             try #require(right != nil, "RIGHT should appear in content stream")
@@ -268,7 +268,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { TestView() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { TestView() })
             let positions = bytes.tjPositions()
             let b1 = positions.first { $0.text.contains("B1") }
             let b2 = positions.first { $0.text.contains("B2") }
@@ -322,7 +322,7 @@ extension `BaselineEmpirical Tests` {
                 }
             }
 
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let lbold = positions.first { $0.text.contains("LBOLD") }
             let heading = positions.first { $0.text.contains("HEADING") }
             try #require(lbold != nil, "LBOLD must appear in content stream")
@@ -487,8 +487,8 @@ extension `BaselineEmpirical Tests` {
                 }
             }
 
-            let config = PDF.HTML.Configuration(margins: .init(all: 72))
-            let pages = try PDF.HTML.pages(configuration: config) { V() }
+            let config = ISO.`32000`.HTML.Configuration(margins: .init(all: 72))
+            let pages = try ISO.`32000`.HTML.pages(configuration: config) { V() }
 
             var totalPage: Int?
             var afterPage: Int?
@@ -529,7 +529,7 @@ extension `BaselineEmpirical Tests` {
                     .borderCollapse(.collapse)
                 }
             }
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let right = positions.first { $0.text.contains("RIGHT") }
             try #require(right != nil, "RIGHT must appear in content stream")
 
@@ -570,7 +570,7 @@ extension `BaselineEmpirical Tests` {
                     .css.borderCollapse(.collapse)
                 }
             }
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let label1 = positions.first { $0.text.contains("LABEL1") }
             let value1 = positions.first { $0.text.contains("VALUE1") }
             let label2 = positions.first { $0.text.contains("LABEL2") }
@@ -648,7 +648,7 @@ extension `BaselineEmpirical Tests` {
                     .css.borderCollapse(.collapse).width(.percent(100))
                 }
             }
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let l1 = positions.first { $0.text == "L1" }
             let l2 = positions.first { $0.text == "L2" }
             let l3 = positions.first { $0.text == "L3" }
@@ -729,7 +729,7 @@ extension `BaselineEmpirical Tests` {
                     .css.borderCollapse(.collapse).width(.percent(100))
                 }
             }
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let m1 = positions.first { $0.text == "M1" }
             let m2 = positions.first { $0.text == "M2" }
             let m3 = positions.first { $0.text == "M3" }
@@ -815,7 +815,7 @@ extension `BaselineEmpirical Tests` {
                     .css.width(.percent(100)).borderCollapse(.collapse)
                 }
             }
-            let positions = try pageBytes(PDF.HTML.pages { V() }).absoluteTjPositions()
+            let positions = try pageBytes(ISO.`32000`.HTML.pages { V() }).absoluteTjPositions()
             let m1 = positions.first { $0.text == "M1" }
             let m2 = positions.first { $0.text == "M2" }
             let m3 = positions.first { $0.text == "M3" }
@@ -848,7 +848,7 @@ extension `BaselineEmpirical Tests` {
                     }
                 }
             }
-            let bytes = try pageBytes(PDF.HTML.pages { V() })
+            let bytes = try pageBytes(ISO.`32000`.HTML.pages { V() })
             let lineBreaks = bytes.tjPositions().filter { $0.y < 0 }.count
             #expect(
                 lineBreaks >= 2,
@@ -870,9 +870,9 @@ extension `BaselineEmpirical Tests` {
                     }.css.borderCollapse(.separate)
                 }
             }
-            var config = PDF.HTML.Configuration()
+            var config = ISO.`32000`.HTML.Configuration()
             config.table.border.width = 0
-            let bytes = pageBytes(try PDF.HTML.pages(configuration: config) { V() })
+            let bytes = pageBytes(try ISO.`32000`.HTML.pages(configuration: config) { V() })
 
             let s = String(decoding: bytes.map(\.bitPattern) + [0x0A], as: UTF8.self)
             let strokes = s.components(separatedBy: "\nS\n").count - 1
@@ -894,9 +894,9 @@ extension `BaselineEmpirical Tests` {
                     }.css.borderCollapse(.separate)
                 }
             }
-            var config = PDF.HTML.Configuration()
+            var config = ISO.`32000`.HTML.Configuration()
             config.table.border.width = 0
-            let bytes = pageBytes(try PDF.HTML.pages(configuration: config) { V() })
+            let bytes = pageBytes(try ISO.`32000`.HTML.pages(configuration: config) { V() })
 
             let s = String(decoding: bytes.map(\.bitPattern) + [0x0A], as: UTF8.self)
             let strokes = s.components(separatedBy: "\nS\n").count - 1

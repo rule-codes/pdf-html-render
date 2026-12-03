@@ -1,15 +1,15 @@
 import Geometry
 import Layout
 import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 import Space
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
     public struct Configuration: Sendable {
 
-        public var paperSize: PDF.UserSpace.Rectangle
+        public var paperSize: ISO.`32000`.UserSpace.Rectangle
 
-        public var margins: PDF.UserSpace.Insets
+        public var margins: ISO.`32000`.UserSpace.Insets
 
         public var header: Header
 
@@ -21,11 +21,11 @@ extension PDF.HTML {
         // REASON: the document date as display text for a page header or footer, in the author's own wording; looked at ISO_8601.CalendarDate and Gregorian.Date, which would refuse or reformat it.
         public var documentDate: String?
 
-        public var defaultFont: PDF.Font
+        public var defaultFont: ISO.`32000`.Font
 
-        public var defaultFontSize: PDF.UserSpace.Size<1>
+        public var defaultFontSize: ISO.`32000`.UserSpace.Size<1>
 
-        public var defaultColor: PDF.Color
+        public var defaultColor: ISO.`32000`.Color
 
         public var lineHeight: LineHeight
 
@@ -50,17 +50,17 @@ extension PDF.HTML {
         public var viewer: Viewer
 
         public init(
-            paperSize: PDF.UserSpace.Rectangle = .a4,
-            margins: PDF.UserSpace.Insets = .init(all: 36),
+            paperSize: ISO.`32000`.UserSpace.Rectangle = .a4,
+            margins: ISO.`32000`.UserSpace.Insets = .init(all: 36),
             header: Header = .init(),
             footer: Footer = .init(),
             documentTitle: String? = nil,
             // swift-linter:disable:next raw concept
             // REASON: the document date as display text for a page header or footer, in the author's own wording; looked at ISO_8601.CalendarDate and Gregorian.Date, which would refuse or reformat it.
             documentDate: String? = nil,
-            defaultFont: PDF.Font = .times,
-            defaultFontSize: PDF.UserSpace.Size<1> = 12,
-            defaultColor: PDF.Color = .black,
+            defaultFont: ISO.`32000`.Font = .times,
+            defaultFontSize: ISO.`32000`.UserSpace.Size<1> = 12,
+            defaultColor: ISO.`32000`.Color = .black,
             lineHeight: LineHeight = .normal,
             paragraphSpacing: Scale::Scale<1, Double> = 0.5,
             headingSpacing: Scale::Scale<1, Double> = 0.8,
@@ -97,22 +97,22 @@ extension PDF.HTML {
     }
 }
 
-extension PDF.HTML.Configuration {
+extension ISO.`32000`.HTML.Configuration {
 
-    public var mediaBox: PDF.UserSpace.Rectangle {
+    public var mediaBox: ISO.`32000`.UserSpace.Rectangle {
         paperSize
     }
 
-    public var content: PDF.UserSpace.Rectangle {
-        PDF.UserSpace.Rectangle(
-            x: .zero + PDF.UserSpace.Width(_unchecked: margins.leading),
-            y: .zero + PDF.UserSpace.Height(_unchecked: margins.top),
-            width: paperSize.width - PDF.UserSpace.Width(_unchecked: margins.horizontal),
-            height: paperSize.height - PDF.UserSpace.Height(_unchecked: margins.vertical)
+    public var content: ISO.`32000`.UserSpace.Rectangle {
+        ISO.`32000`.UserSpace.Rectangle(
+            x: .zero + ISO.`32000`.UserSpace.Width(_unchecked: margins.leading),
+            y: .zero + ISO.`32000`.UserSpace.Height(_unchecked: margins.top),
+            width: paperSize.width - ISO.`32000`.UserSpace.Width(_unchecked: margins.horizontal),
+            height: paperSize.height - ISO.`32000`.UserSpace.Height(_unchecked: margins.vertical)
         )
     }
 
-    public func resolveLineHeight(for font: PDF.Font, fontSize: PDF.UserSpace.Size<1>) -> Double {
+    public func resolveLineHeight(for font: ISO.`32000`.Font, fontSize: ISO.`32000`.UserSpace.Size<1>) -> Double {
         switch lineHeight {
         case .normal:
 
@@ -132,7 +132,7 @@ extension PDF.HTML.Configuration {
             switch lp {
             case .length(let length):
 
-                let points = PDF.UserSpace.Size<1>(
+                let points = ISO.`32000`.UserSpace.Size<1>(
                     length,
                     currentSize: fontSize,
                     baseFontSize: defaultFontSize
@@ -153,7 +153,7 @@ extension PDF.HTML.Configuration {
         }
     }
 
-    public func headingSize(level: Int) -> PDF.UserSpace.Size<1> {
+    public func headingSize(level: Int) -> ISO.`32000`.UserSpace.Size<1> {
         switch level {
         case 1: return defaultFontSize * 2.0
         case 2: return defaultFontSize * 1.5

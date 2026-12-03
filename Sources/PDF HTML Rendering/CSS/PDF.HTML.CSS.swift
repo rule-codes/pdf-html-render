@@ -1,6 +1,6 @@
 import PDF_Rendering
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     public enum CSS {}
 }

@@ -1,6 +1,6 @@
 import ISO_32000
 
-extension PDF.HTML.Configuration {
+extension ISO.`32000`.HTML.Configuration {
 
     public struct Outline: Sendable, Equatable {
 

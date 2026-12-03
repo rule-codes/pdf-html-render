@@ -1,8 +1,8 @@
 import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 import Space
 
-extension PDF.UserSpace.Size where N == 1 {
+extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
         _ absoluteSize: W3C_CSS_Fonts.AbsoluteSize,
@@ -36,7 +36,7 @@ extension PDF.UserSpace.Size where N == 1 {
     }
 }
 
-extension PDF.UserSpace.Size where N == 1 {
+extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
         _ relativeSize: W3C_CSS_Fonts.RelativeSize,
@@ -52,7 +52,7 @@ extension PDF.UserSpace.Size where N == 1 {
     }
 }
 
-extension PDF.UserSpace.Size where N == 1 {
+extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
         _ lengthPercentage: LengthPercentage,
@@ -74,7 +74,7 @@ extension PDF.UserSpace.Size where N == 1 {
     }
 }
 
-extension PDF.UserSpace.Size where N == 1 {
+extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
         _ length: W3C_CSS_Values.Length,

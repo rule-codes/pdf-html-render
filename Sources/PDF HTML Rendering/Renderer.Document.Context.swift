@@ -7,13 +7,13 @@ import Renderer_Document
 
 extension Renderer.Document.Context {
 
-    public static func pdfHTML(state: Ownership.Mutable<PDF.HTML.Context>) -> Self {
+    public static func pdfHTML(state: Ownership.Mutable<ISO.`32000`.HTML.Context>) -> Self {
 
         func record(_ action: Renderer.Document.Action) {
             state.value.speculativeActions?.append(action)
         }
 
-        func resolveSpeculative(minimumRequired: PDF.UserSpace.Height) {
+        func resolveSpeculative(minimumRequired: ISO.`32000`.UserSpace.Height) {
             guard let snapshot = state.value.speculativeSnapshot,
                 let actions = state.value.speculativeActions
             else { return }
@@ -65,27 +65,27 @@ extension Renderer.Document.Context {
             push: Renderer.Document.Push(
                 block: {
                     record(.push(.block(role: $0, style: $1)))
-                    PDF.HTML.Context._pushBlock(&state.value, role: $0, style: $1)
+                    ISO.`32000`.HTML.Context._pushBlock(&state.value, role: $0, style: $1)
                 },
                 inline: {
                     record(.push(.inline(role: $0, style: $1)))
-                    PDF.HTML.Context._pushInline(&state.value, role: $0, style: $1)
+                    ISO.`32000`.HTML.Context._pushInline(&state.value, role: $0, style: $1)
                 },
                 list: {
                     record(.push(.list(kind: $0, start: $1)))
-                    PDF.HTML.Context._pushList(&state.value, kind: $0, start: $1)
+                    ISO.`32000`.HTML.Context._pushList(&state.value, kind: $0, start: $1)
                 },
                 item: {
                     record(.push(.item))
-                    PDF.HTML.Context._pushItem(&state.value)
+                    ISO.`32000`.HTML.Context._pushItem(&state.value)
                 },
                 link: {
                     record(.push(.link(destination: $0)))
-                    PDF.HTML.Context._pushLink(&state.value, destination: $0)
+                    ISO.`32000`.HTML.Context._pushLink(&state.value, destination: $0)
                 },
                 attributes: {
                     record(.push(.attributes))
-                    PDF.HTML.Context._pushAttributes(&state.value)
+                    ISO.`32000`.HTML.Context._pushAttributes(&state.value)
                 },
                 element: { tagName, isBlock, isVoid, isPreElement in
                     if isBlock {
@@ -93,7 +93,7 @@ extension Renderer.Document.Context {
 
                         if !isHeading && state.value.speculativeSnapshot != nil {
                             let lineHeight = state.value.pdf.style.line.height
-                            let marginTop = PDF.UserSpace.Size<1>(
+                            let marginTop = ISO.`32000`.UserSpace.Size<1>(
                                 HTML.Tag.Element<Never>.blockMargins(
                                     for: tagName,
                                     configuration: state.value.configuration
@@ -122,7 +122,7 @@ extension Renderer.Document.Context {
                             )
                         )
                     )
-                    PDF.HTML.Context._pushElement(
+                    ISO.`32000`.HTML.Context._pushElement(
                         &state.value,
                         tagName: tagName,
                         isBlock: isBlock,
@@ -132,41 +132,41 @@ extension Renderer.Document.Context {
                 },
                 style: {
                     record(.push(.style))
-                    PDF.HTML.Context._pushStyle(&state.value)
+                    ISO.`32000`.HTML.Context._pushStyle(&state.value)
                 }
             ),
             pop: Renderer.Document.Pop(
                 block: {
                     record(.pop(.block))
-                    PDF.HTML.Context._popBlock(&state.value)
+                    ISO.`32000`.HTML.Context._popBlock(&state.value)
                 },
                 inline: {
                     record(.pop(.inline))
-                    PDF.HTML.Context._popInline(&state.value)
+                    ISO.`32000`.HTML.Context._popInline(&state.value)
                 },
                 list: {
                     record(.pop(.list))
-                    PDF.HTML.Context._popList(&state.value)
+                    ISO.`32000`.HTML.Context._popList(&state.value)
                 },
                 item: {
                     record(.pop(.item))
-                    PDF.HTML.Context._popItem(&state.value)
+                    ISO.`32000`.HTML.Context._popItem(&state.value)
                 },
                 link: {
                     record(.pop(.link))
-                    PDF.HTML.Context._popLink(&state.value)
+                    ISO.`32000`.HTML.Context._popLink(&state.value)
                 },
                 attributes: {
                     record(.pop(.attributes))
-                    PDF.HTML.Context._popAttributes(&state.value)
+                    ISO.`32000`.HTML.Context._popAttributes(&state.value)
                 },
                 element: {
                     record(.pop(.element(isBlock: $0)))
-                    PDF.HTML.Context._popElement(&state.value, isBlock: $0)
+                    ISO.`32000`.HTML.Context._popElement(&state.value, isBlock: $0)
                 },
                 style: {
                     record(.pop(.style))
-                    PDF.HTML.Context._popStyle(&state.value)
+                    ISO.`32000`.HTML.Context._popStyle(&state.value)
                 }
             ),
             setAttribute: {
@@ -202,7 +202,7 @@ extension Renderer.Document.Context {
                 },
                 check: { minimumRequired in
                     resolveSpeculative(
-                        minimumRequired: PDF.UserSpace.Height(Double(minimumRequired))
+                        minimumRequired: ISO.`32000`.UserSpace.Height(Double(minimumRequired))
                     )
                 }
             )

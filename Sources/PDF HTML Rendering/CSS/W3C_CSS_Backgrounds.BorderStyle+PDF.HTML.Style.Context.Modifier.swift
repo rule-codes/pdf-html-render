@@ -1,13 +1,13 @@
 public import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 
-extension W3C_CSS_Backgrounds.BorderStyle: PDF.HTML.Style.Context.Modifier {
-    public func apply(to context: inout PDF.HTML.Context) {
+extension W3C_CSS_Backgrounds.BorderStyle: ISO.`32000`.HTML.Style.Context.Modifier {
+    public func apply(to context: inout ISO.`32000`.HTML.Context) {
         guard let topStyle else { return }
 
         guard topStyle == .none || topStyle == .hidden else { return }
 
-        let zero = PDF.UserSpace.Size<1>(0)
+        let zero = ISO.`32000`.UserSpace.Size<1>(0)
         if context.table != nil {
             context.table?.borderWidth = zero
         } else {

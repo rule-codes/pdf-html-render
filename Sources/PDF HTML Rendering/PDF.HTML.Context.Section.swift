@@ -1,4 +1,4 @@
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public struct Section: Sendable {
 
@@ -14,5 +14,5 @@ extension PDF.HTML.Context {
     }
 }
 
-extension PDF.HTML.Context.Section {
+extension ISO.`32000`.HTML.Context.Section {
 }

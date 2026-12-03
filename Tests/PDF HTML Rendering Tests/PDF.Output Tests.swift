@@ -49,7 +49,7 @@ struct `PDFOutput Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 SampleDocument()
             }
@@ -96,7 +96,7 @@ struct `PDFOutput Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 TableDocument()
             }
@@ -122,7 +122,7 @@ struct `PDFOutput Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 MultiPageDocument()
             }
@@ -159,7 +159,7 @@ struct `PDFOutput Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 StyledDocument()
             }

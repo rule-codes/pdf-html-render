@@ -1,7 +1,7 @@
 import PDF_Rendering
 import Standard_Library_Extensions
 
-extension PDF.HTML.CSS.Stylesheet {
+extension ISO.`32000`.HTML.CSS.Stylesheet {
 
     public struct Parser {
 
@@ -16,15 +16,15 @@ extension PDF.HTML.CSS.Stylesheet {
     }
 }
 
-extension PDF.HTML.CSS.Stylesheet.Parser {
+extension ISO.`32000`.HTML.CSS.Stylesheet.Parser {
 
-    public static func parse(_ source: String) -> PDF.HTML.CSS.Stylesheet {
+    public static func parse(_ source: String) -> ISO.`32000`.HTML.CSS.Stylesheet {
         var parser = Self(source: source)
         return parser.parseStylesheet()
     }
 
-    private mutating func parseStylesheet() -> PDF.HTML.CSS.Stylesheet {
-        var rules: [PDF.HTML.CSS.Rule] = []
+    private mutating func parseStylesheet() -> ISO.`32000`.HTML.CSS.Stylesheet {
+        var rules: [ISO.`32000`.HTML.CSS.Rule] = []
         skipNoise()
         while index < input.count {
             if peek() == "@" {
@@ -37,12 +37,12 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
             }
             skipNoise()
         }
-        return PDF.HTML.CSS.Stylesheet(rules: rules)
+        return ISO.`32000`.HTML.CSS.Stylesheet(rules: rules)
     }
 
     private mutating func parseAtRule(
-        into rules: inout [PDF.HTML.CSS.Rule],
-        currentMediaContext: PDF.HTML.CSS.MediaContext
+        into rules: inout [ISO.`32000`.HTML.CSS.Rule],
+        currentMediaContext: ISO.`32000`.HTML.CSS.MediaContext
     ) {
 
         advance()
@@ -118,8 +118,8 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
     }
 
     private mutating func parseRuleSet(
-        mediaContext: PDF.HTML.CSS.MediaContext
-    ) -> PDF.HTML.CSS.Rule? {
+        mediaContext: ISO.`32000`.HTML.CSS.MediaContext
+    ) -> ISO.`32000`.HTML.CSS.Rule? {
         let selectorStart = index
 
         while index < input.count {
@@ -142,20 +142,20 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
 
         if peek() == "}" { advance() }
 
-        return PDF.HTML.CSS.Rule(
+        return ISO.`32000`.HTML.CSS.Rule(
             selectors: selectorList,
             declarations: declarations,
             mediaContext: mediaContext
         )
     }
 
-    private func parseSelectorList(_ raw: String) -> [PDF.HTML.CSS.Selector] {
+    private func parseSelectorList(_ raw: String) -> [ISO.`32000`.HTML.CSS.Selector] {
 
         let parts = raw.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
         return parts.map { classifySelector(String($0.trimming(where: \.isWhitespace))) }
     }
 
-    private func classifySelector(_ raw: String) -> PDF.HTML.CSS.Selector {
+    private func classifySelector(_ raw: String) -> ISO.`32000`.HTML.CSS.Selector {
         if raw.isEmpty {
             return .unsupported(raw)
         }
@@ -175,8 +175,8 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
         return .type(raw.lowercased())
     }
 
-    private mutating func parseDeclarations() -> [PDF.HTML.CSS.Declaration] {
-        var decls: [PDF.HTML.CSS.Declaration] = []
+    private mutating func parseDeclarations() -> [ISO.`32000`.HTML.CSS.Declaration] {
+        var decls: [ISO.`32000`.HTML.CSS.Declaration] = []
         skipNoise()
         while index < input.count, peek() != "}" {
             if let decl = parseDeclaration() {
@@ -193,7 +193,7 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
         return decls
     }
 
-    private mutating func parseDeclaration() -> PDF.HTML.CSS.Declaration? {
+    private mutating func parseDeclaration() -> ISO.`32000`.HTML.CSS.Declaration? {
 
         let nameStart = index
         while index < input.count, let c = peek(),
@@ -211,7 +211,7 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
         let value = readDeclarationValue()
         if peek() == ";" { advance() }
 
-        return PDF.HTML.CSS.Declaration(
+        return ISO.`32000`.HTML.CSS.Declaration(
             property: property,
             value: String(value.trimming(where: \.isWhitespace))
         )
@@ -240,7 +240,7 @@ extension PDF.HTML.CSS.Stylesheet.Parser {
         return String(input[valueStart..<index])
     }
 
-    internal static func classifyMediaQuery(_ query: String) -> PDF.HTML.CSS.MediaContext {
+    internal static func classifyMediaQuery(_ query: String) -> ISO.`32000`.HTML.CSS.MediaContext {
         let lowered = String(query.lowercased().trimming(where: \.isWhitespace))
         if lowered.isEmpty { return .bareFeature }
 

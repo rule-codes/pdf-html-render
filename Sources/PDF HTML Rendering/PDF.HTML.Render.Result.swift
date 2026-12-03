@@ -1,16 +1,16 @@
 import PDF_Rendering
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     public enum Render {}
 }
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     static func prepareContext(
-        configuration: PDF.HTML.Configuration
-    ) -> PDF.HTML.Context {
-        var pdfContext = PDF.Context(
+        configuration: ISO.`32000`.HTML.Configuration
+    ) -> ISO.`32000`.HTML.Context {
+        var pdfContext = ISO.`32000`.Context(
             mediaBox: configuration.mediaBox,
             margins: configuration.margins
         )
@@ -27,11 +27,11 @@ extension PDF.HTML {
     }
 
     static func finalizeRendering(
-        context: inout PDF.HTML.Context
-    ) throws(PDF.Context.Text.Error) -> PDF.HTML.Render.Result {
+        context: inout ISO.`32000`.HTML.Context
+    ) throws(ISO.`32000`.Context.Text.Error) -> ISO.`32000`.HTML.Render.Result {
         context.pdf.flush.inline()
 
-        return PDF.HTML.Render.Result(
+        return ISO.`32000`.HTML.Render.Result(
             pages: try resolvedPages(context: context),
             headings: context.section.headings,
             namedDestinations: context.link.destinations
@@ -39,13 +39,13 @@ extension PDF.HTML {
     }
 }
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     static func resolvedPages(
-        context: PDF.HTML.Context
-    ) throws(PDF.Context.Text.Error) -> [PDF.Page] {
+        context: ISO.`32000`.HTML.Context
+    ) throws(ISO.`32000`.Context.Text.Error) -> [ISO.`32000`.Page] {
         try context.check()
-        return PDF.Context.resolveInternalLinks(
+        return ISO.`32000`.Context.resolveInternalLinks(
             pages: context.pdf.pages,
             pendingLinks: context.pdf.link.pending,
             namedDestinations: context.link.destinations.mapValues { dest in
@@ -55,14 +55,14 @@ extension PDF.HTML {
     }
 }
 
-extension PDF.HTML.Render {
+extension ISO.`32000`.HTML.Render {
 
     public struct Result: Sendable {
 
-        public let pages: [PDF.Page]
+        public let pages: [ISO.`32000`.Page]
 
-        public let headings: [PDF.HTML.Context.Section.HeadingEntry]
+        public let headings: [ISO.`32000`.HTML.Context.Section.HeadingEntry]
 
-        public let namedDestinations: [String: PDF.HTML.Context.Link.Destination]
+        public let namedDestinations: [String: ISO.`32000`.HTML.Context.Link.Destination]
     }
 }

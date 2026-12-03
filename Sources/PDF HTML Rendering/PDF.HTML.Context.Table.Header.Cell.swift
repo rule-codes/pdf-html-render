@@ -1,4 +1,4 @@
-extension PDF.HTML.Context.Table.Header {
+extension ISO.`32000`.HTML.Context.Table.Header {
 
     public struct Cell: Sendable {
         public let text: String

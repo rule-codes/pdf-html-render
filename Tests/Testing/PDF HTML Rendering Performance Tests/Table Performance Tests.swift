@@ -5,14 +5,14 @@ import Testing
 
 @testable import PDF_HTML_Rendering
 
-extension PDF {
+extension ISO.`32000` {
     #Tests
 }
 
-private func render<V: HTML.View>(_ view: V) throws(PDF.Writer.Error) {
-    let document: PDF.Document
-    do throws(PDF.Context.Text.Error) {
-        document = try PDF.Document {
+private func render<V: HTML.View>(_ view: V) throws(ISO.`32000`.Writer.Error) {
+    let document: ISO.`32000`.Document
+    do throws(ISO.`32000`.Context.Text.Error) {
+        document = try ISO.`32000`.Document {
             HTML.Document { view }
         }
     } catch {
@@ -22,7 +22,7 @@ private func render<V: HTML.View>(_ view: V) throws(PDF.Writer.Error) {
     _ = try [Byte](document)
 }
 
-extension PDF.Test.Performance {
+extension ISO.`32000`.Test.Performance {
 
     @Test(.timed(iterations: 20, warmup: 3))
     func `simple table 5x10`() throws {

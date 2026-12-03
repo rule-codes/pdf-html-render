@@ -1,4 +1,4 @@
-extension PDF.HTML.Context.Table.Grid {
+extension ISO.`32000`.HTML.Context.Table.Grid {
 
     public struct Span: Sendable {
 

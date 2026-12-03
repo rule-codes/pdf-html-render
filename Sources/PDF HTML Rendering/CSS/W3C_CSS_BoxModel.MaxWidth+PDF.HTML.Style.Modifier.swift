@@ -1,8 +1,8 @@
 import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 
-extension W3C_CSS_BoxModel.MaxWidth: PDF.HTML.Style.Modifier {
-    public func apply(to context: inout PDF.Context, configuration: PDF.HTML.Configuration) {
+extension W3C_CSS_BoxModel.MaxWidth: ISO.`32000`.HTML.Style.Modifier {
+    public func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration) {
 
     }
 }

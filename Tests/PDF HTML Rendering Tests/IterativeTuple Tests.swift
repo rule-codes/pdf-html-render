@@ -13,7 +13,7 @@ extension `IterativeTuple Tests` {
     struct `Iterative Tuple Tests` {
 
         private func render<V: HTML.View>(_ view: V) throws -> [Byte] {
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { view }
             }
             return try [Byte](document)

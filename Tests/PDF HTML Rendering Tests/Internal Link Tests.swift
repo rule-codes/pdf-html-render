@@ -12,7 +12,7 @@ extension `Internal Link Tests` {
 
         @Test
         func `render resolves a fragment link to a destination, not a URI`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 HTML.Paragraph.Element {
                     HTML.Anchor.Element(href: "#target") { "Jump" }
                 }
@@ -27,7 +27,7 @@ extension `Internal Link Tests` {
 
         @Test
         func `pages resolves a fragment link to a destination, not a URI`() throws {
-            let pages = try PDF.HTML.pages {
+            let pages = try ISO.`32000`.HTML.pages {
                 HTML.Paragraph.Element {
                     HTML.Anchor.Element(href: "#target") { "Jump" }
                 }
@@ -42,7 +42,7 @@ extension `Internal Link Tests` {
 
         @Test
         func `an external link stays a URI`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 HTML.Paragraph.Element {
                     HTML.Anchor.Element(href: "https://example.com") { "Example" }
                 }
@@ -53,14 +53,14 @@ extension `Internal Link Tests` {
             #expect(!links.contains(where: Self.isDestination))
         }
 
-        private static func links(in pages: [PDF.Page]) -> [PDF.Annotation.Link] {
+        private static func links(in pages: [ISO.`32000`.Page]) -> [ISO.`32000`.Annotation.Link] {
             pages.flatMap(\.annotations).compactMap { annotation in
                 guard case .link(let link) = annotation.content else { return nil }
                 return link
             }
         }
 
-        private static func isDestination(_ link: PDF.Annotation.Link) -> Bool {
+        private static func isDestination(_ link: ISO.`32000`.Annotation.Link) -> Bool {
             guard case .destination = link.target else { return false }
             return true
         }

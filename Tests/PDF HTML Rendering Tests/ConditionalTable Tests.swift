@@ -33,7 +33,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
@@ -60,7 +60,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
@@ -107,7 +107,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestChecklist() }
             }
             let _ = try [Byte](document)
@@ -139,7 +139,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
@@ -183,7 +183,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
@@ -232,7 +232,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestChecklist() }
             }
             let _ = try [Byte](document)
@@ -263,7 +263,7 @@ extension `ConditionalTable Tests` {
                 }
             }
 
-            let document = try PDF.Document {
+            let document = try ISO.`32000`.Document {
                 HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)

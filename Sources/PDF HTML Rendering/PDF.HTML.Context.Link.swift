@@ -1,4 +1,4 @@
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public struct Link: Sendable {
 

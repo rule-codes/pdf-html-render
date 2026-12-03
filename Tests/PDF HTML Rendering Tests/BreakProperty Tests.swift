@@ -26,7 +26,7 @@ struct `PageBreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -45,7 +45,7 @@ struct `PageBreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "Should have at least 2 pages after forced break")
     }
@@ -61,7 +61,7 @@ struct `PageBreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count == 1, "Short content with auto should fit on one page")
     }
@@ -81,7 +81,7 @@ struct `PageBreakBefore Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "Should have at least 2 pages after forced break")
     }
@@ -96,7 +96,7 @@ struct `PageBreakBefore Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count == 1, "Short content with auto should fit on one page")
     }
@@ -122,7 +122,7 @@ struct `PageBreakInside Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -150,7 +150,7 @@ struct `BreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -173,7 +173,7 @@ struct `BreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -192,7 +192,7 @@ struct `BreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "breakAfter: always should create page break")
     }
@@ -208,7 +208,7 @@ struct `BreakAfter Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "breakAfter: page should create page break")
     }
@@ -228,7 +228,7 @@ struct `BreakBefore Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "breakBefore: always should create page break")
     }
@@ -244,7 +244,7 @@ struct `BreakBefore Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count >= 2, "breakBefore: page should create page break")
     }
@@ -259,7 +259,7 @@ struct `BreakBefore Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         #expect(pages.count == 1)
     }
@@ -284,7 +284,7 @@ struct `BreakInside Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -308,7 +308,7 @@ struct `BreakInside Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages { TestView() }
+        let pages = try ISO.`32000`.HTML.pages { TestView() }
 
         let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
         let contentString = String(decoding: allContent, as: UTF8.self)
@@ -341,7 +341,7 @@ extension `BreakProperty Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)
@@ -368,7 +368,7 @@ extension `BreakProperty Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)
@@ -400,7 +400,7 @@ extension `BreakProperty Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)
@@ -425,7 +425,7 @@ extension `BreakProperty Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)
@@ -467,7 +467,7 @@ extension `BreakProperty Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)

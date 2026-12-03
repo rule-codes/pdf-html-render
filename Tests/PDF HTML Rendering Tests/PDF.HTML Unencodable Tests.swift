@@ -9,21 +9,21 @@ struct `PDF.HTML Unencodable Tests` {
 
     @Test
     func `Pages throw for text no built-in encoding holds`() {
-        #expect(throws: PDF.Context.Text.Error.unencodable(["中", "文"])) {
-            try PDF.HTML.pages { "a 中文 中" }
+        #expect(throws: ISO.`32000`.Context.Text.Error.unencodable(["中", "文"])) {
+            try ISO.`32000`.HTML.pages { "a 中文 中" }
         }
     }
 
     @Test
     func `A rendered result throws for the same text`() {
-        #expect(throws: PDF.Context.Text.Error.unencodable(["Ж"])) {
-            try PDF.HTML.render { "aЖb" }
+        #expect(throws: ISO.`32000`.Context.Text.Error.unencodable(["Ж"])) {
+            try ISO.`32000`.HTML.render { "aЖb" }
         }
     }
 
     @Test
     func `Text every encoding holds still renders`() throws {
-        let pages = try PDF.HTML.pages { "Café “quoted” ✈" }
+        let pages = try ISO.`32000`.HTML.pages { "Café “quoted” ✈" }
         #expect(pages.count == 1)
     }
 }

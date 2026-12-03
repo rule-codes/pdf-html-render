@@ -1,9 +1,9 @@
 import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 import Space
 
-extension W3C_CSS_BoxModel.Width: PDF.HTML.Style.Modifier {
-    public func apply(to context: inout PDF.Context, configuration: PDF.HTML.Configuration) {
+extension W3C_CSS_BoxModel.Width: ISO.`32000`.HTML.Style.Modifier {
+    public func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration) {
         switch self {
         case .lengthPercentage(.percentage(.literal(let percent))):
 
@@ -14,7 +14,7 @@ extension W3C_CSS_BoxModel.Width: PDF.HTML.Style.Modifier {
         case .lengthPercentage(let lp):
 
             let currentSize = context.style.fontSize
-            let size = PDF.UserSpace.Size<1>(
+            let size = ISO.`32000`.UserSpace.Size<1>(
                 lp,
                 currentSize: currentSize,
                 baseFontSize: configuration.defaultFontSize

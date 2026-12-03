@@ -1,10 +1,10 @@
 import PDF_Rendering
 
-extension PDF.HTML.Context.Table.Deferred {
+extension ISO.`32000`.HTML.Context.Table.Deferred {
 
     public struct Cell {
-        let x: PDF.UserSpace.X
-        let y: PDF.UserSpace.Y
-        let width: PDF.UserSpace.Width
+        let x: ISO.`32000`.UserSpace.X
+        let y: ISO.`32000`.UserSpace.Y
+        let width: ISO.`32000`.UserSpace.Width
     }
 }

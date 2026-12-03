@@ -1,6 +1,6 @@
 import PDF_Rendering
 
-extension PDF.HTML.CSS {
+extension ISO.`32000`.HTML.CSS {
 
     public struct Stylesheet: Sendable, Equatable {
 

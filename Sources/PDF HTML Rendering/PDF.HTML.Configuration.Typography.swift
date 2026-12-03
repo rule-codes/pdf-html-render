@@ -1,6 +1,6 @@
 import Space
 
-extension PDF.HTML.Configuration {
+extension ISO.`32000`.HTML.Configuration {
 
     public struct Typography: Sendable, Equatable {
 

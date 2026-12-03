@@ -16,7 +16,7 @@ extension `Rowspan Snapshot Tests` {
 extension RowspanSnapshotTests.Snapshot {
     @Test
     func `minimal rowspan`() throws {
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 HTML.Table.Element {
                     HTML.TableBody.Element {
@@ -37,7 +37,7 @@ extension RowspanSnapshotTests.Snapshot {
 
     @Test
     func `multiple rowspan cells`() throws {
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 HTML.Table.Element {
                     HTML.TableHead.Element {
@@ -80,7 +80,7 @@ extension RowspanSnapshotTests.Snapshot {
 
     @Test
     func `table without rowspan`() throws {
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 HTML.Table.Element {
                     HTML.TableBody.Element {
@@ -102,7 +102,7 @@ extension RowspanSnapshotTests.Snapshot {
 
     @Test
     func `complex rowspan with colspan and tfoot`() throws {
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 HTML.Table.Element {
                     HTML.TableHead.Element {

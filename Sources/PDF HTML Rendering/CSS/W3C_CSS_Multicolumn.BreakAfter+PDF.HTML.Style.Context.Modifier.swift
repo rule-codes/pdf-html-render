@@ -1,7 +1,7 @@
 import PDF_Rendering
 
-extension W3C_CSS_Multicolumn.BreakAfter: PDF.HTML.Style.Context.Modifier {
-    public func apply(to context: inout PDF.HTML.Context) {
+extension W3C_CSS_Multicolumn.BreakAfter: ISO.`32000`.HTML.Style.Context.Modifier {
+    public func apply(to context: inout ISO.`32000`.HTML.Context) {
         switch self {
 
         case .avoid, .avoidPage:

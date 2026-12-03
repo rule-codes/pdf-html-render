@@ -1,5 +1,5 @@
 public import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 import Standard_Library_Extensions
 
 public protocol BorderSideProperty: W3C_CSS_Shared.Property {
@@ -8,7 +8,7 @@ public protocol BorderSideProperty: W3C_CSS_Shared.Property {
         width: W3C_CSS_Backgrounds.BorderWidth?,
         style: W3C_CSS_Values.LineStyle?,
         color: W3C_CSS_Values.Color?,
-        to context: inout PDF.HTML.Context
+        to context: inout ISO.`32000`.HTML.Context
     )
 }
 
@@ -17,7 +17,7 @@ extension W3C_CSS_Backgrounds.BorderBottom: BorderSideProperty {
         width: W3C_CSS_Backgrounds.BorderWidth?,
         style: W3C_CSS_Values.LineStyle?,
         color: W3C_CSS_Values.Color?,
-        to context: inout PDF.HTML.Context
+        to context: inout ISO.`32000`.HTML.Context
     ) {
         W3C_CSS_Backgrounds.BorderBottom(width: width, style: style, color: color)
             .apply(to: &context)
@@ -29,7 +29,7 @@ extension W3C_CSS_Backgrounds.BorderTop: BorderSideProperty {
         width: W3C_CSS_Backgrounds.BorderWidth?,
         style: W3C_CSS_Values.LineStyle?,
         color: W3C_CSS_Values.Color?,
-        to context: inout PDF.HTML.Context
+        to context: inout ISO.`32000`.HTML.Context
     ) {
         W3C_CSS_Backgrounds.BorderTop(width: width, style: style, color: color)
             .apply(to: &context)
@@ -41,7 +41,7 @@ extension W3C_CSS_Backgrounds.BorderRight: BorderSideProperty {
         width: W3C_CSS_Backgrounds.BorderWidth?,
         style: W3C_CSS_Values.LineStyle?,
         color: W3C_CSS_Values.Color?,
-        to context: inout PDF.HTML.Context
+        to context: inout ISO.`32000`.HTML.Context
     ) {
         W3C_CSS_Backgrounds.BorderRight(width: width, style: style, color: color)
             .apply(to: &context)
@@ -53,7 +53,7 @@ extension W3C_CSS_Backgrounds.BorderLeft: BorderSideProperty {
         width: W3C_CSS_Backgrounds.BorderWidth?,
         style: W3C_CSS_Values.LineStyle?,
         color: W3C_CSS_Values.Color?,
-        to context: inout PDF.HTML.Context
+        to context: inout ISO.`32000`.HTML.Context
     ) {
 
         let widthKeyword: W3C_CSS_Backgrounds.BorderWidth.Width?

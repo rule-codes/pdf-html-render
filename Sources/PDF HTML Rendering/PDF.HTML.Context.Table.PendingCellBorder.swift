@@ -1,7 +1,7 @@
 import Direction
 import Layout
 
-extension PDF.HTML.Context.Table {
+extension ISO.`32000`.HTML.Context.Table {
 
     public struct PendingCellBorder {
         let column: Int
@@ -10,10 +10,10 @@ extension PDF.HTML.Context.Table {
         let isHeader: Bool
         let textAlignment: Horizontal.Alignment
 
-        let pendingBorderTop: PDF.HTML.Context.Element.Scope.PendingSideBorder?
-        let pendingBorderRight: PDF.HTML.Context.Element.Scope.PendingSideBorder?
-        let pendingBorderBottom: PDF.HTML.Context.Element.Scope.PendingSideBorder?
-        let pendingBorderLeft: PDF.HTML.Context.Element.Scope.PendingSideBorder?
+        let pendingBorderTop: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder?
+        let pendingBorderRight: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder?
+        let pendingBorderBottom: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder?
+        let pendingBorderLeft: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder?
 
         init(
             column: Int,
@@ -21,10 +21,10 @@ extension PDF.HTML.Context.Table {
             rowspan: Int,
             isHeader: Bool,
             textAlignment: Horizontal.Alignment,
-            pendingBorderTop: PDF.HTML.Context.Element.Scope.PendingSideBorder? = nil,
-            pendingBorderRight: PDF.HTML.Context.Element.Scope.PendingSideBorder? = nil,
-            pendingBorderBottom: PDF.HTML.Context.Element.Scope.PendingSideBorder? = nil,
-            pendingBorderLeft: PDF.HTML.Context.Element.Scope.PendingSideBorder? = nil
+            pendingBorderTop: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder? = nil,
+            pendingBorderRight: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder? = nil,
+            pendingBorderBottom: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder? = nil,
+            pendingBorderLeft: ISO.`32000`.HTML.Context.Element.Scope.PendingSideBorder? = nil
         ) {
             self.column = column
             self.colspan = colspan

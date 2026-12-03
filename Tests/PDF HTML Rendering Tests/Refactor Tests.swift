@@ -14,7 +14,7 @@ struct `PDF.HTML.View Tests` {
     @Test
     func `String transforms to PDF content`() throws {
         let html = "Hello, World!"
-        let pages = try PDF.HTML.pages {
+        let pages = try ISO.`32000`.HTML.pages {
             html
         }
 
@@ -29,7 +29,7 @@ struct `PDF.HTML.View Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages(configuration: .init(), content: TestView.init)
+        let pages = try ISO.`32000`.HTML.pages(configuration: .init(), content: TestView.init)
 
         #expect(pages.count >= 1)
         #expect(!pages[0].contents.isEmpty)
@@ -43,7 +43,7 @@ struct `PDF.HTML.View Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages(configuration: .init(), content: TestView.init)
+        let pages = try ISO.`32000`.HTML.pages(configuration: .init(), content: TestView.init)
         #expect(pages.count >= 1)
         #expect(!pages[0].contents.isEmpty)
     }
@@ -60,7 +60,7 @@ struct `PDF.HTML.View Tests` {
             }
         }
 
-        let pages = try PDF.HTML.pages(configuration: .init(), content: TestView.init)
+        let pages = try ISO.`32000`.HTML.pages(configuration: .init(), content: TestView.init)
         #expect(pages.count >= 1)
 
         let contentData = pages[0].contents.first?.data ?? []
@@ -78,7 +78,7 @@ struct `PDF.HTML.View Tests` {
             }
         }
 
-        let doc = try PDF.Document(info: .init(title: "Test")) {
+        let doc = try ISO.`32000`.Document(info: .init(title: "Test")) {
             TestView()
         }
 
@@ -94,7 +94,7 @@ struct `PDF.HTML.View Tests` {
             }
         }
 
-        let doc = try PDF.Document { TestView() }
+        let doc = try ISO.`32000`.Document { TestView() }
         let bytes = try [Byte](doc)
 
         #expect(!bytes.isEmpty)
@@ -103,7 +103,7 @@ struct `PDF.HTML.View Tests` {
 
     @Test
     func `Configuration affects heading sizes`() {
-        let config = PDF.HTML.Configuration(defaultFontSize: 14)
+        let config = ISO.`32000`.HTML.Configuration(defaultFontSize: 14)
 
         #expect(config.headingSize(level: 1) == 28)
         #expect(config.headingSize(level: 2) == 21)
@@ -112,13 +112,13 @@ struct `PDF.HTML.View Tests` {
 
     @Test
     func `Configuration affects content dimensions`() {
-        let config = PDF.HTML.Configuration(
+        let config = ISO.`32000`.HTML.Configuration(
             paperSize: .a4,
             margins: .init(top: 72, leading: 72, bottom: 72, trailing: 72)
         )
 
-        #expect(abs(config.content.width - (PDF.UserSpace.Rectangle.a4.width - 144)) < 0.001)
-        #expect(abs(config.content.height - (PDF.UserSpace.Rectangle.a4.height - 144)) < 0.001)
+        #expect(abs(config.content.width - (ISO.`32000`.UserSpace.Rectangle.a4.width - 144)) < 0.001)
+        #expect(abs(config.content.height - (ISO.`32000`.UserSpace.Rectangle.a4.height - 144)) < 0.001)
     }
 }
 
@@ -181,7 +181,7 @@ extension `Refactor Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             #expect(pages.count >= 1)
 
@@ -202,7 +202,7 @@ extension `Refactor Tests` {
                 }
             }
 
-            let pages = try PDF.HTML.pages { TestView() }
+            let pages = try ISO.`32000`.HTML.pages { TestView() }
 
             let allContent = pages.flatMap { $0.contents }.flatMap { $0.data }
             let contentString = String(decoding: allContent, as: UTF8.self)
@@ -217,7 +217,7 @@ extension `Refactor Tests` {
 
         @Test
         func `document showing all elements and properties with outline`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(
                     title: "All Elements Demo",
                     author: "Test Suite"
@@ -242,7 +242,7 @@ extension `Refactor Tests` {
 
         @Test
         func `document with nested collapsible outline structure`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(
                     title: "Technical Specification",
                     author: "Test Suite"

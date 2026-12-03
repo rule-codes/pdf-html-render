@@ -1,6 +1,6 @@
 import ISO_32000
 
-extension PDF.HTML.Configuration.Annotation {
+extension ISO.`32000`.HTML.Configuration.Annotation {
 
     public struct Border: Sendable, Equatable {
 

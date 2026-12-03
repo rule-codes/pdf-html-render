@@ -14,13 +14,13 @@ extension `CSSCascadeApply Tests` {
     @Suite
     struct `CSSCascade Apply Tests` {
 
-        private func render(_ doc: HTML.Document<some HTML.View, some HTML.View>) throws -> PDF.HTML.Context {
+        private func render(_ doc: HTML.Document<some HTML.View, some HTML.View>) throws -> ISO.`32000`.HTML.Context {
             let state = Ownership.Mutable(
-                PDF.HTML.prepareContext(configuration: .init(defaultFontSize: 14))
+                ISO.`32000`.HTML.prepareContext(configuration: .init(defaultFontSize: 14))
             )
             var renderCtx = Renderer.Document.Context.pdfHTML(state: state)
             renderCtx.render(doc)
-            _ = try PDF.HTML.finalizeRendering(context: &state.value)
+            _ = try ISO.`32000`.HTML.finalizeRendering(context: &state.value)
             return state.value
         }
 

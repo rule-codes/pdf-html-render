@@ -1,16 +1,16 @@
 import PDF_Rendering
 
-extension PDF.HTML.Context.Table {
+extension ISO.`32000`.HTML.Context.Table {
 
     public struct Cell {
-        private let table: PDF.HTML.Context.Table
+        private let table: ISO.`32000`.HTML.Context.Table
         private let row: Int?
         private let column: Int?
         private let colspan: Int
         private let rowspan: Int
 
         internal init(
-            table: PDF.HTML.Context.Table,
+            table: ISO.`32000`.HTML.Context.Table,
             row: Int?,
             column: Int?,
             colspan: Int,
@@ -25,9 +25,9 @@ extension PDF.HTML.Context.Table {
     }
 }
 
-extension PDF.HTML.Context.Table.Cell {
+extension ISO.`32000`.HTML.Context.Table.Cell {
 
-    public var padding: PDF.UserSpace.Size<1> {
+    public var padding: ISO.`32000`.UserSpace.Size<1> {
         table._cellPadding
     }
 
@@ -40,7 +40,7 @@ extension PDF.HTML.Context.Table.Cell {
         Self(table: table, row: row, column: column, colspan: colspan, rowspan: rowspan)
     }
 
-    public var bounds: PDF.UserSpace.Rectangle {
+    public var bounds: ISO.`32000`.UserSpace.Rectangle {
         guard let row, let column else {
             preconditionFailure(
                 "Cell must be positioned with cell(row:column:) to access bounds"
@@ -50,10 +50,10 @@ extension PDF.HTML.Context.Table.Cell {
         let y = table.yForRow(row)
         let width = table.widthForColumns(column, count: colspan)
         let height = table.heightForRows(row, count: rowspan)
-        return PDF.UserSpace.Rectangle(x: x, y: y, width: width, height: height)
+        return ISO.`32000`.UserSpace.Rectangle(x: x, y: y, width: width, height: height)
     }
 
-    public var content: PDF.UserSpace.Rectangle {
+    public var content: ISO.`32000`.UserSpace.Rectangle {
         bounds.insetBy(dx: table._cellPadding.width, dy: table._cellPadding.height)
     }
 }

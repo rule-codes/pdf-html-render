@@ -29,7 +29,7 @@ struct `Rowspan Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 MinimalRowspanTable()
             }
@@ -78,7 +78,7 @@ struct `Rowspan Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 MultipleRowspanTable()
             }
@@ -106,7 +106,7 @@ struct `Rowspan Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 SimpleTable()
             }
@@ -165,7 +165,7 @@ struct `Rowspan Tests` {
             }
         }
 
-        let document = try PDF.Document {
+        let document = try ISO.`32000`.Document {
             HTML.Document {
                 ComplexTable()
             }

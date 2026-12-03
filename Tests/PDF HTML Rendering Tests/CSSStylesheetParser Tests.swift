@@ -16,7 +16,7 @@ extension `CSSStylesheetParser Tests` {
                 html { line-height: 1.5; /* inline comment */ }
                 /* trailing comment */
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 1)
             #expect(sheet.rules.first?.selectors == [.type("html")])
             #expect(sheet.rules.first?.declarations.first?.property == "line-height")
@@ -26,7 +26,7 @@ extension `CSSStylesheetParser Tests` {
         @Test
         func `unterminated comment doesn't crash`() {
             let css = "html { color: red; } /* unterminated"
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
 
             #expect(sheet.rules.count == 1)
             #expect(sheet.rules.first?.selectors == [.type("html")])
@@ -34,19 +34,19 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `type selectors lowercase`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("H1 { color: red }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("H1 { color: red }")
             #expect(sheet.rules.first?.selectors == [.type("h1")])
         }
 
         @Test
         func `universal selector classified as universal`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("* { box-sizing: border-box }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("* { box-sizing: border-box }")
             #expect(sheet.rules.first?.selectors == [.universal])
         }
 
         @Test
         func `comma-separated list parses each element`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(
                 "code, pre, tt, kbd, samp { font-family: monospace }"
             )
             let sels = sheet.rules.first?.selectors ?? []
@@ -60,7 +60,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `class selector marked unsupported`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(".foo { color: red }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(".foo { color: red }")
             if case .unsupported(let raw) = sheet.rules.first?.selectors.first ?? .unsupported("") {
                 #expect(raw == ".foo")
             } else {
@@ -70,7 +70,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `id and attribute and pseudo all unsupported`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(
                 "#bar { color: red } [type=button] { color: green } a:hover { color: blue }"
             )
             #expect(sheet.rules.count == 3)
@@ -85,7 +85,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `pseudo-element ::before unsupported`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("p::before { content: 'x' }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("p::before { content: 'x' }")
             if case .unsupported = sheet.rules.first?.selectors.first ?? .universal {
 
             } else {
@@ -95,7 +95,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `descendant combinator unsupported`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("ul li { padding: 0 }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("ul li { padding: 0 }")
             if case .unsupported = sheet.rules.first?.selectors.first ?? .universal {
 
             } else {
@@ -105,7 +105,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `single property declaration parses`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("html { line-height: 1.5 }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("html { line-height: 1.5 }")
             let decls = sheet.rules.first?.declarations ?? []
             #expect(decls.count == 1)
             #expect(decls.first?.property == "line-height")
@@ -114,7 +114,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `multi-property declaration block parses`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(
                 """
                 body {
                     font-family: sans-serif;
@@ -138,7 +138,7 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `value with parens (e.g., rgb) preserves internal commas`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(
                 "html { color: rgb(255, 128, 0); background: url('a.png') }"
             )
             let decls = sheet.rules.first?.declarations ?? []
@@ -149,55 +149,55 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `property names are lowercased`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("html { LINE-HEIGHT: 1.5 }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("html { LINE-HEIGHT: 1.5 }")
             #expect(sheet.rules.first?.declarations.first?.property == "line-height")
         }
 
         @Test
         func `declaration without semicolon at end of block parses`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("html { line-height: 1.5 }")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("html { line-height: 1.5 }")
             #expect(sheet.rules.first?.declarations.count == 1)
         }
 
         @Test
         func `at-media print classifies as printIncludes`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("print")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("print")
             #expect(m == .printIncludes)
         }
 
         @Test
         func `at-media screen classifies as screenOnly`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen")
             #expect(m == .screenOnly)
         }
 
         @Test
         func `at-media only screen classifies as screenOnly`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("only screen")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("only screen")
             #expect(m == .screenOnly)
         }
 
         @Test
         func `at-media only print classifies as printIncludes`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("only print")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("only print")
             #expect(m == .printIncludes)
         }
 
         @Test
         func `at-media min-width feature classifies as bareFeature`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("(min-width: 832px)")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("(min-width: 832px)")
             #expect(m == .bareFeature)
         }
 
         @Test
         func `at-media screen and feature classifies as screenOnly`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen and (min-width: 832px)")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen and (min-width: 832px)")
             #expect(m == .screenOnly)
         }
 
         @Test
         func `at-media only screen and feature classifies as screenOnly`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery(
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery(
                 "only screen and (max-width: 831px)"
             )
             #expect(m == .screenOnly)
@@ -205,19 +205,19 @@ extension `CSSStylesheetParser Tests` {
 
         @Test
         func `at-media all classifies as printIncludes`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("all")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("all")
             #expect(m == .printIncludes)
         }
 
         @Test
         func `at-media tv classifies as other`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("tv")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("tv")
             #expect(m == .other)
         }
 
         @Test
         func `at-media comma-list with print classifies as printIncludes`() {
-            let m = PDF.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen, print")
+            let m = ISO.`32000`.HTML.CSS.Stylesheet.Parser.classifyMediaQuery("screen, print")
             #expect(m == .printIncludes)
         }
 
@@ -232,7 +232,7 @@ extension `CSSStylesheetParser Tests` {
                     body { color: black }
                 }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 3)
             #expect(sheet.rules[0].mediaContext == .unconditional)
             #expect(sheet.rules[1].mediaContext == .screenOnly)
@@ -245,7 +245,7 @@ extension `CSSStylesheetParser Tests` {
                 @import url('reset.css');
                 html { line-height: 1.5 }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 1)
             #expect(sheet.rules.first?.selectors == [.type("html")])
         }
@@ -259,7 +259,7 @@ extension `CSSStylesheetParser Tests` {
                 }
                 body { color: red }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 1)
             #expect(sheet.rules.first?.selectors == [.type("body")])
         }
@@ -267,7 +267,7 @@ extension `CSSStylesheetParser Tests` {
         @Test
         func `unterminated rule doesn't crash`() {
             let css = "html { line-height: 1.5"
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
 
             _ = sheet
         }
@@ -275,19 +275,19 @@ extension `CSSStylesheetParser Tests` {
         @Test
         func `garbage input doesn't crash`() {
             let css = "}}}}{{{{;;;;@@@@"
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             _ = sheet
         }
 
         @Test
         func `empty input produces empty stylesheet`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("")
             #expect(sheet.rules.isEmpty)
         }
 
         @Test
         func `whitespace-only input produces empty stylesheet`() {
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse("   \n\t  \n  ")
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse("   \n\t  \n  ")
             #expect(sheet.rules.isEmpty)
         }
 
@@ -298,7 +298,7 @@ extension `CSSStylesheetParser Tests` {
                 html { line-height: 1.5 }
                 body { margin: 0 }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 3)
             #expect(sheet.rules[0].declarations.first?.value == "1.15")
             #expect(sheet.rules[1].declarations.first?.value == "1.5")
@@ -315,7 +315,7 @@ extension `CSSStylesheetParser Tests` {
                 b, strong { font-weight: bolder }
                 small { font-size: 80% }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 6)
             #expect(sheet.rules[0].selectors == [.type("html")])
             #expect(sheet.rules[0].declarations.count == 2)
@@ -339,7 +339,7 @@ extension `CSSStylesheetParser Tests` {
                     html { font-size: 14px }
                 }
                 """
-            let sheet = PDF.HTML.CSS.Stylesheet.Parser.parse(css)
+            let sheet = ISO.`32000`.HTML.CSS.Stylesheet.Parser.parse(css)
             #expect(sheet.rules.count == 4)
 
             #expect(sheet.rules[0].mediaContext == .unconditional)

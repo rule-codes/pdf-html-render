@@ -23,10 +23,10 @@ extension `StyleBlockInterception Tests` {
                 HTML.Tag.Element(tag: "style") { HTML.Text("html { line-height: 1.5 }") }
             }
 
-            let state = Ownership.Mutable(PDF.HTML.prepareContext(configuration: .init()))
+            let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))
             var renderCtx = Renderer.Document.Context.pdfHTML(state: state)
             renderCtx.render(doc)
-            _ = try PDF.HTML.finalizeRendering(context: &state.value)
+            _ = try ISO.`32000`.HTML.finalizeRendering(context: &state.value)
 
             #expect(state.value.collectedStyleBlocks.count == 1)
             #expect(state.value.collectedStyleBlocks.first?.contains("line-height: 1.5") == true)
@@ -56,10 +56,10 @@ extension `StyleBlockInterception Tests` {
                 HTML.Tag.Element(tag: "title") { HTML.Text("INVISIBLE_TITLE") }
             }
 
-            let state = Ownership.Mutable(PDF.HTML.prepareContext(configuration: .init()))
+            let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))
             var renderCtx = Renderer.Document.Context.pdfHTML(state: state)
             renderCtx.render(doc)
-            _ = try PDF.HTML.finalizeRendering(context: &state.value)
+            _ = try ISO.`32000`.HTML.finalizeRendering(context: &state.value)
 
             #expect(state.value.insideTitleBlock == false)
 
@@ -81,10 +81,10 @@ extension `StyleBlockInterception Tests` {
                 HTML.Tag.Element(tag: "style") { HTML.Text("SECOND_RULE") }
             }
 
-            let state = Ownership.Mutable(PDF.HTML.prepareContext(configuration: .init()))
+            let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))
             var renderCtx = Renderer.Document.Context.pdfHTML(state: state)
             renderCtx.render(doc)
-            _ = try PDF.HTML.finalizeRendering(context: &state.value)
+            _ = try ISO.`32000`.HTML.finalizeRendering(context: &state.value)
 
             #expect(state.value.collectedStyleBlocks.count == 2)
             #expect(state.value.collectedStyleBlocks[0] == "FIRST_RULE")

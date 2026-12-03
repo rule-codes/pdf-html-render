@@ -1,10 +1,10 @@
 public import CSS_HTML_Rendering
 public import PDF_Rendering
-import PDF_Standard
+import ISO_32000
 import W3C_CSS_Values
 
-extension W3C_CSS_Backgrounds.BorderBottom: PDF.HTML.Style.Context.Modifier {
-    public func apply(to context: inout PDF.HTML.Context) {
+extension W3C_CSS_Backgrounds.BorderBottom: ISO.`32000`.HTML.Style.Context.Modifier {
+    public func apply(to context: inout ISO.`32000`.HTML.Context) {
         guard case .properties(let properties) = self else { return }
 
         let style = properties.style ?? .none
@@ -20,11 +20,11 @@ extension W3C_CSS_Backgrounds.BorderBottom: PDF.HTML.Style.Context.Modifier {
                     currentSize: currentSize,
                     baseFontSize: baseFontSize
                 )
-            }), width != PDF.UserSpace.Size<1>(0)
+            }), width != ISO.`32000`.UserSpace.Size<1>(0)
         else { return }
 
         guard let cssColor = properties.color,
-            let pdfColor = PDF.Color(cssColor)
+            let pdfColor = ISO.`32000`.Color(cssColor)
         else { return }
 
         context.pendingSideBorderBottom = .init(
@@ -35,9 +35,9 @@ extension W3C_CSS_Backgrounds.BorderBottom: PDF.HTML.Style.Context.Modifier {
     }
 }
 
-extension RawProperty: PDF.HTML.Style.Context.Modifier
+extension RawProperty: ISO.`32000`.HTML.Style.Context.Modifier
 where PropertyType: BorderSideProperty {
-    public func apply(to context: inout PDF.HTML.Context) {
+    public func apply(to context: inout ISO.`32000`.HTML.Context) {
         let parts = parseBorderShorthand(self.value)
         PropertyType.applyParsedShorthand(
             width: parts.width,

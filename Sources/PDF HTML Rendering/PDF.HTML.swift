@@ -4,17 +4,17 @@ import PDF_Rendering
 import Renderer
 import Renderer_Document
 
-extension PDF {
+extension ISO.`32000` {
 
     public enum HTML {}
 }
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     public static func render<H: Renderer::Renderer.Document.View>(
-        configuration: PDF.HTML.Configuration = .init(),
+        configuration: ISO.`32000`.HTML.Configuration = .init(),
         @HTML.Builder html: () -> H
-    ) throws(PDF.Context.Text.Error) -> PDF.HTML.Render.Result {
+    ) throws(ISO.`32000`.Context.Text.Error) -> ISO.`32000`.HTML.Render.Result {
         let state = Ownership.Mutable(prepareContext(configuration: configuration))
         var renderCtx = Renderer::Renderer.Document.Context.pdfHTML(state: state)
         renderCtx.render(html())
@@ -22,14 +22,14 @@ extension PDF.HTML {
     }
 }
 
-extension PDF.HTML {
+extension ISO.`32000`.HTML {
 
     public static func pages<
         Content: Renderer::Renderer.Document.View,
         Header: Renderer::Renderer.Document.View,
         Footer: Renderer::Renderer.Document.View
     >(
-        configuration: PDF.HTML.Configuration = .init(),
+        configuration: ISO.`32000`.HTML.Configuration = .init(),
         @HTML.Builder content: () -> Content,
         @HTML.Builder header: @escaping (Page.Info) -> Header = { _ in
             Renderer::Renderer.Document.Empty()
@@ -37,9 +37,9 @@ extension PDF.HTML {
         @HTML.Builder footer: @escaping (Page.Info) -> Footer = { _ in
             Renderer::Renderer.Document.Empty()
         }
-    ) throws(PDF.Context.Text.Error) -> [PDF.Page] {
+    ) throws(ISO.`32000`.Context.Text.Error) -> [ISO.`32000`.Page] {
 
-        let adjustedMargins = PDF.UserSpace.Insets(
+        let adjustedMargins = ISO.`32000`.UserSpace.Insets(
             top: configuration.margins.top + configuration.header.height.underlying,
             leading: configuration.margins.leading,
             bottom: configuration.margins.bottom + configuration.footer.height.underlying,
@@ -60,7 +60,7 @@ extension PDF.HTML {
         let totalPages = contentPages.count
         let pageSectionTitles = pass1State.value.section.pageTitles
 
-        var finalPages: [PDF.Page] = []
+        var finalPages: [ISO.`32000`.Page] = []
 
         for pageNumber in 1...totalPages {
             let pageInfo = Page.Info(
@@ -71,9 +71,9 @@ extension PDF.HTML {
                 date: configuration.documentDate
             )
 
-            var headerContext = PDF.Context(
+            var headerContext = ISO.`32000`.Context(
                 mediaBox: configuration.mediaBox,
-                margins: PDF.UserSpace.Insets(
+                margins: ISO.`32000`.UserSpace.Insets(
                     top: configuration.margins.top,
                     leading: configuration.margins.leading,
                     bottom: configuration.paperSize.height.underlying - configuration.margins.top
@@ -91,9 +91,9 @@ extension PDF.HTML {
             headerState.value.pdf.flush.inline()
             try headerState.value.check()
 
-            var footerContext = PDF.Context(
+            var footerContext = ISO.`32000`.Context(
                 mediaBox: configuration.mediaBox,
-                margins: PDF.UserSpace.Insets(
+                margins: ISO.`32000`.UserSpace.Insets(
                     top: configuration.paperSize.height.underlying - configuration.margins.bottom
                         - configuration.footer.height.underlying,
                     leading: configuration.margins.leading,
@@ -113,7 +113,7 @@ extension PDF.HTML {
 
             let contentPage = contentPages[pageNumber - 1]
 
-            var mergedContents: [PDF.ContentStream] = []
+            var mergedContents: [ISO.`32000`.ContentStream] = []
             if let headerPage = headerState.value.pdf.pages.first {
                 mergedContents.append(contentsOf: headerPage.contents)
             }
@@ -134,7 +134,7 @@ extension PDF.HTML {
                 }
             }
 
-            let mergedPage = PDF.Page(
+            let mergedPage = ISO.`32000`.Page(
                 mediaBox: contentPage.mediaBox,
                 contents: mergedContents,
                 resources: mergedResources,

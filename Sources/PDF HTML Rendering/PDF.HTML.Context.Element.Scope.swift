@@ -1,22 +1,22 @@
 import PDF_Rendering
 import W3C_CSS_Values
 
-extension PDF.HTML.Context.Element {
+extension ISO.`32000`.HTML.Context.Element {
 
     public struct Scope {
         let tagName: String
         let isBlock: Bool
-        let style: PDF.Context.Style.Resolved
-        let llx: PDF.UserSpace.X
-        let urx: PDF.UserSpace.X
+        let style: ISO.`32000`.Context.Style.Resolved
+        let llx: ISO.`32000`.UserSpace.X
+        let urx: ISO.`32000`.UserSpace.X
         let preserveWhitespace: Bool
         let noWrap: Bool
         let linkURL: String?
         let internalLinkId: String?
 
-        let savedTable: PDF.HTML.Context.Table?
+        let savedTable: ISO.`32000`.HTML.Context.Table?
 
-        let savedPendingMargin: PDF.UserSpace.Height
+        let savedPendingMargin: ISO.`32000`.UserSpace.Height
 
         let isVoid: Bool
 
@@ -27,5 +27,5 @@ extension PDF.HTML.Context.Element {
     }
 }
 
-extension PDF.HTML.Context.Element.Scope {
+extension ISO.`32000`.HTML.Context.Element.Scope {
 }

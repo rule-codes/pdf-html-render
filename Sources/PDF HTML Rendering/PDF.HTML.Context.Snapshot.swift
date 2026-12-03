@@ -1,16 +1,16 @@
-extension PDF.HTML.Context {
+extension ISO.`32000`.HTML.Context {
 
     public struct Snapshot: Sendable {
-        public let style: PDF.Context.Style.Resolved
+        public let style: ISO.`32000`.Context.Style.Resolved
 
-        public init(from context: PDF.Context) {
+        public init(from context: ISO.`32000`.Context) {
             self.style = context.style
         }
     }
 }
 
-extension PDF.HTML.Context.Snapshot {
-    public func restore(to context: inout PDF.Context) {
+extension ISO.`32000`.HTML.Context.Snapshot {
+    public func restore(to context: inout ISO.`32000`.Context) {
         context.style = style
 
     }

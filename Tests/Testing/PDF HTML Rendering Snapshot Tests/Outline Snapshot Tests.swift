@@ -16,7 +16,7 @@ extension `Outline Snapshot Tests` {
 extension OutlineSnapshotTests.Snapshot {
     @Test
     func `outline generation`() throws {
-        let document = try PDF.Document(generateOutline: true) {
+        let document = try ISO.`32000`.Document(generateOutline: true) {
             HTML.Document {
                 HTML.H1.Element { "Chapter 1: Introduction" }
                 HTML.Paragraph.Element { "Introduction content goes here." }
@@ -38,7 +38,7 @@ extension OutlineSnapshotTests.Snapshot {
 
     @Test
     func `articles of incorporation style`() throws {
-        let document = try PDF.Document(generateOutline: true) {
+        let document = try ISO.`32000`.Document(generateOutline: true) {
             HTML.Document {
                 HTML.H1.Element { "Articles of Incorporation" }
                     .css.textAlign(.center)
@@ -70,7 +70,7 @@ extension OutlineSnapshotTests.Snapshot {
 
     @Test
     func `single H1 parent`() throws {
-        let document = try PDF.Document(generateOutline: true) {
+        let document = try ISO.`32000`.Document(generateOutline: true) {
             HTML.Document {
                 HTML.H1.Element { "Main Document" }
                 HTML.Paragraph.Element { "Introduction paragraph." }
@@ -88,7 +88,7 @@ extension OutlineSnapshotTests.Snapshot {
 
     @Test
     func `multiple H1 parents`() throws {
-        let document = try PDF.Document(generateOutline: true) {
+        let document = try ISO.`32000`.Document(generateOutline: true) {
             HTML.Document {
                 HTML.H1.Element { "First Chapter" }
                 HTML.Paragraph.Element { "Content." }

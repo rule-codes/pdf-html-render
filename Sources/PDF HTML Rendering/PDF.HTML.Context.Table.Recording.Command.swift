@@ -2,7 +2,7 @@ import Byte
 import Renderer
 import Renderer_Document
 
-extension PDF.HTML.Context.Table.Recording {
+extension ISO.`32000`.HTML.Context.Table.Recording {
 
     enum Command: @unchecked Sendable {
 

@@ -1,13 +1,13 @@
-import PDF_Standard
+import ISO_32000
 
-extension PDF.HTML.Configuration.Table {
+extension ISO.`32000`.HTML.Configuration.Table {
 
     public struct Cell: Sendable, Equatable {
 
-        public var padding: PDF.UserSpace.Size<1>
+        public var padding: ISO.`32000`.UserSpace.Size<1>
 
         public init(
-            padding: PDF.UserSpace.Size<1> = 4
+            padding: ISO.`32000`.UserSpace.Size<1> = 4
         ) {
             self.padding = padding
         }

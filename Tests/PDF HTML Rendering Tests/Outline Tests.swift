@@ -34,7 +34,7 @@ extension `Outline Tests` {
 
         @Test
         func `Raw H1 headings appear in outline`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 HTML.H1.Element { "Main Title" }
                 HTML.Paragraph.Element { "Some content after the title." }
             }
@@ -50,7 +50,7 @@ extension `Outline Tests` {
 
         @Test
         func `H wrapper headings appear in outline`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 H<1> { "Wrapped Title" }
                 HTML.Paragraph.Element { "Some content after the wrapped title." }
             }
@@ -69,7 +69,7 @@ extension `Outline Tests` {
 
         @Test
         func `Raw H1 inside Header container appears in outline`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 HTML.Header.Element {
                     HTML.H1.Element { "Header Title" }
                     HTML.Paragraph.Element { "(A subtitle)" }
@@ -94,7 +94,7 @@ extension `Outline Tests` {
 
         @Test
         func `Mixed raw and wrapped headings all appear in outline`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
 
                 HTML.Header.Element {
                     HTML.H1.Element { "DOCUMENT TITLE" }
@@ -132,7 +132,7 @@ extension `Outline Tests` {
 
         @Test
         func `Document with outline generates correct PDF`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(title: "Outline Test"),
                 generateOutline: true
             ) {
@@ -170,7 +170,7 @@ extension `Outline Tests` {
 
         @Test
         func `H1 with BR elements inside`() throws {
-            let result = try PDF.HTML.render {
+            let result = try ISO.`32000`.HTML.render {
                 HTML.Header.Element {
                     HTML.H1.Element {
                         "ARTICLES OF INCORPORATION"
@@ -201,7 +201,7 @@ extension `Outline Tests` {
 
         @Test
         func `Articles of Incorporation style document`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(title: "Articles of Incorporation"),
                 generateOutline: true
             ) {
@@ -293,7 +293,7 @@ extension `Outline Tests` {
 
         @Test
         func `Single H1 with H3 children - check if parent shows`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(title: "Single H1 Parent Test"),
                 generateOutline: true
             ) {
@@ -327,7 +327,7 @@ extension `Outline Tests` {
 
         @Test
         func `Multiple H1s - check if all parents show`() throws {
-            let doc = try PDF.Document(
+            let doc = try ISO.`32000`.Document(
                 info: .init(title: "Multiple H1 Parents Test"),
                 generateOutline: true
             ) {

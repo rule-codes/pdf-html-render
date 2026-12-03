@@ -1,4 +1,4 @@
-extension PDF.HTML.Context.Table {
+extension ISO.`32000`.HTML.Context.Table {
 
     public struct Grid: Sendable {
 
@@ -6,7 +6,7 @@ extension PDF.HTML.Context.Table {
     }
 }
 
-extension PDF.HTML.Context.Table.Grid {
+extension ISO.`32000`.HTML.Context.Table.Grid {
 
     public mutating func preallocate(rows: Int, columns: Int) {
         guard rows > 0 && columns > 0 else { return }

@@ -1,4 +1,4 @@
-extension PDF.Color {
+extension ISO.`32000`.Color {
 
     public init?(_ color: W3C_CSS_Values.Color) {
 

@@ -1,9 +1,9 @@
 import PDF_Rendering
 
-extension PDF.HTML.Style {
+extension ISO.`32000`.HTML.Style {
 
     public protocol Modifier {
 
-        func apply(to context: inout PDF.Context, configuration: PDF.HTML.Configuration)
+        func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration)
     }
 }
