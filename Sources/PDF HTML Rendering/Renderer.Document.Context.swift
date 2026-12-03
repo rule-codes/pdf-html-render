@@ -89,12 +89,12 @@ extension Renderer.Document.Context {
                 },
                 element: { tagName, isBlock, isVoid, isPreElement in
                     if isBlock {
-                        let isHeading = HTML.Tag.Element<Never>.headingLevel(for: tagName) != nil
+                        let isHeading = WHATWG.HTML.Tag.Element<Never>.headingLevel(for: tagName) != nil
 
                         if !isHeading && state.value.speculativeSnapshot != nil {
                             let lineHeight = state.value.pdf.style.line.height
                             let marginTop = ISO.`32000`.UserSpace.Size<1>(
-                                HTML.Tag.Element<Never>.blockMargins(
+                                WHATWG.HTML.Tag.Element<Never>.blockMargins(
                                     for: tagName,
                                     configuration: state.value.configuration
                                 )?.top ?? .length(.em(0)),

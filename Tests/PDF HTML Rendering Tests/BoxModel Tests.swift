@@ -12,14 +12,14 @@ struct `Margin Tests` {
 
     @Test
     func `marginTop advances Y position`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "FIRST_PARAGRAPH" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "FIRST_PARAGRAPH" }
                 }
                 .css.marginTop(.px(20))
 
-                HTML.Paragraph.Element { "SECOND_PARAGRAPH" }
+                WHATWG.HTML.Paragraph.Element { "SECOND_PARAGRAPH" }
             }
         }
 
@@ -33,14 +33,14 @@ struct `Margin Tests` {
 
     @Test
     func `marginBottom advances Y position after content`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "CONTENT_WITH_MARGIN" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "CONTENT_WITH_MARGIN" }
                 }
                 .css.marginBottom(.px(20))
 
-                HTML.Paragraph.Element { "FOLLOWING_CONTENT" }
+                WHATWG.HTML.Paragraph.Element { "FOLLOWING_CONTENT" }
             }
         }
 
@@ -54,10 +54,10 @@ struct `Margin Tests` {
 
     @Test
     func `marginLeft insets content`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "INDENTED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "INDENTED_CONTENT" }
                 }
                 .css.marginLeft(.px(30))
             }
@@ -72,10 +72,10 @@ struct `Margin Tests` {
 
     @Test
     func `marginRight restricts content width`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "CONTENT_WITH_RIGHT_MARGIN" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "CONTENT_WITH_RIGHT_MARGIN" }
                 }
                 .css.marginRight(.px(30))
             }
@@ -90,10 +90,10 @@ struct `Margin Tests` {
 
     @Test
     func `margin shorthand applies all sides`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "FULLY_MARGINED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "FULLY_MARGINED_CONTENT" }
                 }
                 .css.margin(.px(10))
             }
@@ -108,10 +108,10 @@ struct `Margin Tests` {
 
     @Test
     func `margin with em units scales with font size`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "EM_MARGIN_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "EM_MARGIN_CONTENT" }
                 }
                 .css.marginTop(.em(1.5))
             }
@@ -130,10 +130,10 @@ struct `Padding Tests` {
 
     @Test
     func `paddingTop advances Y position inside element`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "PADDED_TOP_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "PADDED_TOP_CONTENT" }
                 }
                 .css.paddingTop(.px(15))
             }
@@ -148,14 +148,14 @@ struct `Padding Tests` {
 
     @Test
     func `paddingBottom advances Y position after content`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "PADDED_BOTTOM_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "PADDED_BOTTOM_CONTENT" }
                 }
                 .css.paddingBottom(.px(15))
 
-                HTML.Paragraph.Element { "FOLLOWING_ELEMENT" }
+                WHATWG.HTML.Paragraph.Element { "FOLLOWING_ELEMENT" }
             }
         }
 
@@ -169,10 +169,10 @@ struct `Padding Tests` {
 
     @Test
     func `paddingLeft insets content from left edge`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "LEFT_PADDED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "LEFT_PADDED_CONTENT" }
                 }
                 .css.paddingLeft(.px(25))
             }
@@ -187,10 +187,10 @@ struct `Padding Tests` {
 
     @Test
     func `paddingRight insets content from right edge`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "RIGHT_PADDED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "RIGHT_PADDED_CONTENT" }
                 }
                 .css.paddingRight(.px(25))
             }
@@ -205,10 +205,10 @@ struct `Padding Tests` {
 
     @Test
     func `padding shorthand applies all sides`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "FULLY_PADDED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "FULLY_PADDED_CONTENT" }
                 }
                 .css.padding(.px(12))
             }
@@ -223,10 +223,10 @@ struct `Padding Tests` {
 
     @Test
     func `padding with percentage uses parent width`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "PERCENTAGE_PADDED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "PERCENTAGE_PADDED_CONTENT" }
                 }
                 .css.padding(.percent(5))
             }
@@ -245,10 +245,10 @@ struct `Width Tests` {
 
     @Test
     func `explicit width constrains content area`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "WIDTH_CONSTRAINED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "WIDTH_CONSTRAINED_CONTENT" }
                 }
                 .css.width(.px(200))
             }
@@ -263,10 +263,10 @@ struct `Width Tests` {
 
     @Test
     func `width auto uses available space`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "AUTO_WIDTH_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "AUTO_WIDTH_CONTENT" }
                 }
                 .css.width(.auto)
             }
@@ -281,10 +281,10 @@ struct `Width Tests` {
 
     @Test
     func `width percentage uses parent width`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "PERCENT_WIDTH_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "PERCENT_WIDTH_CONTENT" }
                 }
                 .css.width(.percent(50))
             }
@@ -303,10 +303,10 @@ struct `Height Tests` {
 
     @Test
     func `explicit height does not break content`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "HEIGHT_CONSTRAINED_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "HEIGHT_CONSTRAINED_CONTENT" }
                 }
                 .css.height(.px(100))
             }
@@ -321,10 +321,10 @@ struct `Height Tests` {
 
     @Test
     func `height auto computes from content`() throws {
-        struct TestView: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.Paragraph.Element { "AUTO_HEIGHT_CONTENT" }
+        struct TestView: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Paragraph.Element { "AUTO_HEIGHT_CONTENT" }
                 }
                 .css.height(.auto)
             }
@@ -346,10 +346,10 @@ extension `BoxModel Tests` {
 
         @Test
         func `margin and padding combine correctly`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element { "MARGIN_AND_PADDING_CONTENT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element { "MARGIN_AND_PADDING_CONTENT" }
                     }
                     .css.margin(.px(10))
                     .css.padding(.px(15))
@@ -365,11 +365,11 @@ extension `BoxModel Tests` {
 
         @Test
         func `nested elements with box model`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.ContentDivision.Element {
-                            HTML.Paragraph.Element { "DEEPLY_NESTED_CONTENT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.ContentDivision.Element {
+                            WHATWG.HTML.Paragraph.Element { "DEEPLY_NESTED_CONTENT" }
                         }
                         .css.padding(.px(10))
                     }
@@ -386,10 +386,10 @@ extension `BoxModel Tests` {
 
         @Test
         func `width with padding computes content area correctly`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element { "WIDTH_WITH_PADDING_CONTENT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element { "WIDTH_WITH_PADDING_CONTENT" }
                     }
                     .css.width(.px(300))
                     .css.padding(.px(20))
@@ -405,10 +405,10 @@ extension `BoxModel Tests` {
 
         @Test
         func `margin with width centers element`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element { "MARGIN_AUTO_CENTERED_CONTENT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element { "MARGIN_AUTO_CENTERED_CONTENT" }
                     }
                     .css.width(.px(400))
                     .css.marginLeft(.auto)
@@ -431,10 +431,10 @@ extension `BoxModel Tests` {
 
         @Test
         func `padding affects text wrapping`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element {
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element {
                             "This is a longer paragraph that should wrap differently when padding is applied because the content area is reduced by the padding values on the left and right sides."
                         }
                     }
@@ -451,10 +451,10 @@ extension `BoxModel Tests` {
 
         @Test
         func `width constraint affects text wrapping`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element {
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element {
                             "This is content that will wrap more aggressively due to the narrow width constraint applied to its container."
                         }
                     }

@@ -13,7 +13,7 @@ extension ISO.`32000`.HTML {
 
     public static func render<H: Renderer::Renderer.Document.View>(
         configuration: ISO.`32000`.HTML.Configuration = .init(),
-        @HTML.Builder html: () -> H
+        @WHATWG.HTML.Builder html: () -> H
     ) throws(ISO.`32000`.Context.Text.Error) -> ISO.`32000`.HTML.Render.Result {
         let state = Ownership.Mutable(prepareContext(configuration: configuration))
         var renderCtx = Renderer::Renderer.Document.Context.pdfHTML(state: state)
@@ -30,11 +30,11 @@ extension ISO.`32000`.HTML {
         Footer: Renderer::Renderer.Document.View
     >(
         configuration: ISO.`32000`.HTML.Configuration = .init(),
-        @HTML.Builder content: () -> Content,
-        @HTML.Builder header: @escaping (Page.Info) -> Header = { _ in
+        @WHATWG.HTML.Builder content: () -> Content,
+        @WHATWG.HTML.Builder header: @escaping (Page.Info) -> Header = { _ in
             Renderer::Renderer.Document.Empty()
         },
-        @HTML.Builder footer: @escaping (Page.Info) -> Footer = { _ in
+        @WHATWG.HTML.Builder footer: @escaping (Page.Info) -> Footer = { _ in
             Renderer::Renderer.Document.Empty()
         }
     ) throws(ISO.`32000`.Context.Text.Error) -> [ISO.`32000`.Page] {

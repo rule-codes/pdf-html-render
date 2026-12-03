@@ -12,17 +12,17 @@ struct `Rowspan Tests` {
 
     @Test
     func `rowspan cell content should appear inside cell`() throws {
-        struct MinimalRowspanTable: HTML.View {
-            var body: some HTML.View {
-                HTML.Table.Element {
-                    HTML.TableBody.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element(rowspan: 2) { "Spanning" }
-                            HTML.TableDataCell.Element { "Row 1 Data" }
+        struct MinimalRowspanTable: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Table.Element {
+                    WHATWG.HTML.TableBody.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element(rowspan: 2) { "Spanning" }
+                            WHATWG.HTML.TableDataCell.Element { "Row 1 Data" }
                         }
-                        HTML.TableRow.Element {
+                        WHATWG.HTML.TableRow.Element {
 
-                            HTML.TableDataCell.Element { "Row 2 Data" }
+                            WHATWG.HTML.TableDataCell.Element { "Row 2 Data" }
                         }
                     }
                 }
@@ -30,7 +30,7 @@ struct `Rowspan Tests` {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document {
+            WHATWG.HTML.Document {
                 MinimalRowspanTable()
             }
         }
@@ -40,38 +40,38 @@ struct `Rowspan Tests` {
 
     @Test
     func `multiple rowspan cells content positioning`() throws {
-        struct MultipleRowspanTable: HTML.View {
-            var body: some HTML.View {
-                HTML.Table.Element {
-                    HTML.TableHead.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element { "Category" }
-                            HTML.TableHeader.Element { "Item" }
-                            HTML.TableHeader.Element { "Value" }
+        struct MultipleRowspanTable: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Table.Element {
+                    WHATWG.HTML.TableHead.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element { "Category" }
+                            WHATWG.HTML.TableHeader.Element { "Item" }
+                            WHATWG.HTML.TableHeader.Element { "Value" }
                         }
                     }
-                    HTML.TableBody.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element(rowspan: 2) { "Group A" }
-                            HTML.TableDataCell.Element { "Item 1" }
-                            HTML.TableDataCell.Element { "100" }
+                    WHATWG.HTML.TableBody.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element(rowspan: 2) { "Group A" }
+                            WHATWG.HTML.TableDataCell.Element { "Item 1" }
+                            WHATWG.HTML.TableDataCell.Element { "100" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Item 2" }
-                            HTML.TableDataCell.Element { "200" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Item 2" }
+                            WHATWG.HTML.TableDataCell.Element { "200" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element(rowspan: 3) { "Group B" }
-                            HTML.TableDataCell.Element { "Item 3" }
-                            HTML.TableDataCell.Element { "300" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element(rowspan: 3) { "Group B" }
+                            WHATWG.HTML.TableDataCell.Element { "Item 3" }
+                            WHATWG.HTML.TableDataCell.Element { "300" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Item 4" }
-                            HTML.TableDataCell.Element { "400" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Item 4" }
+                            WHATWG.HTML.TableDataCell.Element { "400" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Item 5" }
-                            HTML.TableDataCell.Element { "500" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Item 5" }
+                            WHATWG.HTML.TableDataCell.Element { "500" }
                         }
                     }
                 }
@@ -79,7 +79,7 @@ struct `Rowspan Tests` {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document {
+            WHATWG.HTML.Document {
                 MultipleRowspanTable()
             }
         }
@@ -89,17 +89,17 @@ struct `Rowspan Tests` {
 
     @Test
     func `table without rowspan renders correctly`() throws {
-        struct SimpleTable: HTML.View {
-            var body: some HTML.View {
-                HTML.Table.Element {
-                    HTML.TableBody.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element { "Header 1" }
-                            HTML.TableHeader.Element { "Header 2" }
+        struct SimpleTable: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Table.Element {
+                    WHATWG.HTML.TableBody.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element { "Header 1" }
+                            WHATWG.HTML.TableHeader.Element { "Header 2" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Data 1" }
-                            HTML.TableDataCell.Element { "Data 2" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Data 1" }
+                            WHATWG.HTML.TableDataCell.Element { "Data 2" }
                         }
                     }
                 }
@@ -107,7 +107,7 @@ struct `Rowspan Tests` {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document {
+            WHATWG.HTML.Document {
                 SimpleTable()
             }
         }
@@ -117,48 +117,48 @@ struct `Rowspan Tests` {
 
     @Test
     func `rowspan with thead colspan and tfoot`() throws {
-        struct ComplexTable: HTML.View {
-            var body: some HTML.View {
-                HTML.Table.Element {
-                    HTML.TableHead.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element { "Category" }
-                            HTML.TableHeader.Element(colspan: 2) { "Details" }
-                            HTML.TableHeader.Element { "Status" }
+        struct ComplexTable: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.Table.Element {
+                    WHATWG.HTML.TableHead.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element { "Category" }
+                            WHATWG.HTML.TableHeader.Element(colspan: 2) { "Details" }
+                            WHATWG.HTML.TableHeader.Element { "Status" }
                         }
                     }
-                    HTML.TableBody.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element(rowspan: 2) { "Rendering" }
-                            HTML.TableDataCell.Element { "Tables" }
-                            HTML.TableDataCell.Element { "Full support" }
-                            HTML.TableDataCell.Element { "OK" }
+                    WHATWG.HTML.TableBody.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element(rowspan: 2) { "Rendering" }
+                            WHATWG.HTML.TableDataCell.Element { "Tables" }
+                            WHATWG.HTML.TableDataCell.Element { "Full support" }
+                            WHATWG.HTML.TableDataCell.Element { "OK" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Lists" }
-                            HTML.TableDataCell.Element { "Full support" }
-                            HTML.TableDataCell.Element { "OK" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Lists" }
+                            WHATWG.HTML.TableDataCell.Element { "Full support" }
+                            WHATWG.HTML.TableDataCell.Element { "OK" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableHeader.Element(rowspan: 3) { "Typography" }
-                            HTML.TableDataCell.Element { "Headings" }
-                            HTML.TableDataCell.Element { "H1-H6" }
-                            HTML.TableDataCell.Element { "OK" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableHeader.Element(rowspan: 3) { "Typography" }
+                            WHATWG.HTML.TableDataCell.Element { "Headings" }
+                            WHATWG.HTML.TableDataCell.Element { "H1-H6" }
+                            WHATWG.HTML.TableDataCell.Element { "OK" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Inline styles" }
-                            HTML.TableDataCell.Element { "Bold, italic" }
-                            HTML.TableDataCell.Element { "OK" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Inline styles" }
+                            WHATWG.HTML.TableDataCell.Element { "Bold, italic" }
+                            WHATWG.HTML.TableDataCell.Element { "OK" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "Links" }
-                            HTML.TableDataCell.Element { "Clickable" }
-                            HTML.TableDataCell.Element { "OK" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "Links" }
+                            WHATWG.HTML.TableDataCell.Element { "Clickable" }
+                            WHATWG.HTML.TableDataCell.Element { "OK" }
                         }
                     }
-                    HTML.TableFoot.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element(colspan: 4) { "All features implemented" }
+                    WHATWG.HTML.TableFoot.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element(colspan: 4) { "All features implemented" }
                         }
                     }
                 }
@@ -166,7 +166,7 @@ struct `Rowspan Tests` {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document {
+            WHATWG.HTML.Document {
                 ComplexTable()
             }
         }

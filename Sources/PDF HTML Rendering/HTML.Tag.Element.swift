@@ -1,7 +1,7 @@
 import HTML_Rendering_Core
 import PDF_Rendering
 
-extension HTML.Tag.Element {
+extension WHATWG.HTML.Tag.Element {
 
     static func drawCellBorder(
         bounds: ISO.`32000`.UserSpace.Rectangle,
@@ -147,7 +147,7 @@ extension HTML.Tag.Element {
     }
 }
 
-extension HTML.Tag.Element {
+extension WHATWG.HTML.Tag.Element {
 
     static func applyTagStyle(_ tagName: String, context: inout ISO.`32000`.HTML.Context) {
         switch tagName {

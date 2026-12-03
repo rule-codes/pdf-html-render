@@ -10,18 +10,18 @@ import Testing
 
 struct H<let N: Int> {
 
-    @HTML.Builder
+    @WHATWG.HTML.Builder
     func callAsFunction(
-        @HTML.Builder _ content: () -> some HTML.View
-    ) -> some HTML.View {
+        @WHATWG.HTML.Builder _ content: () -> some WHATWG.HTML.View
+    ) -> some WHATWG.HTML.View {
         switch N {
-        case 1: HTML.H1.Element { content() }.css.pageBreakAfter(.avoid)
-        case 2: HTML.H2.Element { content() }.css.pageBreakAfter(.avoid)
-        case 3: HTML.H3.Element { content() }.css.pageBreakAfter(.avoid)
-        case 4: HTML.H4.Element { content() }.css.pageBreakAfter(.avoid)
-        case 5: HTML.H5.Element { content() }.css.pageBreakAfter(.avoid)
-        case 6: HTML.H6.Element { content() }.css.pageBreakAfter(.avoid)
-        default: HTML.H1.Element { content() }.css.pageBreakAfter(.avoid)
+        case 1: WHATWG.HTML.H1.Element { content() }.css.pageBreakAfter(.avoid)
+        case 2: WHATWG.HTML.H2.Element { content() }.css.pageBreakAfter(.avoid)
+        case 3: WHATWG.HTML.H3.Element { content() }.css.pageBreakAfter(.avoid)
+        case 4: WHATWG.HTML.H4.Element { content() }.css.pageBreakAfter(.avoid)
+        case 5: WHATWG.HTML.H5.Element { content() }.css.pageBreakAfter(.avoid)
+        case 6: WHATWG.HTML.H6.Element { content() }.css.pageBreakAfter(.avoid)
+        default: WHATWG.HTML.H1.Element { content() }.css.pageBreakAfter(.avoid)
         }
     }
 }
@@ -35,8 +35,8 @@ extension `Outline Tests` {
         @Test
         func `Raw H1 headings appear in outline`() throws {
             let result = try ISO.`32000`.HTML.render {
-                HTML.H1.Element { "Main Title" }
-                HTML.Paragraph.Element { "Some content after the title." }
+                WHATWG.HTML.H1.Element { "Main Title" }
+                WHATWG.HTML.Paragraph.Element { "Some content after the title." }
             }
 
             print("DEBUG TEST: Raw H1 - collected \(result.headings.count) headings")
@@ -52,7 +52,7 @@ extension `Outline Tests` {
         func `H wrapper headings appear in outline`() throws {
             let result = try ISO.`32000`.HTML.render {
                 H<1> { "Wrapped Title" }
-                HTML.Paragraph.Element { "Some content after the wrapped title." }
+                WHATWG.HTML.Paragraph.Element { "Some content after the wrapped title." }
             }
 
             print("DEBUG TEST: H<1> wrapper - collected \(result.headings.count) headings")
@@ -70,11 +70,11 @@ extension `Outline Tests` {
         @Test
         func `Raw H1 inside Header container appears in outline`() throws {
             let result = try ISO.`32000`.HTML.render {
-                HTML.Header.Element {
-                    HTML.H1.Element { "Header Title" }
-                    HTML.Paragraph.Element { "(A subtitle)" }
+                WHATWG.HTML.Header.Element {
+                    WHATWG.HTML.H1.Element { "Header Title" }
+                    WHATWG.HTML.Paragraph.Element { "(A subtitle)" }
                 }
-                HTML.Paragraph.Element { "Body content." }
+                WHATWG.HTML.Paragraph.Element { "Body content." }
             }
 
             print("DEBUG TEST: Raw H1 inside Header - collected \(result.headings.count) headings")
@@ -96,21 +96,21 @@ extension `Outline Tests` {
         func `Mixed raw and wrapped headings all appear in outline`() throws {
             let result = try ISO.`32000`.HTML.render {
 
-                HTML.Header.Element {
-                    HTML.H1.Element { "DOCUMENT TITLE" }
-                    HTML.Paragraph.Element { "(A Corporation)" }
+                WHATWG.HTML.Header.Element {
+                    WHATWG.HTML.H1.Element { "DOCUMENT TITLE" }
+                    WHATWG.HTML.Paragraph.Element { "(A Corporation)" }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "ARTICLE I" }
                     H<4> { "NAME" }
-                    HTML.Paragraph.Element { "The name of this corporation is Test Corp." }
+                    WHATWG.HTML.Paragraph.Element { "The name of this corporation is Test Corp." }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "ARTICLE II" }
                     H<4> { "PURPOSE" }
-                    HTML.Paragraph.Element { "The purpose of this corporation is testing." }
+                    WHATWG.HTML.Paragraph.Element { "The purpose of this corporation is testing." }
                 }
             }
 
@@ -136,19 +136,19 @@ extension `Outline Tests` {
                 info: .init(title: "Outline Test"),
                 generateOutline: true
             ) {
-                HTML.Header.Element {
-                    HTML.H1.Element { "MAIN DOCUMENT TITLE" }
-                    HTML.Paragraph.Element { "(Subtitle)" }
+                WHATWG.HTML.Header.Element {
+                    WHATWG.HTML.H1.Element { "MAIN DOCUMENT TITLE" }
+                    WHATWG.HTML.Paragraph.Element { "(Subtitle)" }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "SECTION ONE" }
-                    HTML.Paragraph.Element { "Content for section one." }
+                    WHATWG.HTML.Paragraph.Element { "Content for section one." }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "SECTION TWO" }
-                    HTML.Paragraph.Element { "Content for section two." }
+                    WHATWG.HTML.Paragraph.Element { "Content for section two." }
                 }
             }
 
@@ -171,16 +171,16 @@ extension `Outline Tests` {
         @Test
         func `H1 with BR elements inside`() throws {
             let result = try ISO.`32000`.HTML.render {
-                HTML.Header.Element {
-                    HTML.H1.Element {
+                WHATWG.HTML.Header.Element {
+                    WHATWG.HTML.H1.Element {
                         "ARTICLES OF INCORPORATION"
-                        HTML.BR.Element()
+                        WHATWG.HTML.BR.Element()
                         "OF"
-                        HTML.BR.Element()
+                        WHATWG.HTML.BR.Element()
                         "TEST CORPORATION"
                     }.css.textAlign(.center)
                 }
-                HTML.Paragraph.Element { "Body content." }
+                WHATWG.HTML.Paragraph.Element { "Body content." }
             }
 
             print("DEBUG TEST: H1 with BR - collected \(result.headings.count) headings")
@@ -206,35 +206,35 @@ extension `Outline Tests` {
                 generateOutline: true
             ) {
 
-                HTML.Header.Element {
-                    HTML.H1.Element {
+                WHATWG.HTML.Header.Element {
+                    WHATWG.HTML.H1.Element {
                         "ARTICLES OF INCORPORATION"
-                        HTML.BR.Element()
+                        WHATWG.HTML.BR.Element()
                         "OF"
-                        HTML.BR.Element()
+                        WHATWG.HTML.BR.Element()
                         "TEST CORPORATION, INC."
                     }.css.textAlign(.center)
-                    HTML.Paragraph.Element { "(A Nevada Corporation)" }.css.textAlign(.center)
-                    HTML.Paragraph.Element { "(Pursuant to Chapter 78 of the Nevada Revised Statutes)" }.css
+                    WHATWG.HTML.Paragraph.Element { "(A Nevada Corporation)" }.css.textAlign(.center)
+                    WHATWG.HTML.Paragraph.Element { "(Pursuant to Chapter 78 of the Nevada Revised Statutes)" }.css
                         .textAlign(.center)
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "ARTICLE I" }
                     H<4> { "NAME" }
-                    HTML.Paragraph.Element { "The name of this corporation is TEST CORPORATION, INC." }
+                    WHATWG.HTML.Paragraph.Element { "The name of this corporation is TEST CORPORATION, INC." }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "ARTICLE II" }
                     H<4> { "REGISTERED AGENT" }
-                    HTML.Paragraph.Element { "The registered agent is located at 123 Main Street." }
+                    WHATWG.HTML.Paragraph.Element { "The registered agent is located at 123 Main Street." }
                 }
 
-                HTML.Section.Element {
+                WHATWG.HTML.Section.Element {
                     H<3> { "ARTICLE III" }
                     H<4> { "PURPOSE" }
-                    HTML.Paragraph.Element { "The purpose is to engage in any lawful activity." }
+                    WHATWG.HTML.Paragraph.Element { "The purpose is to engage in any lawful activity." }
                 }
             }
 
@@ -298,21 +298,21 @@ extension `Outline Tests` {
                 generateOutline: true
             ) {
 
-                HTML.H1.Element { "DOCUMENT TITLE" }
+                WHATWG.HTML.H1.Element { "DOCUMENT TITLE" }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "Section 1" }
-                    HTML.Paragraph.Element { "Content for section 1." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "Section 1" }
+                    WHATWG.HTML.Paragraph.Element { "Content for section 1." }
                 }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "Section 2" }
-                    HTML.Paragraph.Element { "Content for section 2." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "Section 2" }
+                    WHATWG.HTML.Paragraph.Element { "Content for section 2." }
                 }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "Section 3" }
-                    HTML.Paragraph.Element { "Content for section 3." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "Section 3" }
+                    WHATWG.HTML.Paragraph.Element { "Content for section 3." }
                 }
             }
 
@@ -332,28 +332,28 @@ extension `Outline Tests` {
                 generateOutline: true
             ) {
 
-                HTML.H1.Element { "FIRST DOCUMENT" }
+                WHATWG.HTML.H1.Element { "FIRST DOCUMENT" }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "First Section 1" }
-                    HTML.Paragraph.Element { "Content." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "First Section 1" }
+                    WHATWG.HTML.Paragraph.Element { "Content." }
                 }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "First Section 2" }
-                    HTML.Paragraph.Element { "Content." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "First Section 2" }
+                    WHATWG.HTML.Paragraph.Element { "Content." }
                 }
 
-                HTML.H1.Element { "SECOND DOCUMENT" }
+                WHATWG.HTML.H1.Element { "SECOND DOCUMENT" }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "Second Section 1" }
-                    HTML.Paragraph.Element { "Content." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "Second Section 1" }
+                    WHATWG.HTML.Paragraph.Element { "Content." }
                 }
 
-                HTML.Section.Element {
-                    HTML.H3.Element { "Second Section 2" }
-                    HTML.Paragraph.Element { "Content." }
+                WHATWG.HTML.Section.Element {
+                    WHATWG.HTML.H3.Element { "Second Section 2" }
+                    WHATWG.HTML.Paragraph.Element { "Content." }
                 }
             }
 

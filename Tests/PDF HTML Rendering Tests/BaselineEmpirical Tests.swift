@@ -73,11 +73,11 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `default cell content baseline is at top of cell padding-inset area`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "ANCHOR" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "ANCHOR" }
                         }
                     }
                 }
@@ -95,12 +95,12 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `td width percent 100 yields proportional column allocation`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "LEFT" }.css.width(.percent(100))
-                            HTML.TableDataCell.Element { "RIGHT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "LEFT" }.css.width(.percent(100))
+                            WHATWG.HTML.TableDataCell.Element { "RIGHT" }
                         }
                     }
                 }
@@ -122,17 +122,17 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `default border-collapse draws shared cell edges (fewer strokes than separate)`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "A" }
-                                HTML.TableDataCell.Element { "B" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "A" }
+                                WHATWG.HTML.TableDataCell.Element { "B" }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "C" }
-                                HTML.TableDataCell.Element { "D" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "C" }
+                                WHATWG.HTML.TableDataCell.Element { "D" }
                             }
                         }
                     }
@@ -148,17 +148,17 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `configuration with table border width 0 produces zero border strokes`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "X" }
-                                HTML.TableDataCell.Element { "Y" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "X" }
+                                WHATWG.HTML.TableDataCell.Element { "Y" }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Z" }
-                                HTML.TableDataCell.Element { "W" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Z" }
+                                WHATWG.HTML.TableDataCell.Element { "W" }
                             }
                         }
                     }
@@ -176,12 +176,12 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `discriminating: isolated 2-col table cells render side-by-side`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "ALPHA" }.css.width(.percent(60))
-                            HTML.TableDataCell.Element { "BETA" }.css.width(.percent(40))
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "ALPHA" }.css.width(.percent(60))
+                            WHATWG.HTML.TableDataCell.Element { "BETA" }.css.width(.percent(40))
                         }
                     }
                 }
@@ -203,10 +203,10 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `white-space nowrap suppresses wrap-on-overflow line-breaks`() throws {
-            struct WideText: HTML.View {
+            struct WideText: WHATWG.HTML.View {
                 let nowrap: Bool
-                var body: some HTML.View {
-                    HTML.Paragraph.Element {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Paragraph.Element {
                         "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
                     }
                     .css.whiteSpace(nowrap ? .nowrap : .normal)
@@ -228,12 +228,12 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `outer table css width(.percent(100)) does not collapse layout box`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "LEFT" }.css.width(.percent(100))
-                            HTML.TableDataCell.Element { "RIGHT" }
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "LEFT" }.css.width(.percent(100))
+                            WHATWG.HTML.TableDataCell.Element { "RIGHT" }
                         }
                     }
                     .css.width(.percent(100))
@@ -252,18 +252,18 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `sibling tables: second table column-width hints reach their state`() throws {
-            struct TestView: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "A1" }.css.width(.percent(60))
-                            HTML.TableDataCell.Element { "B1" }.css.width(.percent(40))
+            struct TestView: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "A1" }.css.width(.percent(60))
+                            WHATWG.HTML.TableDataCell.Element { "B1" }.css.width(.percent(40))
                         }
                     }
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "A2" }.css.width(.percent(60))
-                            HTML.TableDataCell.Element { "B2" }.css.width(.percent(40))
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "A2" }.css.width(.percent(60))
+                            WHATWG.HTML.TableDataCell.Element { "B2" }.css.width(.percent(40))
                         }
                     }
                 }
@@ -290,30 +290,30 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `Void elements before sibling cell do not nil context.table`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element {
-                                HTML.Tag.Element(tag: "b") { "LBOLD" }
-                                HTML.Tag.Element<Never>(tag: "br")
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Tag.Element(tag: "b") { "LBOLD" }
+                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                 "L1"
-                                HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                 "L2"
-                                HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                 "L3"
-                                HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                 "L4"
-                                HTML.Tag.Element<Never>(tag: "br")
-                                HTML.Table.Element {
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "" }
-                                        HTML.TableDataCell.Element { "" }
+                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.Table.Element {
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "" }
+                                        WHATWG.HTML.TableDataCell.Element { "" }
                                     }
                                 }
                             }.css.verticalAlign(.top).width(.percent(100))
-                            HTML.TableDataCell.Element {
-                                HTML.Tag.Element(tag: "h3") { "HEADING" }
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Tag.Element(tag: "h3") { "HEADING" }
                             }.css.verticalAlign(.top)
                         }
                     }
@@ -341,149 +341,149 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-11: nested-table mid-row break does not force next block to new page`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
 
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F01" }
-                            HTML.TableDataCell.Element { "v01" }
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F01" }
+                            WHATWG.HTML.TableDataCell.Element { "v01" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F02" }
-                            HTML.TableDataCell.Element { "v02" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F02" }
+                            WHATWG.HTML.TableDataCell.Element { "v02" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F03" }
-                            HTML.TableDataCell.Element { "v03" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F03" }
+                            WHATWG.HTML.TableDataCell.Element { "v03" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F04" }
-                            HTML.TableDataCell.Element { "v04" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F04" }
+                            WHATWG.HTML.TableDataCell.Element { "v04" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F05" }
-                            HTML.TableDataCell.Element { "v05" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F05" }
+                            WHATWG.HTML.TableDataCell.Element { "v05" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F06" }
-                            HTML.TableDataCell.Element { "v06" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F06" }
+                            WHATWG.HTML.TableDataCell.Element { "v06" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F07" }
-                            HTML.TableDataCell.Element { "v07" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F07" }
+                            WHATWG.HTML.TableDataCell.Element { "v07" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F08" }
-                            HTML.TableDataCell.Element { "v08" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F08" }
+                            WHATWG.HTML.TableDataCell.Element { "v08" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F09" }
-                            HTML.TableDataCell.Element { "v09" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F09" }
+                            WHATWG.HTML.TableDataCell.Element { "v09" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F10" }
-                            HTML.TableDataCell.Element { "v10" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F10" }
+                            WHATWG.HTML.TableDataCell.Element { "v10" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F11" }
-                            HTML.TableDataCell.Element { "v11" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F11" }
+                            WHATWG.HTML.TableDataCell.Element { "v11" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F12" }
-                            HTML.TableDataCell.Element { "v12" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F12" }
+                            WHATWG.HTML.TableDataCell.Element { "v12" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F13" }
-                            HTML.TableDataCell.Element { "v13" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F13" }
+                            WHATWG.HTML.TableDataCell.Element { "v13" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F14" }
-                            HTML.TableDataCell.Element { "v14" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F14" }
+                            WHATWG.HTML.TableDataCell.Element { "v14" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F15" }
-                            HTML.TableDataCell.Element { "v15" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F15" }
+                            WHATWG.HTML.TableDataCell.Element { "v15" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F16" }
-                            HTML.TableDataCell.Element { "v16" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F16" }
+                            WHATWG.HTML.TableDataCell.Element { "v16" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F17" }
-                            HTML.TableDataCell.Element { "v17" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F17" }
+                            WHATWG.HTML.TableDataCell.Element { "v17" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F18" }
-                            HTML.TableDataCell.Element { "v18" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F18" }
+                            WHATWG.HTML.TableDataCell.Element { "v18" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F19" }
-                            HTML.TableDataCell.Element { "v19" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F19" }
+                            WHATWG.HTML.TableDataCell.Element { "v19" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F20" }
-                            HTML.TableDataCell.Element { "v20" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F20" }
+                            WHATWG.HTML.TableDataCell.Element { "v20" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F21" }
-                            HTML.TableDataCell.Element { "v21" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F21" }
+                            WHATWG.HTML.TableDataCell.Element { "v21" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F22" }
-                            HTML.TableDataCell.Element { "v22" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F22" }
+                            WHATWG.HTML.TableDataCell.Element { "v22" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F23" }
-                            HTML.TableDataCell.Element { "v23" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F23" }
+                            WHATWG.HTML.TableDataCell.Element { "v23" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F24" }
-                            HTML.TableDataCell.Element { "v24" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F24" }
+                            WHATWG.HTML.TableDataCell.Element { "v24" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F25" }
-                            HTML.TableDataCell.Element { "v25" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F25" }
+                            WHATWG.HTML.TableDataCell.Element { "v25" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F26" }
-                            HTML.TableDataCell.Element { "v26" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F26" }
+                            WHATWG.HTML.TableDataCell.Element { "v26" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F27" }
-                            HTML.TableDataCell.Element { "v27" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F27" }
+                            WHATWG.HTML.TableDataCell.Element { "v27" }
                         }
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "F28" }
-                            HTML.TableDataCell.Element { "v28" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "F28" }
+                            WHATWG.HTML.TableDataCell.Element { "v28" }
                         }
                     }
-                    HTML.Tag.Element<Never>(tag: "hr")
+                    WHATWG.HTML.Tag.Element<Never>(tag: "hr")
 
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { HTML.Empty() }.css.width(.percent(100))
-                            HTML.TableDataCell.Element {
-                                HTML.Table.Element {
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "Bedrag" }
-                                        HTML.TableDataCell.Element { "€ 6000" }
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Empty() }.css.width(.percent(100))
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Table.Element {
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "Bedrag" }
+                                        WHATWG.HTML.TableDataCell.Element { "€ 6000" }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "BTW" }
-                                        HTML.TableDataCell.Element { "€ 1260" }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "BTW" }
+                                        WHATWG.HTML.TableDataCell.Element { "€ 1260" }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "TOTALMARKER" }
-                                        HTML.TableDataCell.Element { "€ 7260" }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "TOTALMARKER" }
+                                        WHATWG.HTML.TableDataCell.Element { "€ 7260" }
                                     }
                                 }
                             }
                         }
                     }.css.borderCollapse(.collapse)
-                    HTML.Tag.Element<Never>(tag: "br")
-                    HTML.Tag.Element<Never>(tag: "br")
-                    HTML.Paragraph.Element { "AFTER_PAYMENT_MARKER" }
+                    WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                    WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                    WHATWG.HTML.Paragraph.Element { "AFTER_PAYMENT_MARKER" }
                 }
             }
 
@@ -512,14 +512,14 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `Width constraint does not leak into descendant box-model resolution`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "LEFT" }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "LEFT" }
                                 .css.verticalAlign(.top).width(.percent(100))
-                            HTML.TableDataCell.Element {
-                                HTML.Tag.Element(tag: "h3") { "RIGHT" }
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Tag.Element(tag: "h3") { "RIGHT" }
                                     .css.margin(top: 0).margin(bottom: 0)
                                     .textAlign(.right)
                             }.css.verticalAlign(.top)
@@ -548,20 +548,20 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-E1: nested 2-col table cells render side-by-side`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "OUTER_LEFT" }
-                            HTML.TableDataCell.Element {
-                                HTML.Table.Element {
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "LABEL1" }
-                                        HTML.TableDataCell.Element { "VALUE1" }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "OUTER_LEFT" }
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Table.Element {
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "LABEL1" }
+                                        WHATWG.HTML.TableDataCell.Element { "VALUE1" }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { "LABEL2" }
-                                        HTML.TableDataCell.Element { "VALUE2" }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { "LABEL2" }
+                                        WHATWG.HTML.TableDataCell.Element { "VALUE2" }
                                     }
                                 }
                             }
@@ -606,38 +606,38 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-E2: row height stable across rows with same visible content shape`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "OUTER_LEFT" }.css.verticalAlign(.top)
-                            HTML.TableDataCell.Element {
-                                HTML.Table.Element {
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "L1" } }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "OUTER_LEFT" }.css.verticalAlign(.top)
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Table.Element {
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "alpha beta gamma delta" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "alpha beta gamma delta" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "L2" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "no-spaces-here" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "no-spaces-here" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "L3" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "still-no-spaces" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "still-no-spaces" }
                                         }
                                     }
                                 }
@@ -667,59 +667,59 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-E3: row height stable after preceding multi-line br-stack row`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "OUTER_LEFT" }.css.verticalAlign(.top)
-                            HTML.TableDataCell.Element {
-                                HTML.Table.Element {
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "OUTER_LEFT" }.css.verticalAlign(.top)
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Table.Element {
 
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Empty() }
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "ADDR1" }
-                                            HTML.Tag.Element<Never>(tag: "br")
-                                            HTML.Tag.Element(tag: "small") { "ADDR2" }
-                                            HTML.Tag.Element<Never>(tag: "br")
-                                            HTML.Tag.Element(tag: "small") { "ADDR3" }
-                                            HTML.Tag.Element<Never>(tag: "br")
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Empty() }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR1" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR2" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR3" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                         }
                                     }
 
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M1" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "value one two three" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "value one two three" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M2" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "nospaces-here" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "nospaces-here" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M3" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "anothernospaces" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "anothernospaces" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M4" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M4" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "fourthrow" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "fourthrow" } }
                                     }
                                 }
                                 .css.borderCollapse(.collapse)
@@ -754,58 +754,58 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-E4: Letter.Header + Letter.Sender exact-shape replica`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "RECIPIENT" }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "RECIPIENT" }
                                 .css.verticalAlign(.top).width(.percent(100))
-                            HTML.TableDataCell.Element {
-                                HTML.Tag.Element(tag: "h3") { "SENDER_NAME" }
+                            WHATWG.HTML.TableDataCell.Element {
+                                WHATWG.HTML.Tag.Element(tag: "h3") { "SENDER_NAME" }
                                     .css.margin(top: 0).margin(bottom: 0).textAlign(.right)
-                                HTML.Table.Element {
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Empty() }
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "ADDR1" }
-                                            HTML.Tag.Element<Never>(tag: "br")
-                                            HTML.Tag.Element(tag: "small") { "ADDR2" }
-                                            HTML.Tag.Element<Never>(tag: "br")
-                                            HTML.Tag.Element(tag: "small") { "ADDR3" }
-                                            HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.Table.Element {
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Empty() }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR1" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR2" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR3" }
+                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M1" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "v one two three" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "v one two three" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M2" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "nospaces" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "nospaces" } }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M3" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element {
-                                            HTML.Tag.Element(tag: "small") { "anothernospaces" }
+                                        WHATWG.HTML.TableDataCell.Element {
+                                            WHATWG.HTML.Tag.Element(tag: "small") { "anothernospaces" }
                                         }
                                     }
-                                    HTML.TableRow.Element {
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "M4" } }
+                                    WHATWG.HTML.TableRow.Element {
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M4" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        HTML.TableDataCell.Element { HTML.Tag.Element(tag: "small") { "fourthrow" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "fourthrow" } }
                                     }
                                 }
                                 .css.borderCollapse(.collapse)
@@ -839,11 +839,11 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `C-E5: paragraph wraps despite nowrap child in middle`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Paragraph.Element {
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Paragraph.Element {
                         "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
-                        HTML.Text("NOWRAP_TOKEN").css.whiteSpace(.nowrap)
+                        WHATWG.HTML.Text("NOWRAP_TOKEN").css.whiteSpace(.nowrap)
                         " Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
                     }
                 }
@@ -858,14 +858,14 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `css.borderBottom on TR emits one horizontal stroke at row bottom`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "TOPCELL" }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "TOPCELL" }
                         }.css.borderBottom(.init(.px(1), .solid, .hex("000000")))
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "BOTTOMCELL" }
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "BOTTOMCELL" }
                         }
                     }.css.borderCollapse(.separate)
                 }
@@ -884,11 +884,11 @@ extension `BaselineEmpirical Tests` {
 
         @Test
         func `css.borderBottom with double style emits two parallel strokes`() throws {
-            struct V: HTML.View {
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableRow.Element {
-                            HTML.TableDataCell.Element { "CELL" }
+            struct V: WHATWG.HTML.View {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableRow.Element {
+                            WHATWG.HTML.TableDataCell.Element { "CELL" }
                                 .css.borderBottom(.init(.px(3), .double, .hex("000000")))
                         }
                     }.css.borderCollapse(.separate)

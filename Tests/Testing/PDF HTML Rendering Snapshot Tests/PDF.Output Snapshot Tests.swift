@@ -20,40 +20,40 @@ extension `PDF.Output Snapshot Tests`.`PDFOutput Snapshot Tests` {
 extension PDFOutputSnapshotTests.Snapshot {
     @Test
     func `basic HTML`() throws {
-        struct SampleDocument: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.H1.Element { "HTML to PDF Test Document" }
-                    HTML.Paragraph.Element { "This document demonstrates basic HTML to PDF rendering." }
+        struct SampleDocument: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.H1.Element { "HTML to PDF Test Document" }
+                    WHATWG.HTML.Paragraph.Element { "This document demonstrates basic HTML to PDF rendering." }
 
-                    HTML.H2.Element { "Text Formatting" }
-                    HTML.Paragraph.Element {
+                    WHATWG.HTML.H2.Element { "Text Formatting" }
+                    WHATWG.HTML.Paragraph.Element {
                         "Normal text with "
-                        HTML.StrongImportance.Element { "bold" }
+                        WHATWG.HTML.StrongImportance.Element { "bold" }
                         " and "
-                        HTML.Emphasis.Element { "italic" }
+                        WHATWG.HTML.Emphasis.Element { "italic" }
                         " formatting."
                     }
 
-                    HTML.H2.Element { "Lists" }
-                    HTML.UnorderedList.Element {
-                        HTML.ListItem.Element { "First item" }
-                        HTML.ListItem.Element { "Second item" }
-                        HTML.ListItem.Element { "Third item" }
+                    WHATWG.HTML.H2.Element { "Lists" }
+                    WHATWG.HTML.UnorderedList.Element {
+                        WHATWG.HTML.ListItem.Element { "First item" }
+                        WHATWG.HTML.ListItem.Element { "Second item" }
+                        WHATWG.HTML.ListItem.Element { "Third item" }
                     }
 
-                    HTML.H2.Element { "Ordered List" }
-                    HTML.OrderedList.Element {
-                        HTML.ListItem.Element { "Step one" }
-                        HTML.ListItem.Element { "Step two" }
-                        HTML.ListItem.Element { "Step three" }
+                    WHATWG.HTML.H2.Element { "Ordered List" }
+                    WHATWG.HTML.OrderedList.Element {
+                        WHATWG.HTML.ListItem.Element { "Step one" }
+                        WHATWG.HTML.ListItem.Element { "Step two" }
+                        WHATWG.HTML.ListItem.Element { "Step three" }
                     }
                 }
             }
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document { SampleDocument() }
+            WHATWG.HTML.Document { SampleDocument() }
         }
 
         snapshot(as: .pdf, named: "basic-html") { document }
@@ -61,33 +61,33 @@ extension PDFOutputSnapshotTests.Snapshot {
 
     @Test
     func `table`() throws {
-        struct TableDocument: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.H1.Element { "Table Test" }
-                    HTML.Table.Element {
-                        HTML.TableHead.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableHeader.Element { "Name" }
-                                HTML.TableHeader.Element { "Age" }
-                                HTML.TableHeader.Element { "City" }
+        struct TableDocument: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.H1.Element { "Table Test" }
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableHead.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableHeader.Element { "Name" }
+                                WHATWG.HTML.TableHeader.Element { "Age" }
+                                WHATWG.HTML.TableHeader.Element { "City" }
                             }
                         }
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Alice" }
-                                HTML.TableDataCell.Element { "30" }
-                                HTML.TableDataCell.Element { "New York" }
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Alice" }
+                                WHATWG.HTML.TableDataCell.Element { "30" }
+                                WHATWG.HTML.TableDataCell.Element { "New York" }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Bob" }
-                                HTML.TableDataCell.Element { "25" }
-                                HTML.TableDataCell.Element { "Los Angeles" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Bob" }
+                                WHATWG.HTML.TableDataCell.Element { "25" }
+                                WHATWG.HTML.TableDataCell.Element { "Los Angeles" }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Charlie" }
-                                HTML.TableDataCell.Element { "35" }
-                                HTML.TableDataCell.Element { "Chicago" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Charlie" }
+                                WHATWG.HTML.TableDataCell.Element { "35" }
+                                WHATWG.HTML.TableDataCell.Element { "Chicago" }
                             }
                         }
                     }
@@ -96,7 +96,7 @@ extension PDFOutputSnapshotTests.Snapshot {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document { TableDocument() }
+            WHATWG.HTML.Document { TableDocument() }
         }
 
         snapshot(as: .pdf, named: "table") { document }
@@ -104,12 +104,12 @@ extension PDFOutputSnapshotTests.Snapshot {
 
     @Test
     func `multi-page`() throws {
-        struct MultiPageDocument: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.H1.Element { "Multi-Page Document" }
+        struct MultiPageDocument: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.H1.Element { "Multi-Page Document" }
                     (1...30).forEach { i in
-                        HTML.Paragraph.Element {
+                        WHATWG.HTML.Paragraph.Element {
                             "Paragraph \(i): This is some sample content that helps fill the page. When enough paragraphs accumulate, the content will flow onto subsequent pages. This tests the page break handling in the HTML to PDF renderer."
                         }
                     }
@@ -118,7 +118,7 @@ extension PDFOutputSnapshotTests.Snapshot {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document { MultiPageDocument() }
+            WHATWG.HTML.Document { MultiPageDocument() }
         }
 
         snapshot(as: .pdf, named: "multi-page") { document }
@@ -126,15 +126,15 @@ extension PDFOutputSnapshotTests.Snapshot {
 
     @Test
     func `styled HTML`() throws {
-        struct StyledDocument: HTML.View {
-            var body: some HTML.View {
-                HTML.ContentDivision.Element {
-                    HTML.H1.Element { "Styled Document" }
+        struct StyledDocument: WHATWG.HTML.View {
+            var body: some WHATWG.HTML.View {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.H1.Element { "Styled Document" }
                         .css.color(.hex("#333"))
-                    HTML.Paragraph.Element { "This paragraph has custom styling applied." }
+                    WHATWG.HTML.Paragraph.Element { "This paragraph has custom styling applied." }
                         .css.padding(.px(10)).backgroundColor(.hex("#f0f0f0"))
-                    HTML.ContentDivision.Element {
-                        HTML.Paragraph.Element { "Box with border" }
+                    WHATWG.HTML.ContentDivision.Element {
+                        WHATWG.HTML.Paragraph.Element { "Box with border" }
                     }
                     .css.padding(.px(20)).margin(.px(10))
                 }
@@ -142,7 +142,7 @@ extension PDFOutputSnapshotTests.Snapshot {
         }
 
         let document = try ISO.`32000`.Document {
-            HTML.Document { StyledDocument() }
+            WHATWG.HTML.Document { StyledDocument() }
         }
 
         snapshot(as: .pdf, named: "styled-html") { document }

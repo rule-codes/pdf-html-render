@@ -17,10 +17,10 @@ extension `StyleBlockInterception Tests` {
 
         @Test
         func `style text captures to collectedStyleBlocks; not rendered as visible text`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY_CONTENT_MARKER") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY_CONTENT_MARKER") }
             } head: {
-                HTML.Tag.Element(tag: "style") { HTML.Text("html { line-height: 1.5 }") }
+                WHATWG.HTML.Tag.Element(tag: "style") { WHATWG.HTML.Text("html { line-height: 1.5 }") }
             }
 
             let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))
@@ -50,10 +50,10 @@ extension `StyleBlockInterception Tests` {
 
         @Test
         func `title text silently suppressed; body content unaffected`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("VISIBLE_BODY") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("VISIBLE_BODY") }
             } head: {
-                HTML.Tag.Element(tag: "title") { HTML.Text("INVISIBLE_TITLE") }
+                WHATWG.HTML.Tag.Element(tag: "title") { WHATWG.HTML.Text("INVISIBLE_TITLE") }
             }
 
             let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))
@@ -74,11 +74,11 @@ extension `StyleBlockInterception Tests` {
 
         @Test
         func `multiple style blocks preserve source order in collectedStyleBlocks`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("body") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("body") }
             } head: {
-                HTML.Tag.Element(tag: "style") { HTML.Text("FIRST_RULE") }
-                HTML.Tag.Element(tag: "style") { HTML.Text("SECOND_RULE") }
+                WHATWG.HTML.Tag.Element(tag: "style") { WHATWG.HTML.Text("FIRST_RULE") }
+                WHATWG.HTML.Tag.Element(tag: "style") { WHATWG.HTML.Text("SECOND_RULE") }
             }
 
             let state = Ownership.Mutable(ISO.`32000`.HTML.prepareContext(configuration: .init()))

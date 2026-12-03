@@ -13,10 +13,10 @@ extension `Internal Link Tests` {
         @Test
         func `render resolves a fragment link to a destination, not a URI`() throws {
             let result = try ISO.`32000`.HTML.render {
-                HTML.Paragraph.Element {
-                    HTML.Anchor.Element(href: "#target") { "Jump" }
+                WHATWG.HTML.Paragraph.Element {
+                    WHATWG.HTML.Anchor.Element(href: "#target") { "Jump" }
                 }
-                HTML.Paragraph.Element { "Target" }
+                WHATWG.HTML.Paragraph.Element { "Target" }
                     .attribute("id", "target")
             }
 
@@ -28,10 +28,10 @@ extension `Internal Link Tests` {
         @Test
         func `pages resolves a fragment link to a destination, not a URI`() throws {
             let pages = try ISO.`32000`.HTML.pages {
-                HTML.Paragraph.Element {
-                    HTML.Anchor.Element(href: "#target") { "Jump" }
+                WHATWG.HTML.Paragraph.Element {
+                    WHATWG.HTML.Anchor.Element(href: "#target") { "Jump" }
                 }
-                HTML.Paragraph.Element { "Target" }
+                WHATWG.HTML.Paragraph.Element { "Target" }
                     .attribute("id", "target")
             }
 
@@ -43,8 +43,8 @@ extension `Internal Link Tests` {
         @Test
         func `an external link stays a URI`() throws {
             let result = try ISO.`32000`.HTML.render {
-                HTML.Paragraph.Element {
-                    HTML.Anchor.Element(href: "https://example.com") { "Example" }
+                WHATWG.HTML.Paragraph.Element {
+                    WHATWG.HTML.Anchor.Element(href: "https://example.com") { "Example" }
                 }
             }
 

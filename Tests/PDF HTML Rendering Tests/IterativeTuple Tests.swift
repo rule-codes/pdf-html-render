@@ -12,9 +12,9 @@ extension `IterativeTuple Tests` {
     @Suite
     struct `Iterative Tuple Tests` {
 
-        private func render<V: HTML.View>(_ view: V) throws -> [Byte] {
+        private func render<V: WHATWG.HTML.View>(_ view: V) throws -> [Byte] {
             let document = try ISO.`32000`.Document {
-                HTML.Document { view }
+                WHATWG.HTML.Document { view }
             }
             return try [Byte](document)
         }
@@ -51,25 +51,25 @@ extension `IterativeTuple Tests` {
     }
 }
 
-private struct Row10: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "C1" }
-            HTML.TableDataCell.Element { "C2" }
-            HTML.TableDataCell.Element { "C3" }
-            HTML.TableDataCell.Element { "C4" }
-            HTML.TableDataCell.Element { "C5" }
-            HTML.TableDataCell.Element { "C6" }
-            HTML.TableDataCell.Element { "C7" }
-            HTML.TableDataCell.Element { "C8" }
-            HTML.TableDataCell.Element { "C9" }
-            HTML.TableDataCell.Element { "C10" }
+private struct Row10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "C1" }
+            WHATWG.HTML.TableDataCell.Element { "C2" }
+            WHATWG.HTML.TableDataCell.Element { "C3" }
+            WHATWG.HTML.TableDataCell.Element { "C4" }
+            WHATWG.HTML.TableDataCell.Element { "C5" }
+            WHATWG.HTML.TableDataCell.Element { "C6" }
+            WHATWG.HTML.TableDataCell.Element { "C7" }
+            WHATWG.HTML.TableDataCell.Element { "C8" }
+            WHATWG.HTML.TableDataCell.Element { "C9" }
+            WHATWG.HTML.TableDataCell.Element { "C10" }
         }
     }
 }
 
-private struct Rows10x10: HTML.View {
-    var body: some HTML.View {
+private struct Rows10x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
         Row10()
         Row10()
         Row10()
@@ -83,48 +83,48 @@ private struct Rows10x10: HTML.View {
     }
 }
 
-private struct Table10x10: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "H1" }
-                    HTML.TableHeader.Element { "H2" }
-                    HTML.TableHeader.Element { "H3" }
-                    HTML.TableHeader.Element { "H4" }
-                    HTML.TableHeader.Element { "H5" }
-                    HTML.TableHeader.Element { "H6" }
-                    HTML.TableHeader.Element { "H7" }
-                    HTML.TableHeader.Element { "H8" }
-                    HTML.TableHeader.Element { "H9" }
-                    HTML.TableHeader.Element { "H10" }
+private struct Table10x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "H1" }
+                    WHATWG.HTML.TableHeader.Element { "H2" }
+                    WHATWG.HTML.TableHeader.Element { "H3" }
+                    WHATWG.HTML.TableHeader.Element { "H4" }
+                    WHATWG.HTML.TableHeader.Element { "H5" }
+                    WHATWG.HTML.TableHeader.Element { "H6" }
+                    WHATWG.HTML.TableHeader.Element { "H7" }
+                    WHATWG.HTML.TableHeader.Element { "H8" }
+                    WHATWG.HTML.TableHeader.Element { "H9" }
+                    WHATWG.HTML.TableHeader.Element { "H10" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 Rows10x10()
             }
         }
     }
 }
 
-private struct Table10x30: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "H1" }
-                    HTML.TableHeader.Element { "H2" }
-                    HTML.TableHeader.Element { "H3" }
-                    HTML.TableHeader.Element { "H4" }
-                    HTML.TableHeader.Element { "H5" }
-                    HTML.TableHeader.Element { "H6" }
-                    HTML.TableHeader.Element { "H7" }
-                    HTML.TableHeader.Element { "H8" }
-                    HTML.TableHeader.Element { "H9" }
-                    HTML.TableHeader.Element { "H10" }
+private struct Table10x30: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "H1" }
+                    WHATWG.HTML.TableHeader.Element { "H2" }
+                    WHATWG.HTML.TableHeader.Element { "H3" }
+                    WHATWG.HTML.TableHeader.Element { "H4" }
+                    WHATWG.HTML.TableHeader.Element { "H5" }
+                    WHATWG.HTML.TableHeader.Element { "H6" }
+                    WHATWG.HTML.TableHeader.Element { "H7" }
+                    WHATWG.HTML.TableHeader.Element { "H8" }
+                    WHATWG.HTML.TableHeader.Element { "H9" }
+                    WHATWG.HTML.TableHeader.Element { "H10" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 Rows10x10()
                 Rows10x10()
                 Rows10x10()
@@ -133,19 +133,19 @@ private struct Table10x30: HTML.View {
     }
 }
 
-private struct StyledTable5x10: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "Name" }
-                    HTML.TableHeader.Element { "Age" }
-                    HTML.TableHeader.Element { "City" }
-                    HTML.TableHeader.Element { "Role" }
-                    HTML.TableHeader.Element { "Status" }
+private struct StyledTable5x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "Name" }
+                    WHATWG.HTML.TableHeader.Element { "Age" }
+                    WHATWG.HTML.TableHeader.Element { "City" }
+                    WHATWG.HTML.TableHeader.Element { "Role" }
+                    WHATWG.HTML.TableHeader.Element { "Status" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 StyledRow5()
                 StyledRow5()
                 StyledRow5()
@@ -161,75 +161,75 @@ private struct StyledTable5x10: HTML.View {
     }
 }
 
-private struct StyledRow5: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "Alice" }
-            HTML.TableDataCell.Element { "30" }
-            HTML.TableDataCell.Element { "Amsterdam" }
-            HTML.TableDataCell.Element { "Engineer" }
-            HTML.TableDataCell.Element { "Active" }
+private struct StyledRow5: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "Alice" }
+            WHATWG.HTML.TableDataCell.Element { "30" }
+            WHATWG.HTML.TableDataCell.Element { "Amsterdam" }
+            WHATWG.HTML.TableDataCell.Element { "Engineer" }
+            WHATWG.HTML.TableDataCell.Element { "Active" }
         }
     }
 }
 
-private struct FlatView30: HTML.View {
-    var body: some HTML.View {
-        HTML.Paragraph.Element { "Line 1" }
-        HTML.Paragraph.Element { "Line 2" }
-        HTML.Paragraph.Element { "Line 3" }
-        HTML.Paragraph.Element { "Line 4" }
-        HTML.Paragraph.Element { "Line 5" }
-        HTML.Paragraph.Element { "Line 6" }
-        HTML.Paragraph.Element { "Line 7" }
-        HTML.Paragraph.Element { "Line 8" }
-        HTML.Paragraph.Element { "Line 9" }
-        HTML.Paragraph.Element { "Line 10" }
-        HTML.Paragraph.Element { "Line 11" }
-        HTML.Paragraph.Element { "Line 12" }
-        HTML.Paragraph.Element { "Line 13" }
-        HTML.Paragraph.Element { "Line 14" }
-        HTML.Paragraph.Element { "Line 15" }
-        HTML.Paragraph.Element { "Line 16" }
-        HTML.Paragraph.Element { "Line 17" }
-        HTML.Paragraph.Element { "Line 18" }
-        HTML.Paragraph.Element { "Line 19" }
-        HTML.Paragraph.Element { "Line 20" }
-        HTML.Paragraph.Element { "Line 21" }
-        HTML.Paragraph.Element { "Line 22" }
-        HTML.Paragraph.Element { "Line 23" }
-        HTML.Paragraph.Element { "Line 24" }
-        HTML.Paragraph.Element { "Line 25" }
-        HTML.Paragraph.Element { "Line 26" }
-        HTML.Paragraph.Element { "Line 27" }
-        HTML.Paragraph.Element { "Line 28" }
-        HTML.Paragraph.Element { "Line 29" }
-        HTML.Paragraph.Element { "Line 30" }
+private struct FlatView30: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Paragraph.Element { "Line 1" }
+        WHATWG.HTML.Paragraph.Element { "Line 2" }
+        WHATWG.HTML.Paragraph.Element { "Line 3" }
+        WHATWG.HTML.Paragraph.Element { "Line 4" }
+        WHATWG.HTML.Paragraph.Element { "Line 5" }
+        WHATWG.HTML.Paragraph.Element { "Line 6" }
+        WHATWG.HTML.Paragraph.Element { "Line 7" }
+        WHATWG.HTML.Paragraph.Element { "Line 8" }
+        WHATWG.HTML.Paragraph.Element { "Line 9" }
+        WHATWG.HTML.Paragraph.Element { "Line 10" }
+        WHATWG.HTML.Paragraph.Element { "Line 11" }
+        WHATWG.HTML.Paragraph.Element { "Line 12" }
+        WHATWG.HTML.Paragraph.Element { "Line 13" }
+        WHATWG.HTML.Paragraph.Element { "Line 14" }
+        WHATWG.HTML.Paragraph.Element { "Line 15" }
+        WHATWG.HTML.Paragraph.Element { "Line 16" }
+        WHATWG.HTML.Paragraph.Element { "Line 17" }
+        WHATWG.HTML.Paragraph.Element { "Line 18" }
+        WHATWG.HTML.Paragraph.Element { "Line 19" }
+        WHATWG.HTML.Paragraph.Element { "Line 20" }
+        WHATWG.HTML.Paragraph.Element { "Line 21" }
+        WHATWG.HTML.Paragraph.Element { "Line 22" }
+        WHATWG.HTML.Paragraph.Element { "Line 23" }
+        WHATWG.HTML.Paragraph.Element { "Line 24" }
+        WHATWG.HTML.Paragraph.Element { "Line 25" }
+        WHATWG.HTML.Paragraph.Element { "Line 26" }
+        WHATWG.HTML.Paragraph.Element { "Line 27" }
+        WHATWG.HTML.Paragraph.Element { "Line 28" }
+        WHATWG.HTML.Paragraph.Element { "Line 29" }
+        WHATWG.HTML.Paragraph.Element { "Line 30" }
     }
 }
 
-private struct FlatView50: HTML.View {
-    var body: some HTML.View {
+private struct FlatView50: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
         FlatView30()
-        HTML.Paragraph.Element { "Line 31" }
-        HTML.Paragraph.Element { "Line 32" }
-        HTML.Paragraph.Element { "Line 33" }
-        HTML.Paragraph.Element { "Line 34" }
-        HTML.Paragraph.Element { "Line 35" }
-        HTML.Paragraph.Element { "Line 36" }
-        HTML.Paragraph.Element { "Line 37" }
-        HTML.Paragraph.Element { "Line 38" }
-        HTML.Paragraph.Element { "Line 39" }
-        HTML.Paragraph.Element { "Line 40" }
-        HTML.Paragraph.Element { "Line 41" }
-        HTML.Paragraph.Element { "Line 42" }
-        HTML.Paragraph.Element { "Line 43" }
-        HTML.Paragraph.Element { "Line 44" }
-        HTML.Paragraph.Element { "Line 45" }
-        HTML.Paragraph.Element { "Line 46" }
-        HTML.Paragraph.Element { "Line 47" }
-        HTML.Paragraph.Element { "Line 48" }
-        HTML.Paragraph.Element { "Line 49" }
-        HTML.Paragraph.Element { "Line 50" }
+        WHATWG.HTML.Paragraph.Element { "Line 31" }
+        WHATWG.HTML.Paragraph.Element { "Line 32" }
+        WHATWG.HTML.Paragraph.Element { "Line 33" }
+        WHATWG.HTML.Paragraph.Element { "Line 34" }
+        WHATWG.HTML.Paragraph.Element { "Line 35" }
+        WHATWG.HTML.Paragraph.Element { "Line 36" }
+        WHATWG.HTML.Paragraph.Element { "Line 37" }
+        WHATWG.HTML.Paragraph.Element { "Line 38" }
+        WHATWG.HTML.Paragraph.Element { "Line 39" }
+        WHATWG.HTML.Paragraph.Element { "Line 40" }
+        WHATWG.HTML.Paragraph.Element { "Line 41" }
+        WHATWG.HTML.Paragraph.Element { "Line 42" }
+        WHATWG.HTML.Paragraph.Element { "Line 43" }
+        WHATWG.HTML.Paragraph.Element { "Line 44" }
+        WHATWG.HTML.Paragraph.Element { "Line 45" }
+        WHATWG.HTML.Paragraph.Element { "Line 46" }
+        WHATWG.HTML.Paragraph.Element { "Line 47" }
+        WHATWG.HTML.Paragraph.Element { "Line 48" }
+        WHATWG.HTML.Paragraph.Element { "Line 49" }
+        WHATWG.HTML.Paragraph.Element { "Line 50" }
     }
 }

@@ -14,7 +14,7 @@ extension `CSSCascadeApply Tests` {
     @Suite
     struct `CSSCascade Apply Tests` {
 
-        private func render(_ doc: HTML.Document<some HTML.View, some HTML.View>) throws -> ISO.`32000`.HTML.Context {
+        private func render(_ doc: WHATWG.HTML.Document<some WHATWG.HTML.View, some WHATWG.HTML.View>) throws -> ISO.`32000`.HTML.Context {
             let state = Ownership.Mutable(
                 ISO.`32000`.HTML.prepareContext(configuration: .init(defaultFontSize: 14))
             )
@@ -27,11 +27,11 @@ extension `CSSCascadeApply Tests` {
         @Test
         func `author CSS absolute font-size overrides UA institute typography.smallScale 0.83`() throws {
 
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "small") { HTML.Text("SMALL_TEXT") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "small") { WHATWG.HTML.Text("SMALL_TEXT") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("small { font-size: 11.2pt }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("small { font-size: 11.2pt }")
                 }
             }
 
@@ -55,21 +55,21 @@ extension `CSSCascadeApply Tests` {
         @Test
         func `two type-selector rules for same property — second wins`() throws {
 
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("html { line-height: 1.15 } html { line-height: 1.5 }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("html { line-height: 1.15 } html { line-height: 1.5 }")
                 }
             }
 
             let ctx = try render(doc)
 
-            let doc2 = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY") }
+            let doc2 = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("div { line-height: 1.15 } div { line-height: 1.5 }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("div { line-height: 1.15 } div { line-height: 1.5 }")
                 }
             }
             let ctx2 = try render(doc2)
@@ -86,11 +86,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `screen-only rule SKIPS for PDF`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text(
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text(
                         """
                         @media only screen and (max-width: 831px) {
                             div { font-size: 999px }
@@ -110,11 +110,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `print rule APPLIES for PDF`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("@media print { div { font-size: 24px } }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("@media print { div { font-size: 24px } }")
                 }
             }
             let ctx = try render(doc)
@@ -129,11 +129,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `bare-feature rule SKIPS in Phase 1`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("BODY") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("BODY") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("@media (min-width: 832px) { div { font-size: 999px } }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("@media (min-width: 832px) { div { font-size: 999px } }")
                 }
             }
             let ctx = try render(doc)
@@ -148,11 +148,11 @@ extension `CSSCascadeApply Tests` {
         @Test
         func `selector match is case-insensitive on parsed side and call side`() throws {
 
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "DIV") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "DIV") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("DIV { font-size: 20px }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("DIV { font-size: 20px }")
                 }
             }
             let ctx = try render(doc)
@@ -167,11 +167,11 @@ extension `CSSCascadeApply Tests` {
         @Test
         func `property name dispatch is case-insensitive`() throws {
 
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("div { FONT-SIZE: 20px; Line-Height: 1.5 }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("div { FONT-SIZE: 20px; Line-Height: 1.5 }")
                 }
             }
             let ctx = try render(doc)
@@ -182,11 +182,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `universal selector matches all elements`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("* { font-size: 18px }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("* { font-size: 18px }")
                 }
             }
             let ctx = try render(doc)
@@ -201,11 +201,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `class selector matches nothing in Phase 1`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text(".my-class { font-size: 999px }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text(".my-class { font-size: 999px }")
                 }
             }
             let ctx = try render(doc)
@@ -219,11 +219,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `unsupported property silently skipped — doesn't crash`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("div { -webkit-text-size-adjust: 100%; box-sizing: border-box }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("div { -webkit-text-size-adjust: 100%; box-sizing: border-box }")
                 }
             }
 
@@ -234,11 +234,11 @@ extension `CSSCascadeApply Tests` {
         @Test
         func `html line-height 1.5 reaches LineHeight modifier (CC3 closure shape)`() throws {
 
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") {
-                    HTML.Text("html { line-height: 1.5 }")
+                WHATWG.HTML.Tag.Element(tag: "style") {
+                    WHATWG.HTML.Text("html { line-height: 1.5 }")
                 }
             }
             let ctx = try render(doc)
@@ -252,11 +252,11 @@ extension `CSSCascadeApply Tests` {
 
         @Test
         func `multiple style blocks accumulate rules in source order`() throws {
-            let doc = HTML.Document {
-                HTML.Tag.Element(tag: "div") { HTML.Text("X") }
+            let doc = WHATWG.HTML.Document {
+                WHATWG.HTML.Tag.Element(tag: "div") { WHATWG.HTML.Text("X") }
             } head: {
-                HTML.Tag.Element(tag: "style") { HTML.Text("html { line-height: 1.15 }") }
-                HTML.Tag.Element(tag: "style") { HTML.Text("html { line-height: 1.5 }") }
+                WHATWG.HTML.Tag.Element(tag: "style") { WHATWG.HTML.Text("html { line-height: 1.15 }") }
+                WHATWG.HTML.Tag.Element(tag: "style") { WHATWG.HTML.Text("html { line-height: 1.5 }") }
             }
             let ctx = try render(doc)
             #expect(ctx.parsedStylesheet.rules.count == 2)

@@ -20,6 +20,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
         .package(url: "https://github.com/rule-codes/pdf-render", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/copy-on-write",
@@ -29,7 +30,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/css-html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
-        .package(url: "https://github.com/rule-codes/html-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/layout",
@@ -120,7 +120,7 @@ let package = Package(
                 .product(name: "W3C CSS Fonts", package: "w3c-css"),
                 .product(name: "W3C CSS Text", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
-                .product(name: "HTML Standard", package: "html-standard"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
                 .product(name: "RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Layout", package: "layout"),
                 .product(name: "Direction", package: "direction"),

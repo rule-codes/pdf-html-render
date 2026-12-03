@@ -4,11 +4,11 @@ import PDF_Rendering
 
 extension ISO.`32000`.Document {
 
-    public init<H: HTML_Rendering_Core::HTML.View>(
+    public init<H: HTML_Rendering_Core::WHATWG.HTML.View>(
         info: ISO.`32000`.Document.Info? = nil,
         configuration: ISO.`32000`.HTML.Configuration = .init(),
         generateOutline: Bool = false,
-        @HTML_Rendering_Core::HTML.Builder _ html: () -> H
+        @HTML_Rendering_Core::WHATWG.HTML.Builder _ html: () -> H
     ) throws(ISO.`32000`.Context.Text.Error) {
 
         let viewer = ISO.`32000`.Viewer(

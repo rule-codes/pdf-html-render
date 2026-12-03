@@ -9,11 +9,11 @@ extension ISO.`32000` {
     #Tests
 }
 
-private func render<V: HTML.View>(_ view: V) throws(ISO.`32000`.Writer.Error) {
+private func render<V: WHATWG.HTML.View>(_ view: V) throws(ISO.`32000`.Writer.Error) {
     let document: ISO.`32000`.Document
     do throws(ISO.`32000`.Context.Text.Error) {
         document = try ISO.`32000`.Document {
-            HTML.Document { view }
+            WHATWG.HTML.Document { view }
         }
     } catch {
         Issue.record(error)
@@ -85,19 +85,19 @@ extension ISO.`32000`.Test.Performance {
     }
 }
 
-private struct SimpleTable5x10: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "H1" }
-                    HTML.TableHeader.Element { "H2" }
-                    HTML.TableHeader.Element { "H3" }
-                    HTML.TableHeader.Element { "H4" }
-                    HTML.TableHeader.Element { "H5" }
+private struct SimpleTable5x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "H1" }
+                    WHATWG.HTML.TableHeader.Element { "H2" }
+                    WHATWG.HTML.TableHeader.Element { "H3" }
+                    WHATWG.HTML.TableHeader.Element { "H4" }
+                    WHATWG.HTML.TableHeader.Element { "H5" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 Row5()
                 Row5()
                 Row5()
@@ -113,54 +113,54 @@ private struct SimpleTable5x10: HTML.View {
     }
 }
 
-private struct Row5: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "C1" }
-            HTML.TableDataCell.Element { "C2" }
-            HTML.TableDataCell.Element { "C3" }
-            HTML.TableDataCell.Element { "C4" }
-            HTML.TableDataCell.Element { "C5" }
+private struct Row5: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "C1" }
+            WHATWG.HTML.TableDataCell.Element { "C2" }
+            WHATWG.HTML.TableDataCell.Element { "C3" }
+            WHATWG.HTML.TableDataCell.Element { "C4" }
+            WHATWG.HTML.TableDataCell.Element { "C5" }
         }
     }
 }
 
-private struct Row10: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "C1" }
-            HTML.TableDataCell.Element { "C2" }
-            HTML.TableDataCell.Element { "C3" }
-            HTML.TableDataCell.Element { "C4" }
-            HTML.TableDataCell.Element { "C5" }
-            HTML.TableDataCell.Element { "C6" }
-            HTML.TableDataCell.Element { "C7" }
-            HTML.TableDataCell.Element { "C8" }
-            HTML.TableDataCell.Element { "C9" }
-            HTML.TableDataCell.Element { "C10" }
+private struct Row10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "C1" }
+            WHATWG.HTML.TableDataCell.Element { "C2" }
+            WHATWG.HTML.TableDataCell.Element { "C3" }
+            WHATWG.HTML.TableDataCell.Element { "C4" }
+            WHATWG.HTML.TableDataCell.Element { "C5" }
+            WHATWG.HTML.TableDataCell.Element { "C6" }
+            WHATWG.HTML.TableDataCell.Element { "C7" }
+            WHATWG.HTML.TableDataCell.Element { "C8" }
+            WHATWG.HTML.TableDataCell.Element { "C9" }
+            WHATWG.HTML.TableDataCell.Element { "C10" }
         }
     }
 }
 
-private struct Header10: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableHeader.Element { "H1" }
-            HTML.TableHeader.Element { "H2" }
-            HTML.TableHeader.Element { "H3" }
-            HTML.TableHeader.Element { "H4" }
-            HTML.TableHeader.Element { "H5" }
-            HTML.TableHeader.Element { "H6" }
-            HTML.TableHeader.Element { "H7" }
-            HTML.TableHeader.Element { "H8" }
-            HTML.TableHeader.Element { "H9" }
-            HTML.TableHeader.Element { "H10" }
+private struct Header10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableHeader.Element { "H1" }
+            WHATWG.HTML.TableHeader.Element { "H2" }
+            WHATWG.HTML.TableHeader.Element { "H3" }
+            WHATWG.HTML.TableHeader.Element { "H4" }
+            WHATWG.HTML.TableHeader.Element { "H5" }
+            WHATWG.HTML.TableHeader.Element { "H6" }
+            WHATWG.HTML.TableHeader.Element { "H7" }
+            WHATWG.HTML.TableHeader.Element { "H8" }
+            WHATWG.HTML.TableHeader.Element { "H9" }
+            WHATWG.HTML.TableHeader.Element { "H10" }
         }
     }
 }
 
-private struct Rows10x10: HTML.View {
-    var body: some HTML.View {
+private struct Rows10x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
         Row10()
         Row10()
         Row10()
@@ -174,20 +174,20 @@ private struct Rows10x10: HTML.View {
     }
 }
 
-private struct SimpleTable10x1: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element { Row10() }
+private struct SimpleTable10x1: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element { Row10() }
         }
     }
 }
 
-private struct SimpleTable10x2: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element {
+private struct SimpleTable10x2: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element {
                 Row10()
                 Row10()
             }
@@ -195,37 +195,11 @@ private struct SimpleTable10x2: HTML.View {
     }
 }
 
-private struct SimpleTable10x5: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element {
-                Row10()
-                Row10()
-                Row10()
-                Row10()
-                Row10()
-            }
-        }
-    }
-}
-
-private struct SimpleTable10x10: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element { Rows10x10() }
-        }
-    }
-}
-
-private struct SimpleTable10x25: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element {
-                Rows10x10()
-                Rows10x10()
+private struct SimpleTable10x5: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element {
                 Row10()
                 Row10()
                 Row10()
@@ -236,11 +210,37 @@ private struct SimpleTable10x25: HTML.View {
     }
 }
 
-private struct SimpleTable10x50: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element {
+private struct SimpleTable10x10: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element { Rows10x10() }
+        }
+    }
+}
+
+private struct SimpleTable10x25: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element {
+                Rows10x10()
+                Rows10x10()
+                Row10()
+                Row10()
+                Row10()
+                Row10()
+                Row10()
+            }
+        }
+    }
+}
+
+private struct SimpleTable10x50: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element {
                 Rows10x10()
                 Rows10x10()
                 Rows10x10()
@@ -251,11 +251,11 @@ private struct SimpleTable10x50: HTML.View {
     }
 }
 
-private struct SimpleTable10x100: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element { Header10() }
-            HTML.TableBody.Element {
+private struct SimpleTable10x100: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element { Header10() }
+            WHATWG.HTML.TableBody.Element {
                 Rows10x10()
                 Rows10x10()
                 Rows10x10()
@@ -271,19 +271,19 @@ private struct SimpleTable10x100: HTML.View {
     }
 }
 
-private struct SimpleTable5x30: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "H1" }
-                    HTML.TableHeader.Element { "H2" }
-                    HTML.TableHeader.Element { "H3" }
-                    HTML.TableHeader.Element { "H4" }
-                    HTML.TableHeader.Element { "H5" }
+private struct SimpleTable5x30: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "H1" }
+                    WHATWG.HTML.TableHeader.Element { "H2" }
+                    WHATWG.HTML.TableHeader.Element { "H3" }
+                    WHATWG.HTML.TableHeader.Element { "H4" }
+                    WHATWG.HTML.TableHeader.Element { "H5" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 Row5()
                 Row5()
                 Row5()
@@ -319,35 +319,35 @@ private struct SimpleTable5x30: HTML.View {
     }
 }
 
-private struct RowspanGroup: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableHeader.Element(rowspan: 3) { "Group" }
-            HTML.TableDataCell.Element { "Item 1" }
-            HTML.TableDataCell.Element { "100" }
+private struct RowspanGroup: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableHeader.Element(rowspan: 3) { "Group" }
+            WHATWG.HTML.TableDataCell.Element { "Item 1" }
+            WHATWG.HTML.TableDataCell.Element { "100" }
         }
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "Item 2" }
-            HTML.TableDataCell.Element { "200" }
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "Item 2" }
+            WHATWG.HTML.TableDataCell.Element { "200" }
         }
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "Item 3" }
-            HTML.TableDataCell.Element { "300" }
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "Item 3" }
+            WHATWG.HTML.TableDataCell.Element { "300" }
         }
     }
 }
 
-private struct RowspanTable30: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "Category" }
-                    HTML.TableHeader.Element { "Item" }
-                    HTML.TableHeader.Element { "Value" }
+private struct RowspanTable30: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "Category" }
+                    WHATWG.HTML.TableHeader.Element { "Item" }
+                    WHATWG.HTML.TableHeader.Element { "Value" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 RowspanGroup()
                 RowspanGroup()
                 RowspanGroup()
@@ -363,37 +363,37 @@ private struct RowspanTable30: HTML.View {
     }
 }
 
-private struct ComplexGroup: HTML.View {
-    var body: some HTML.View {
-        HTML.TableRow.Element {
-            HTML.TableHeader.Element(rowspan: 3) { "Group" }
-            HTML.TableDataCell.Element { "Sub A" }
-            HTML.TableDataCell.Element { "Val A" }
-            HTML.TableDataCell.Element { "OK" }
+private struct ComplexGroup: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableHeader.Element(rowspan: 3) { "Group" }
+            WHATWG.HTML.TableDataCell.Element { "Sub A" }
+            WHATWG.HTML.TableDataCell.Element { "Val A" }
+            WHATWG.HTML.TableDataCell.Element { "OK" }
         }
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element { "Sub B" }
-            HTML.TableDataCell.Element { "Val B" }
-            HTML.TableDataCell.Element { "OK" }
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element { "Sub B" }
+            WHATWG.HTML.TableDataCell.Element { "Val B" }
+            WHATWG.HTML.TableDataCell.Element { "OK" }
         }
-        HTML.TableRow.Element {
-            HTML.TableDataCell.Element(colspan: 2) { "Combined" }
-            HTML.TableDataCell.Element { "OK" }
+        WHATWG.HTML.TableRow.Element {
+            WHATWG.HTML.TableDataCell.Element(colspan: 2) { "Combined" }
+            WHATWG.HTML.TableDataCell.Element { "OK" }
         }
     }
 }
 
-private struct ComplexTable30: HTML.View {
-    var body: some HTML.View {
-        HTML.Table.Element {
-            HTML.TableHead.Element {
-                HTML.TableRow.Element {
-                    HTML.TableHeader.Element { "Category" }
-                    HTML.TableHeader.Element(colspan: 2) { "Details" }
-                    HTML.TableHeader.Element { "Status" }
+private struct ComplexTable30: WHATWG.HTML.View {
+    var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Table.Element {
+            WHATWG.HTML.TableHead.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableHeader.Element { "Category" }
+                    WHATWG.HTML.TableHeader.Element(colspan: 2) { "Details" }
+                    WHATWG.HTML.TableHeader.Element { "Status" }
                 }
             }
-            HTML.TableBody.Element {
+            WHATWG.HTML.TableBody.Element {
                 ComplexGroup()
                 ComplexGroup()
                 ComplexGroup()
@@ -405,9 +405,9 @@ private struct ComplexTable30: HTML.View {
                 ComplexGroup()
                 ComplexGroup()
             }
-            HTML.TableFoot.Element {
-                HTML.TableRow.Element {
-                    HTML.TableDataCell.Element(colspan: 4) { "Total: 30 items" }
+            WHATWG.HTML.TableFoot.Element {
+                WHATWG.HTML.TableRow.Element {
+                    WHATWG.HTML.TableDataCell.Element(colspan: 4) { "Total: 30 items" }
                 }
             }
         }

@@ -15,17 +15,17 @@ extension `ConditionalTable Tests` {
 
         @Test
         func `Conditional TableRow inside TableBody`() throws {
-            struct TestTable: HTML.View {
+            struct TestTable: WHATWG.HTML.View {
                 let showExtraRow = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Always shown" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Always shown" }
                             }
                             if showExtraRow {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element { "Conditionally shown" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element { "Conditionally shown" }
                                 }
                             }
                         }
@@ -34,20 +34,20 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestTable() }
+                WHATWG.HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Conditional content inside TableDataCell`() throws {
-            struct TestTable: HTML.View {
+            struct TestTable: WHATWG.HTML.View {
                 let useAlternateText = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element {
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element {
                                     if useAlternateText {
                                         "Option A"
                                     } else {
@@ -61,45 +61,45 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestTable() }
+                WHATWG.HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Conditional TableRow with styled content inside TableBody`() throws {
-            struct TestChecklist: HTML.View {
+            struct TestChecklist: WHATWG.HTML.View {
                 let showSCorpRow = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableHead.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableHeader.Element { "☐" }
-                                HTML.TableHeader.Element { "Task" }
-                                HTML.TableHeader.Element { "Fee" }
-                                HTML.TableHeader.Element { "Deadline" }
-                                HTML.TableHeader.Element { "Notes" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableHead.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableHeader.Element { "☐" }
+                                WHATWG.HTML.TableHeader.Element { "Task" }
+                                WHATWG.HTML.TableHeader.Element { "Fee" }
+                                WHATWG.HTML.TableHeader.Element { "Deadline" }
+                                WHATWG.HTML.TableHeader.Element { "Notes" }
                             }
                         }
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "☐" }
-                                HTML.TableDataCell.Element {
-                                    HTML.StrongImportance.Element { "Apply for EIN (Form SS-4)" }
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "☐" }
+                                WHATWG.HTML.TableDataCell.Element {
+                                    WHATWG.HTML.StrongImportance.Element { "Apply for EIN (Form SS-4)" }
                                 }
-                                HTML.TableDataCell.Element { "Free" }
-                                HTML.TableDataCell.Element { "Before banking" }
-                                HTML.TableDataCell.Element { "Apply online at www.irs.gov" }
+                                WHATWG.HTML.TableDataCell.Element { "Free" }
+                                WHATWG.HTML.TableDataCell.Element { "Before banking" }
+                                WHATWG.HTML.TableDataCell.Element { "Apply online at www.irs.gov" }
                             }
                             if showSCorpRow {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element { "☐" }
-                                    HTML.TableDataCell.Element {
-                                        HTML.StrongImportance.Element { "File Form 2553 (S-Corp Election)" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element { "☐" }
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.StrongImportance.Element { "File Form 2553 (S-Corp Election)" }
                                     }
-                                    HTML.TableDataCell.Element { "Free" }
-                                    HTML.TableDataCell.Element { "Within 75 days" }
-                                    HTML.TableDataCell.Element { "All shareholders must consent" }
+                                    WHATWG.HTML.TableDataCell.Element { "Free" }
+                                    WHATWG.HTML.TableDataCell.Element { "Within 75 days" }
+                                    WHATWG.HTML.TableDataCell.Element { "All shareholders must consent" }
                                 }
                             }
                         }
@@ -108,25 +108,25 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestChecklist() }
+                WHATWG.HTML.Document { TestChecklist() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Conditional styled content inside TableDataCell`() throws {
-            struct TestTable: HTML.View {
+            struct TestTable: WHATWG.HTML.View {
                 let isSCorp = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element {
-                                    HTML.StrongImportance.Element { "Federal Tax Return" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element {
+                                    WHATWG.HTML.StrongImportance.Element { "Federal Tax Return" }
                                 }
-                                HTML.TableDataCell.Element { "Annually" }
-                                HTML.TableDataCell.Element { "Varies" }
-                                HTML.TableDataCell.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Annually" }
+                                WHATWG.HTML.TableDataCell.Element { "Varies" }
+                                WHATWG.HTML.TableDataCell.Element {
                                     if isSCorp {
                                         "Form 1120-S (S-Corp)"
                                     } else {
@@ -140,41 +140,41 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestTable() }
+                WHATWG.HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Multiple conditional sections in table`() throws {
-            struct TestTable: HTML.View {
+            struct TestTable: WHATWG.HTML.View {
                 let showSection1 = true
                 let showSection2 = false
                 let showSection3 = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Header" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Header" }
                             }
                             if showSection1 {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element {
-                                        HTML.StrongImportance.Element { "Section 1" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.StrongImportance.Element { "Section 1" }
                                     }
                                 }
                             }
                             if showSection2 {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element {
-                                        HTML.Emphasis.Element { "Section 2" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.Emphasis.Element { "Section 2" }
                                     }
                                 }
                             }
                             if showSection3 {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element {
-                                        HTML.StrongImportance.Element { "Section 3" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.StrongImportance.Element { "Section 3" }
                                     }
                                 }
                             }
@@ -184,48 +184,48 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestTable() }
+                WHATWG.HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Optional TableRow inside HTML.TableBody.Element (if without else)`() throws {
-            struct TestChecklist: HTML.View {
+            struct TestChecklist: WHATWG.HTML.View {
                 let showSCorpRow = true
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableHead.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableHeader.Element { "Task" }
-                                HTML.TableHeader.Element { "Fee" }
-                                HTML.TableHeader.Element { "Deadline" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableHead.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableHeader.Element { "Task" }
+                                WHATWG.HTML.TableHeader.Element { "Fee" }
+                                WHATWG.HTML.TableHeader.Element { "Deadline" }
                             }
                         }
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element {
-                                    HTML.StrongImportance.Element { "Apply for EIN" }
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element {
+                                    WHATWG.HTML.StrongImportance.Element { "Apply for EIN" }
                                 }
-                                HTML.TableDataCell.Element { "Free" }
-                                HTML.TableDataCell.Element { "Before banking" }
+                                WHATWG.HTML.TableDataCell.Element { "Free" }
+                                WHATWG.HTML.TableDataCell.Element { "Before banking" }
                             }
 
                             if showSCorpRow {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element {
-                                        HTML.StrongImportance.Element { "File Form 2553 (S-Corp Election)" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.StrongImportance.Element { "File Form 2553 (S-Corp Election)" }
                                     }
-                                    HTML.TableDataCell.Element { "Free" }
-                                    HTML.TableDataCell.Element { "Within 75 days" }
+                                    WHATWG.HTML.TableDataCell.Element { "Free" }
+                                    WHATWG.HTML.TableDataCell.Element { "Within 75 days" }
                                 }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element {
-                                    HTML.StrongImportance.Element { "Open Business Bank Account" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element {
+                                    WHATWG.HTML.StrongImportance.Element { "Open Business Bank Account" }
                                 }
-                                HTML.TableDataCell.Element { "Varies" }
-                                HTML.TableDataCell.Element { "After EIN" }
+                                WHATWG.HTML.TableDataCell.Element { "Varies" }
+                                WHATWG.HTML.TableDataCell.Element { "After EIN" }
                             }
                         }
                     }
@@ -233,30 +233,30 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestChecklist() }
+                WHATWG.HTML.Document { TestChecklist() }
             }
             let _ = try [Byte](document)
         }
 
         @Test
         func `Optional TableRow with false condition (nil case)`() throws {
-            struct TestTable: HTML.View {
+            struct TestTable: WHATWG.HTML.View {
                 let showOptionalRow = false
-                var body: some HTML.View {
-                    HTML.Table.Element {
-                        HTML.TableBody.Element {
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Always shown" }
+                var body: some WHATWG.HTML.View {
+                    WHATWG.HTML.Table.Element {
+                        WHATWG.HTML.TableBody.Element {
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Always shown" }
                             }
                             if showOptionalRow {
-                                HTML.TableRow.Element {
-                                    HTML.TableDataCell.Element {
-                                        HTML.StrongImportance.Element { "This should not appear" }
+                                WHATWG.HTML.TableRow.Element {
+                                    WHATWG.HTML.TableDataCell.Element {
+                                        WHATWG.HTML.StrongImportance.Element { "This should not appear" }
                                     }
                                 }
                             }
-                            HTML.TableRow.Element {
-                                HTML.TableDataCell.Element { "Also always shown" }
+                            WHATWG.HTML.TableRow.Element {
+                                WHATWG.HTML.TableDataCell.Element { "Also always shown" }
                             }
                         }
                     }
@@ -264,7 +264,7 @@ extension `ConditionalTable Tests` {
             }
 
             let document = try ISO.`32000`.Document {
-                HTML.Document { TestTable() }
+                WHATWG.HTML.Document { TestTable() }
             }
             let _ = try [Byte](document)
         }
