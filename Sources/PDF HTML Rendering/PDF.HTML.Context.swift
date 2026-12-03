@@ -1,7 +1,6 @@
 import Buffer
-import Buffer_Linear_Bounded_Primitive
-public import Buffer_Linear_Primitive
-import Buffer_Ring_Primitive
+public import Buffer_Linear
+import Buffer_Ring
 public import Byte
 import Copy_on_Write_Macro
 import Dictionary
@@ -14,7 +13,7 @@ import Memory
 import Memory_Allocator
 import Memory_Allocator_Pool
 import Memory_Pool
-import Ownership_Shared_Primitive
+import Buffer_Shared
 import PDF_Rendering
 import Renderer
 import Renderer_Document

@@ -56,23 +56,14 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/ownership-shared",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/hash-table",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/buffer-linear",
             branch: "main"
         ),
         .package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/buffer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Shared"]),
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Cursor", "Lock", "Map", "Shared", "MemoryAllocatorArena", "MemoryInline", "MemorySmall"]),
         .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
         .package(url: "https://github.com/rule-codes/store", branch: "main"),
@@ -124,22 +115,18 @@ let package = Package(
                 .product(name: "Layout", package: "layout"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Dictionary", package: "dictionary"),
-                .product(
-                    name: "Dictionary Ordered",
-                    package: "dictionary"
-                ),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
                 .product(name: "Dictionary Ordered Core", package: "dictionary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Stack", package: "stack"),
                 .product(name: "Property", package: "property"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "Ownership", package: "ownership"),
-                .product(name: "Ownership Shared Primitive", package: "ownership-shared"),
+                .product(name: "Buffer Shared", package: "buffer"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
-                .product(name: "Buffer Linear Primitive", package: "buffer-linear"),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Buffer", package: "buffer"),
-                .product(name: "Buffer Linear Bounded Primitive", package: "buffer-linear"),
-                .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
+                .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory Allocator Pool", package: "memory"),
                 .product(name: "Memory Pool", package: "memory"),
                 .product(name: "Memory Allocator", package: "memory"),
