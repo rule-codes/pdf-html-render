@@ -1,6 +1,6 @@
 # pdf-html-render
 
-Use this package when you write a PDF's content as HTML views and want it laid out on paged media. Build a `` ISO.`32000`.Document `` from HTML with `` ISO.`32000`.Document.init(info:configuration:generateOutline:_:) ``, or use `` ISO.`32000`.HTML.pages(configuration:content:header:footer:) `` when every page needs a header or footer that knows its page number. `` ISO.`32000`.HTML.render(configuration:html:) `` also returns the headings and named destinations it found. Tune paper, margins, fonts and tables through `` ISO.`32000`.HTML.Configuration ``. If you also want Markdown input and file output, use swift-pdf. If you lay out pages with `` ISO.`32000`.View `` rather than HTML, use swift-pdf-render.
+Use this package when you write a PDF's content as HTML views and want it laid out on paged media. Build a `` ISO.`32000`.Document `` from HTML with `` ISO.`32000`.Document.init(info:configuration:_:) ``, or use `PDF_HTML_Render.pages(configuration:content:header:footer:)` when every page needs a header or footer that knows its page number. `PDF_HTML_Render.render(configuration:html:)` also returns the headings and named destinations it found. Tune paper, margins, text, tables, the outline and viewer preferences through `PDF_HTML_Render.Configuration`. If you also want Markdown input and file output, use swift-pdf. If you lay out pages with `` ISO.`32000`.View `` rather than HTML, use swift-pdf-render.
 
 ## Laws
 
@@ -16,5 +16,5 @@ Use this package when you write a PDF's content as HTML views and want it laid o
 - Table borders are off by default. A border declared on the table turns them on, with `thin`, `medium` and `thick` at 0.75, 2.25 and 3.75 points, and a style of `none` or `hidden` turns them off. Header cells are bold.
 - A table row starts on the next page when not even one line of it fits, and the table's right and bottom edges are closed on each page it spans. A row is as tall as its tallest cell, not counting cells that span several rows.
 - A page's section title in its header and footer is the last level 1 to 3 heading that starts on that page, and nil on a page without one. Only the first page of a header or footer is drawn, and the content area shrinks by their configured heights.
-- An outline is built only when `generateOutline` is true, from headings with text, and is nil if there are none.
+- An outline is built only when the configuration's `outline` is set, from headings with text, and is nil if there are none.
 - Images are not drawn. They show as their alt text in brackets, or as `[image]`, in gray italics.
