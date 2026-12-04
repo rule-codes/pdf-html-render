@@ -111,7 +111,7 @@ extension PDF_HTML_Render {
 
             let contentPage = contentPages[pageNumber - 1]
 
-            var mergedContents: [ISO.`32000`.ContentStream] = []
+            var mergedContents: [ISO.`32000`.Content.Stream] = []
             if let headerPage = headerState.value.pdf.pages.first {
                 mergedContents.append(contentsOf: headerPage.contents)
             }
