@@ -72,7 +72,7 @@ extension WHATWG.HTML.Tag.Element {
         to: ISO.`32000`.UserSpace.Coordinate,
         color: ISO.`32000`.Color,
         width: ISO.`32000`.UserSpace.Width,
-        style: W3C_CSS_Values.LineStyle,
+        style: W3C.CSS.LineStyle,
         context: inout ISO.`32000`.HTML.Context
     ) {
         switch style {
@@ -104,7 +104,7 @@ extension WHATWG.HTML.Tag.Element {
         to: ISO.`32000`.UserSpace.Coordinate,
         color: ISO.`32000`.Color,
         width: ISO.`32000`.UserSpace.Width,
-        style: W3C_CSS_Values.LineStyle,
+        style: W3C.CSS.LineStyle,
         context: inout ISO.`32000`.HTML.Context
     ) {
         switch style {
@@ -246,7 +246,7 @@ extension WHATWG.HTML.Tag.Element {
     static func blockMargins(
         for tagName: String,
         configuration: ISO.`32000`.HTML.Configuration
-    ) -> (top: LengthPercentage, bottom: LengthPercentage)? {
+    ) -> (top: W3C.CSS.LengthPercentage, bottom: W3C.CSS.LengthPercentage)? {
         switch tagName {
         case "p":
             return (.length(.em(1.0)), .length(.em(1.0)))

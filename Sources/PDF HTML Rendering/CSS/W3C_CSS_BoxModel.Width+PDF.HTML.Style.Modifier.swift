@@ -2,7 +2,7 @@ import PDF_Rendering
 import ISO_32000
 import Space
 
-extension W3C_CSS_BoxModel.Width: ISO.`32000`.HTML.Style.Modifier {
+extension W3C.CSS.Width: ISO.`32000`.HTML.Style.Modifier {
     public func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration) {
         switch self {
         case .lengthPercentage(.percentage(.literal(let percent))):

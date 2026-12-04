@@ -2,7 +2,7 @@ import PDF_Rendering
 import ISO_32000
 
 internal func pdfBorderWidth(
-    from borderWidth: W3C_CSS_Backgrounds.BorderWidth,
+    from borderWidth: W3C.CSS.BorderWidth,
     currentSize: ISO.`32000`.UserSpace.Size<1>,
     baseFontSize: ISO.`32000`.UserSpace.Size<1>
 ) -> ISO.`32000`.UserSpace.Size<1>? {
@@ -20,7 +20,7 @@ internal func pdfBorderWidth(
 }
 
 internal func pdfBorderWidth(
-    fromKeyword keyword: W3C_CSS_Backgrounds.BorderWidth.Width,
+    fromKeyword keyword: W3C.CSS.BorderWidth.Width,
     currentSize: ISO.`32000`.UserSpace.Size<1>,
     baseFontSize: ISO.`32000`.UserSpace.Size<1>
 ) -> ISO.`32000`.UserSpace.Size<1>? {

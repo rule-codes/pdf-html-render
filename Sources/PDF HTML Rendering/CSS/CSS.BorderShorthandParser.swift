@@ -2,61 +2,61 @@ public import PDF_Rendering
 import ISO_32000
 import Standard_Library_Extensions
 
-public protocol BorderSideProperty: W3C_CSS_Shared.Property {
+public protocol BorderSideProperty: W3C.CSS.Property {
 
     static func applyParsedShorthand(
-        width: W3C_CSS_Backgrounds.BorderWidth?,
-        style: W3C_CSS_Values.LineStyle?,
-        color: W3C_CSS_Values.Color?,
+        width: W3C.CSS.BorderWidth?,
+        style: W3C.CSS.LineStyle?,
+        color: W3C.CSS.Color?,
         to context: inout ISO.`32000`.HTML.Context
     )
 }
 
-extension W3C_CSS_Backgrounds.BorderBottom: BorderSideProperty {
+extension W3C.CSS.BorderBottom: BorderSideProperty {
     public static func applyParsedShorthand(
-        width: W3C_CSS_Backgrounds.BorderWidth?,
-        style: W3C_CSS_Values.LineStyle?,
-        color: W3C_CSS_Values.Color?,
+        width: W3C.CSS.BorderWidth?,
+        style: W3C.CSS.LineStyle?,
+        color: W3C.CSS.Color?,
         to context: inout ISO.`32000`.HTML.Context
     ) {
-        W3C_CSS_Backgrounds.BorderBottom(width: width, style: style, color: color)
+        W3C.CSS.BorderBottom(width: width, style: style, color: color)
             .apply(to: &context)
     }
 }
 
-extension W3C_CSS_Backgrounds.BorderTop: BorderSideProperty {
+extension W3C.CSS.BorderTop: BorderSideProperty {
     public static func applyParsedShorthand(
-        width: W3C_CSS_Backgrounds.BorderWidth?,
-        style: W3C_CSS_Values.LineStyle?,
-        color: W3C_CSS_Values.Color?,
+        width: W3C.CSS.BorderWidth?,
+        style: W3C.CSS.LineStyle?,
+        color: W3C.CSS.Color?,
         to context: inout ISO.`32000`.HTML.Context
     ) {
-        W3C_CSS_Backgrounds.BorderTop(width: width, style: style, color: color)
+        W3C.CSS.BorderTop(width: width, style: style, color: color)
             .apply(to: &context)
     }
 }
 
-extension W3C_CSS_Backgrounds.BorderRight: BorderSideProperty {
+extension W3C.CSS.BorderRight: BorderSideProperty {
     public static func applyParsedShorthand(
-        width: W3C_CSS_Backgrounds.BorderWidth?,
-        style: W3C_CSS_Values.LineStyle?,
-        color: W3C_CSS_Values.Color?,
+        width: W3C.CSS.BorderWidth?,
+        style: W3C.CSS.LineStyle?,
+        color: W3C.CSS.Color?,
         to context: inout ISO.`32000`.HTML.Context
     ) {
-        W3C_CSS_Backgrounds.BorderRight(width: width, style: style, color: color)
+        W3C.CSS.BorderRight(width: width, style: style, color: color)
             .apply(to: &context)
     }
 }
 
-extension W3C_CSS_Backgrounds.BorderLeft: BorderSideProperty {
+extension W3C.CSS.BorderLeft: BorderSideProperty {
     public static func applyParsedShorthand(
-        width: W3C_CSS_Backgrounds.BorderWidth?,
-        style: W3C_CSS_Values.LineStyle?,
-        color: W3C_CSS_Values.Color?,
+        width: W3C.CSS.BorderWidth?,
+        style: W3C.CSS.LineStyle?,
+        color: W3C.CSS.Color?,
         to context: inout ISO.`32000`.HTML.Context
     ) {
 
-        let widthKeyword: W3C_CSS_Backgrounds.BorderWidth.Width?
+        let widthKeyword: W3C.CSS.BorderWidth.Width?
         widthKeyword =
             if case .values(let values) = width {
                 values.top
@@ -74,17 +74,17 @@ extension W3C_CSS_Backgrounds.BorderLeft: BorderSideProperty {
 internal func parseBorderShorthand(
     _ value: String
 ) -> (
-    width: W3C_CSS_Backgrounds.BorderWidth?,
-    style: W3C_CSS_Values.LineStyle?,
-    color: W3C_CSS_Values.Color?
+    width: W3C.CSS.BorderWidth?,
+    style: W3C.CSS.LineStyle?,
+    color: W3C.CSS.Color?
 ) {
     let tokens = tokenizeBorderShorthand(value)
-    var width: W3C_CSS_Backgrounds.BorderWidth?
-    var style: W3C_CSS_Values.LineStyle?
-    var color: W3C_CSS_Values.Color?
+    var width: W3C.CSS.BorderWidth?
+    var style: W3C.CSS.LineStyle?
+    var color: W3C.CSS.Color?
 
     for token in tokens {
-        if style == nil, let s = W3C_CSS_Values.LineStyle(rawValue: token) {
+        if style == nil, let s = W3C.CSS.LineStyle(rawValue: token) {
             style = s
             continue
         }
@@ -129,20 +129,20 @@ private func tokenizeBorderShorthand(_ value: String) -> [String] {
     return result
 }
 
-private func parseBorderWidthToken(_ s: String) -> W3C_CSS_Backgrounds.BorderWidth? {
+private func parseBorderWidthToken(_ s: String) -> W3C.CSS.BorderWidth? {
     switch s {
     case "thin", "medium", "thick":
-        return parseBorderWidthKeyword(s).map { W3C_CSS_Backgrounds.BorderWidth($0) }
+        return parseBorderWidthKeyword(s).map { W3C.CSS.BorderWidth($0) }
 
     default:
         if let length = parseLengthToken(s) {
-            return W3C_CSS_Backgrounds.BorderWidth(.length(length))
+            return W3C.CSS.BorderWidth(.length(length))
         }
         return nil
     }
 }
 
-private func parseBorderWidthKeyword(_ s: String) -> W3C_CSS_Backgrounds.BorderWidth.Width? {
+private func parseBorderWidthKeyword(_ s: String) -> W3C.CSS.BorderWidth.Width? {
     switch s {
     case "thin": return .thin
     case "medium": return .medium
@@ -151,8 +151,8 @@ private func parseBorderWidthKeyword(_ s: String) -> W3C_CSS_Backgrounds.BorderW
     }
 }
 
-private func parseLengthToken(_ s: String) -> W3C_CSS_Values.Length? {
-    let units: [(suffix: String, unit: W3C_CSS_Values.Length.Unit)] = [
+private func parseLengthToken(_ s: String) -> W3C.CSS.Length? {
+    let units: [(suffix: String, unit: W3C.CSS.Length.Unit)] = [
         ("px", .px),
         ("rem", .rem),
         ("em", .em),
@@ -172,9 +172,9 @@ private func parseLengthToken(_ s: String) -> W3C_CSS_Values.Length? {
     return nil
 }
 
-private func parseColorToken(_ s: String) -> W3C_CSS_Values.Color? {
+private func parseColorToken(_ s: String) -> W3C.CSS.Color? {
     if s.hasPrefix("#") {
-        return .hex(W3C_CSS_Values.HexColor(String(s.dropFirst())))
+        return .hex(W3C.CSS.HexColor(String(s.dropFirst())))
     }
     if s.hasPrefix("rgb(") || s.hasPrefix("rgba(") {
         let inside = s.drop(while: { $0 != "(" }).dropFirst().dropLast()
@@ -198,7 +198,7 @@ private func parseColorToken(_ s: String) -> W3C_CSS_Values.Color? {
         }
         return nil
     }
-    if let named = W3C_CSS_Values.NamedColor(rawValue: s) {
+    if let named = W3C.CSS.NamedColor(rawValue: s) {
         return .named(named)
     }
     return nil

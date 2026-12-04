@@ -5,7 +5,7 @@ import Space
 extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
-        _ absoluteSize: W3C_CSS_Fonts.AbsoluteSize,
+        _ absoluteSize: W3C.CSS.AbsoluteSize,
         baseFontSize: Self
     ) {
         switch absoluteSize {
@@ -39,7 +39,7 @@ extension ISO.`32000`.UserSpace.Size where N == 1 {
 extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
-        _ relativeSize: W3C_CSS_Fonts.RelativeSize,
+        _ relativeSize: W3C.CSS.RelativeSize,
         currentSize: Self
     ) {
         switch relativeSize {
@@ -55,7 +55,7 @@ extension ISO.`32000`.UserSpace.Size where N == 1 {
 extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
-        _ lengthPercentage: LengthPercentage,
+        _ lengthPercentage: W3C.CSS.LengthPercentage,
         currentSize: Self,
         baseFontSize: Self
     ) {
@@ -77,7 +77,7 @@ extension ISO.`32000`.UserSpace.Size where N == 1 {
 extension ISO.`32000`.UserSpace.Size where N == 1 {
 
     public init(
-        _ length: W3C_CSS_Values.Length,
+        _ length: W3C.CSS.Length,
         currentSize: Self,
         baseFontSize: Self
     ) {

@@ -2,7 +2,7 @@ public import PDF_Rendering
 import ISO_32000
 import W3C_CSS_Values
 
-extension W3C_CSS_Backgrounds.BorderTop: ISO.`32000`.HTML.Style.Context.Modifier {
+extension W3C.CSS.BorderTop: ISO.`32000`.HTML.Style.Context.Modifier {
     public func apply(to context: inout ISO.`32000`.HTML.Context) {
         guard case .properties(let properties) = self else { return }
 

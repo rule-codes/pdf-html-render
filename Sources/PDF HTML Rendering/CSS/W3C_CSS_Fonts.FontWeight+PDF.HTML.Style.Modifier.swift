@@ -1,6 +1,6 @@
 import PDF_Rendering
 
-extension W3C_CSS_Fonts.FontWeight: ISO.`32000`.HTML.Style.Modifier {
+extension W3C.CSS.FontWeight: ISO.`32000`.HTML.Style.Modifier {
     public func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration) {
         switch self {
         case .bold, .bolder:

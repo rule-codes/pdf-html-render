@@ -1,7 +1,7 @@
 import PDF_Rendering
 import ISO_32000
 
-extension W3C_CSS_Text.WordSpacing: ISO.`32000`.HTML.Style.Modifier {
+extension W3C.CSS.WordSpacing: ISO.`32000`.HTML.Style.Modifier {
     public func apply(to context: inout ISO.`32000`.Context, configuration: ISO.`32000`.HTML.Configuration) {
 
     }

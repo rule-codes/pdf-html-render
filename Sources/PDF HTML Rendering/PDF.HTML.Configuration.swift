@@ -27,7 +27,7 @@ extension ISO.`32000`.HTML {
 
         public var defaultColor: ISO.`32000`.Color
 
-        public var lineHeight: LineHeight
+        public var lineHeight: W3C.CSS.LineHeight
 
         public var paragraphSpacing: Scale::Scale<1, Double>
 
@@ -61,7 +61,7 @@ extension ISO.`32000`.HTML {
             defaultFont: ISO.`32000`.Font = .times,
             defaultFontSize: ISO.`32000`.UserSpace.Size<1> = 12,
             defaultColor: ISO.`32000`.Color = .black,
-            lineHeight: LineHeight = .normal,
+            lineHeight: W3C.CSS.LineHeight = .normal,
             paragraphSpacing: Scale::Scale<1, Double> = 0.5,
             headingSpacing: Scale::Scale<1, Double> = 0.8,
             typography: Typography = .init(),

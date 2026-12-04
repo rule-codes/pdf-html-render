@@ -1,7 +1,7 @@
 public import PDF_Rendering
 import ISO_32000
 
-extension W3C_CSS_Backgrounds.BorderWidth: ISO.`32000`.HTML.Style.Context.Modifier {
+extension W3C.CSS.BorderWidth: ISO.`32000`.HTML.Style.Context.Modifier {
     public func apply(to context: inout ISO.`32000`.HTML.Context) {
         switch self {
         case .values(let values):
@@ -28,7 +28,7 @@ extension W3C_CSS_Backgrounds.BorderWidth: ISO.`32000`.HTML.Style.Context.Modifi
 }
 
 private func pdfWidth(
-    fromKeyword keyword: W3C_CSS_Backgrounds.BorderWidth.Width,
+    fromKeyword keyword: W3C.CSS.BorderWidth.Width,
     currentSize: ISO.`32000`.UserSpace.Size<1>,
     baseFontSize: ISO.`32000`.UserSpace.Size<1>
 ) -> ISO.`32000`.UserSpace.Size<1>? {

@@ -491,7 +491,7 @@ extension ISO.`32000`.HTML.Context {
 
         var handled = false
 
-        if unwrapped is W3C_CSS_BoxModel.Width {
+        if unwrapped is W3C.CSS.Width {
 
             pendingExplicitWidth = true
         }
@@ -539,7 +539,7 @@ extension ISO.`32000`.HTML.Context {
         } else {
             unwrapped = property
         }
-        guard let width = unwrapped as? W3C_CSS_BoxModel.Width else { return }
+        guard let width = unwrapped as? W3C.CSS.Width else { return }
         if case .lengthPercentage(.percentage(.literal(let percent))) = width {
             recording.pendingCellWidthPercent = percent
         }
@@ -557,22 +557,22 @@ extension ISO.`32000`.HTML.Context {
         } else {
             unwrapped = property
         }
-        if let r = unwrapped as? W3C_CSS_BoxModel.PaddingRight {
+        if let r = unwrapped as? W3C.CSS.PaddingRight {
             recording.pendingCellHorizontalPadding += pxValue(of: r)
-        } else if let l = unwrapped as? W3C_CSS_BoxModel.PaddingLeft {
+        } else if let l = unwrapped as? W3C.CSS.PaddingLeft {
             recording.pendingCellHorizontalPadding += pxValue(of: l)
         }
     }
 
-    private static func pxValue(of right: W3C_CSS_BoxModel.PaddingRight) -> Double {
+    private static func pxValue(of right: W3C.CSS.PaddingRight) -> Double {
         guard case .lengthPercentage(let lp) = right else { return 0 }
         return pxValue(of: lp)
     }
-    private static func pxValue(of left: W3C_CSS_BoxModel.PaddingLeft) -> Double {
+    private static func pxValue(of left: W3C.CSS.PaddingLeft) -> Double {
         guard case .lengthPercentage(let lp) = left else { return 0 }
         return pxValue(of: lp)
     }
-    private static func pxValue(of lp: W3C_CSS_Values.LengthPercentage) -> Double {
+    private static func pxValue(of lp: W3C.CSS.LengthPercentage) -> Double {
         guard case .length(let length) = lp else { return 0 }
         if case .length(let v, .px) = length { return v }
         return 0
