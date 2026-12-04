@@ -1,4 +1,4 @@
-import PDF_Rendering
+import PDF_Render
 import W3C_CSS_Values
 
 extension PDF_HTML_Render.Context.Element {
@@ -6,7 +6,7 @@ extension PDF_HTML_Render.Context.Element {
     struct Scope {
         let tagName: String
         let isBlock: Bool
-        let style: ISO.`32000`.Context.Style.Resolved
+        let style: PDF.Render.Style
         let llx: ISO.`32000`.UserSpace.X
         let urx: ISO.`32000`.UserSpace.X
         let preserveWhitespace: Bool

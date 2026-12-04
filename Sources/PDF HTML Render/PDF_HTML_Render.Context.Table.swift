@@ -1,7 +1,7 @@
 import Dictionary
 import HTML_Rendering_Core
 import Layout
-import PDF_Rendering
+import PDF_Render
 import Renderer
 
 extension PDF_HTML_Render.Context {

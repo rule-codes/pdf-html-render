@@ -1,6 +1,6 @@
 import HTML_Rendering_Core
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 
 extension ISO.`32000`.Document {
 
@@ -9,7 +9,7 @@ extension ISO.`32000`.Document {
         info: ISO.`32000`.Document.Info? = nil,
         configuration: PDF_HTML_Render.Configuration = .init(),
         @HTML_Rendering_Core::WHATWG.HTML.Builder _ html: () -> H
-    ) throws(ISO.`32000`.Context.Text.Error) {
+    ) throws(PDF.Render.Text.Error) {
         let viewer: ISO.`32000`.Viewer? = configuration.viewer == .init() ? nil : configuration.viewer
 
         guard let outline = configuration.outline else {

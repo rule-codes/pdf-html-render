@@ -1,6 +1,6 @@
 import Direction
 import Layout
-import PDF_Rendering
+import PDF_Render
 import Renderer
 
 extension PDF_HTML_Render.Context.Table {
@@ -12,7 +12,7 @@ extension PDF_HTML_Render.Context.Table {
         let isHeader: Bool
         let cell: Cell
         let content: Content
-        let savedStyle: ISO.`32000`.Context.Style.Resolved
+        let savedStyle: PDF.Render.Style
         let text: String
         let textAlignment: Horizontal.Alignment
     }

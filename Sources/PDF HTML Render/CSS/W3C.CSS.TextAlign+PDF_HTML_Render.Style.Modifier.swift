@@ -1,22 +1,22 @@
 import ISO_32000
 import Layout
-import PDF_Rendering
+import PDF_Render
 
 extension W3C.CSS.TextAlign: PDF_HTML_Render.Style.Modifier {
-    func apply(to context: inout ISO.`32000`.Context, configuration: PDF_HTML_Render.Configuration) {
+    func apply(to context: inout PDF.Render, configuration: PDF_HTML_Render.Configuration) {
         switch self {
         case .left, .start:
-            context.style.textAlign = .leading
+            context.style.alignment = .leading
 
         case .center:
-            context.style.textAlign = .center
+            context.style.alignment = .center
 
         case .right, .end:
-            context.style.textAlign = .trailing
+            context.style.alignment = .trailing
 
         case .justify:
 
-            context.style.textAlign = .leading
+            context.style.alignment = .leading
 
         default:
             break

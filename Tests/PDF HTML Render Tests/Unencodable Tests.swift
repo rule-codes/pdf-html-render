@@ -1,5 +1,5 @@
 import HTML_Rendering
-import PDF_Rendering
+import PDF_Render
 import Testing
 
 @testable import PDF_HTML_Render
@@ -9,14 +9,14 @@ struct `Unencodable Tests` {
 
     @Test
     func `Pages throw for text no built-in encoding holds`() {
-        #expect(throws: ISO.`32000`.Context.Text.Error.unencodable(["中", "文"])) {
+        #expect(throws: PDF.Render.Text.Error.unencodable(["中", "文"])) {
             try PDF_HTML_Render.pages { "a 中文 中" }
         }
     }
 
     @Test
     func `A rendered result throws for the same text`() {
-        #expect(throws: ISO.`32000`.Context.Text.Error.unencodable(["Ж"])) {
+        #expect(throws: PDF.Render.Text.Error.unencodable(["Ж"])) {
             try PDF_HTML_Render.render { "aЖb" }
         }
     }

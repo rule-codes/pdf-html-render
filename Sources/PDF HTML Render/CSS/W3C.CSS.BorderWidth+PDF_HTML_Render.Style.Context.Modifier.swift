@@ -1,12 +1,12 @@
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 
 extension W3C.CSS.BorderWidth: PDF_HTML_Render.Style.Context.Modifier {
     func apply(to context: inout PDF_HTML_Render.Context) {
         switch self {
         case .values(let values):
             let baseFontSize = context.configuration.text.size
-            let currentSize = context.pdf.style.fontSize
+            let currentSize = context.pdf.style.size
             guard
                 let width = pdfWidth(
                     fromKeyword: values.top,

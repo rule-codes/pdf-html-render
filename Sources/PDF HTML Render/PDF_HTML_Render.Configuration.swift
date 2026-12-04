@@ -1,7 +1,7 @@
 import Geometry
 import ISO_32000
 import Layout
-import PDF_Rendering
+import PDF_Render
 import Space
 
 extension PDF_HTML_Render {

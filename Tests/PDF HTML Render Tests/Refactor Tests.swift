@@ -3,7 +3,7 @@ import Byte
 import CSS
 import Foundation
 import HTML_Rendering
-import PDF_Rendering
+import PDF_Render
 import Testing
 
 @testable import PDF_HTML_Render

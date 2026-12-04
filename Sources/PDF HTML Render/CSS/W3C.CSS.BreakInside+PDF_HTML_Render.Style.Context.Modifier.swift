@@ -1,4 +1,4 @@
-import PDF_Rendering
+import PDF_Render
 
 extension W3C.CSS.BreakInside: PDF_HTML_Render.Style.Context.Modifier {
     func apply(to context: inout PDF_HTML_Render.Context) {

@@ -1,7 +1,7 @@
 import HTML_Rendering_Core
 import Layout
 import Ownership
-import PDF_Rendering
+import PDF_Render
 import Renderer
 import Renderer_Document
 
@@ -98,7 +98,7 @@ extension Renderer.Document.Context {
                                     for: tagName,
                                     configuration: state.value.configuration
                                 )?.top ?? .length(.em(0)),
-                                currentSize: state.value.pdf.style.fontSize,
+                                currentSize: state.value.pdf.style.size,
                                 baseFontSize: state.value.configuration.text.size
                             ).height
 

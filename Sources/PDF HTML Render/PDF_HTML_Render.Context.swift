@@ -14,7 +14,7 @@ import Memory
 import Memory_Allocator
 import Memory_Allocator_Pool
 import Memory_Pool
-import PDF_Rendering
+import PDF_Render
 import Renderer
 import Renderer_Document
 import Storage
@@ -25,7 +25,7 @@ extension PDF_HTML_Render {
     @CoW
     struct Context {
 
-        var pdf: ISO.`32000`.Context
+        var pdf: PDF.Render
 
         private(set) var configuration: PDF_HTML_Render.Configuration
 
@@ -285,12 +285,12 @@ extension PDF_HTML_Render.Context {
             recording.commands.append(.text(copy))
 
             if recording.currentCellColumn != nil {
-                let runs: [ISO.`32000`.Context.Text.Run]
-                do throws(ISO.`32000`.Context.Text.Error) {
-                    runs = try ISO.`32000`.Context.Text.Run.runs(
+                let runs: [PDF.Render.Run]
+                do throws(PDF.Render.Text.Error) {
+                    runs = try PDF.Render.Run.runs(
                         encoding: copy,
                         font: pdf.style.font,
-                        fontSize: pdf.style.fontSize,
+                        size: pdf.style.size,
                         color: pdf.style.color
                     )
                 } catch {
@@ -299,7 +299,7 @@ extension PDF_HTML_Render.Context {
                 }
                 let spaceWidth = pdf.style.font.winAnsi.width(
                     of: [Byte(UInt8.ascii.space)],
-                    atSize: pdf.style.fontSize
+                    atSize: pdf.style.size
                 )
                 var maxToken: ISO.`32000`.UserSpace.Width = .init(0)
                 var lineWidth: ISO.`32000`.UserSpace.Width = .init(0)
@@ -309,7 +309,7 @@ extension PDF_HTML_Render.Context {
                         if ASCII.Code(unchecked: byte).isWhitespace {
                             if i > tokenStart {
                                 let tokenBytes = Array(run.bytes[tokenStart..<i])
-                                let w = run.font.winAnsi.width(of: tokenBytes, atSize: run.fontSize)
+                                let w = run.font.winAnsi.width(of: tokenBytes, atSize: run.size)
                                 if w > maxToken { maxToken = w }
                                 lineWidth += w
                             }
@@ -319,7 +319,7 @@ extension PDF_HTML_Render.Context {
                     }
                     if tokenStart < run.bytes.count {
                         let tokenBytes = Array(run.bytes[tokenStart...])
-                        let w = run.font.winAnsi.width(of: tokenBytes, atSize: run.fontSize)
+                        let w = run.font.winAnsi.width(of: tokenBytes, atSize: run.size)
                         if w > maxToken { maxToken = w }
                         lineWidth += w
                     }
@@ -339,17 +339,17 @@ extension PDF_HTML_Render.Context {
         }
         section.activeHeading?.text += copy
 
-        let runs: [ISO.`32000`.Context.Text.Run]
-        do throws(ISO.`32000`.Context.Text.Error) {
-            runs = try ISO.`32000`.Context.Text.Run.runs(
+        let runs: [PDF.Render.Run]
+        do throws(PDF.Render.Text.Error) {
+            runs = try PDF.Render.Run.runs(
                 encoding: copy,
                 font: pdf.style.font,
-                fontSize: pdf.style.fontSize,
+                size: pdf.style.size,
                 color: pdf.style.color,
-                textDecoration: pdf.style.textMarkup,
-                verticalOffset: pdf.style.verticalOffset,
-                linkURL: link.currentURL,
-                internalLinkId: link.currentInternalId
+                markup: pdf.style.markup,
+                rise: pdf.style.rise,
+                uri: link.currentURL,
+                anchor: link.currentInternalId
             )
         } catch {
             refuse(error)
@@ -402,11 +402,11 @@ extension PDF_HTML_Render.Context {
             return
         }
         pdf.flush.inline()
-        do throws(ISO.`32000`.Context.Text.Error) {
-            let run = try ISO.`32000`.Context.Text.Run(
+        do throws(PDF.Render.Text.Error) {
+            let run = try PDF.Render.Run(
                 encoding: alt.isEmpty ? "[image]" : "[\(alt)]",
                 font: pdf.style.font.italic,
-                fontSize: pdf.style.fontSize,
+                size: pdf.style.size,
                 color: .gray(0.5)
             )
             pdf.append(inline: run)
@@ -586,7 +586,7 @@ extension PDF_HTML_Render.Context {
         if context.pdf.inline.hasRuns {
             context.pdf.flush.inline()
         }
-        ISO.`32000`.Context._pushBlock(&context.pdf, role: role, style: style)
+        PDF.Render._pushBlock(&context.pdf, role: role, style: style)
     }
 
     static func _popBlock(_ context: inout Self) {
@@ -594,7 +594,7 @@ extension PDF_HTML_Render.Context {
         if context.pdf.inline.hasRuns {
             context.pdf.flush.inline()
         }
-        ISO.`32000`.Context._popBlock(&context.pdf)
+        PDF.Render._popBlock(&context.pdf)
     }
 
     static func _pushInline(
@@ -603,12 +603,12 @@ extension PDF_HTML_Render.Context {
         style: Renderer::Renderer.Document.Style
     ) {
         if record(.pushInline(role: role, style: style), context: &context) { return }
-        ISO.`32000`.Context._pushInline(&context.pdf, role: role, style: style)
+        PDF.Render._pushInline(&context.pdf, role: role, style: style)
     }
 
     static func _popInline(_ context: inout Self) {
         if record(.popInline, context: &context) { return }
-        ISO.`32000`.Context._popInline(&context.pdf)
+        PDF.Render._popInline(&context.pdf)
     }
 
     static func _pushList(
@@ -617,22 +617,25 @@ extension PDF_HTML_Render.Context {
         start: Int?
     ) {
         if record(.pushList(kind: kind, start: start), context: &context) { return }
-        ISO.`32000`.Context._pushList(&context.pdf, kind: kind, start: start)
+        PDF.Render._pushList(
+            &context.pdf,
+            kind == .ordered ? .ordered(startNumber: start ?? 1) : .unordered
+        )
     }
 
     static func _popList(_ context: inout Self) {
         if record(.popList, context: &context) { return }
-        ISO.`32000`.Context._popList(&context.pdf)
+        PDF.Render._popList(&context.pdf)
     }
 
     static func _pushItem(_ context: inout Self) {
         if record(.pushItem, context: &context) { return }
-        ISO.`32000`.Context._pushItem(&context.pdf)
+        PDF.Render._pushItem(&context.pdf)
     }
 
     static func _popItem(_ context: inout Self) {
         if record(.popItem, context: &context) { return }
-        ISO.`32000`.Context._popItem(&context.pdf)
+        PDF.Render._popItem(&context.pdf)
     }
 
     static func _pushLink(
@@ -643,12 +646,12 @@ extension PDF_HTML_Render.Context {
             context.table?.recording?.commands.append(.pushLink(destination: copy destination))
             return
         }
-        ISO.`32000`.Context._pushLink(&context.pdf, destination: destination)
+        PDF.Render._pushLink(&context.pdf, destination: destination)
     }
 
     static func _popLink(_ context: inout Self) {
         if record(.popLink, context: &context) { return }
-        ISO.`32000`.Context._popLink(&context.pdf)
+        PDF.Render._popLink(&context.pdf)
     }
 
     static func _pushAttributes(_ context: inout Self) {
@@ -660,8 +663,8 @@ extension PDF_HTML_Render.Context {
                 style: context.pdf.style,
                 llx: context.pdf.layout.box.llx,
                 urx: context.pdf.layout.box.urx,
-                preserveWhitespace: context.pdf.mode.preserveWhitespace,
-                noWrap: context.pdf.mode.noWrap,
+                preserveWhitespace: context.pdf.mode.preformatted,
+                noWrap: context.pdf.mode.nowrap,
                 linkURL: context.link.currentURL,
                 internalLinkId: context.link.currentInternalId,
                 savedTable: nil,
@@ -759,8 +762,8 @@ extension PDF_HTML_Render.Context {
                 style: context.pdf.style,
                 llx: context.pdf.layout.box.llx,
                 urx: context.pdf.layout.box.urx,
-                preserveWhitespace: context.pdf.mode.preserveWhitespace,
-                noWrap: context.pdf.mode.noWrap,
+                preserveWhitespace: context.pdf.mode.preformatted,
+                noWrap: context.pdf.mode.nowrap,
                 linkURL: context.link.currentURL,
                 internalLinkId: context.link.currentInternalId,
                 savedTable: nil,
@@ -788,8 +791,8 @@ extension PDF_HTML_Render.Context {
             style: context.pdf.style,
             llx: context.pdf.layout.box.llx,
             urx: context.pdf.layout.box.urx,
-            preserveWhitespace: context.pdf.mode.preserveWhitespace,
-            noWrap: context.pdf.mode.noWrap,
+            preserveWhitespace: context.pdf.mode.preformatted,
+            noWrap: context.pdf.mode.nowrap,
             linkURL: context.link.currentURL,
             internalLinkId: context.link.currentInternalId,
             savedTable: tagName == "table" ? context.table : nil,
@@ -832,7 +835,7 @@ extension PDF_HTML_Render.Context {
         }
 
         if let elementId = context.attributes["id"], !elementId.isEmpty {
-            let pageNumber = context.pdf.completedPages.count + 1
+            let pageNumber = context.pdf.finished.count + 1
             let yPosition = context.pdf.layout.box.lly
             context.link.destinations[elementId] = PDF_HTML_Render.Destination(
                 page: pageNumber,
@@ -856,7 +859,7 @@ extension PDF_HTML_Render.Context {
                     configuration: context.configuration
                 )
             {
-                let currentSize = context.pdf.style.fontSize
+                let currentSize = context.pdf.style.size
                 let marginTop = ISO.`32000`.UserSpace.Size<1>(
                     margins.top,
                     currentSize: currentSize,
@@ -975,8 +978,8 @@ extension PDF_HTML_Render.Context {
         context.pdf.style = scope.style
         context.pdf.layout.box.llx = scope.llx
         context.pdf.layout.box.urx = scope.urx
-        context.pdf.mode.preserveWhitespace = scope.preserveWhitespace
-        context.pdf.mode.noWrap = scope.noWrap
+        context.pdf.mode.preformatted = scope.preserveWhitespace
+        context.pdf.mode.nowrap = scope.noWrap
         context.link.currentURL = scope.linkURL
         context.link.currentInternalId = scope.internalLinkId
     }
@@ -1251,11 +1254,11 @@ extension PDF_HTML_Render.Context {
             }
 
         case "li":
-            let marker = context.pdf.nextListMarker()
+            let marker = context.pdf.marker()
             let markerWidth: ISO.`32000`.UserSpace.Width
             switch marker {
             case .text(let bytes, let font):
-                markerWidth = font.winAnsi.width(of: bytes, atSize: context.pdf.style.fontSize)
+                markerWidth = font.winAnsi.width(of: bytes, atSize: context.pdf.style.size)
 
             case .strokedCircle(let circle, _):
                 markerWidth = circle.diameter.width
@@ -1266,7 +1269,7 @@ extension PDF_HTML_Render.Context {
             case .filledSquare(let rect):
                 markerWidth = rect.width
             }
-            let markerGap = (context.pdf.style.fontSize * context.configuration.gap)
+            let markerGap = (context.pdf.style.size * context.configuration.gap)
                 .width
             let markerX = context.pdf.layout.box.llx - markerWidth - markerGap
             context.pdf.list.marker = (marker: marker, x: markerX)
@@ -1360,13 +1363,13 @@ extension PDF_HTML_Render.Context {
     ) {
         if tagName == "q" {
 
-            let openQuote = ISO.`32000`.Context.Text.Run(
+            let openQuote = PDF.Render.Run(
                 bytes: [Byte(bitPattern: 0x93)],
                 font: context.pdf.style.font,
-                fontSize: context.pdf.style.fontSize,
+                size: context.pdf.style.size,
                 color: context.pdf.style.color,
-                textDecoration: context.pdf.style.textMarkup,
-                verticalOffset: context.pdf.style.verticalOffset
+                markup: context.pdf.style.markup,
+                rise: context.pdf.style.rise
             )
             context.pdf.append(inline: openQuote)
         }
@@ -1378,13 +1381,13 @@ extension PDF_HTML_Render.Context {
     ) {
         if tagName == "q" {
 
-            let closeQuote = ISO.`32000`.Context.Text.Run(
+            let closeQuote = PDF.Render.Run(
                 bytes: [Byte(bitPattern: 0x94)],
                 font: context.pdf.style.font,
-                fontSize: context.pdf.style.fontSize,
+                size: context.pdf.style.size,
                 color: context.pdf.style.color,
-                textDecoration: context.pdf.style.textMarkup,
-                verticalOffset: context.pdf.style.verticalOffset
+                markup: context.pdf.style.markup,
+                rise: context.pdf.style.rise
             )
             context.pdf.append(inline: closeQuote)
         }
@@ -1398,10 +1401,10 @@ extension PDF_HTML_Render.Context {
         context: inout PDF_HTML_Render.Context
     ) {
         let headingFontSize = context.configuration.headingSize(level: level)
-        let headingLineHeight = (headingFontSize * context.pdf.style.lineHeight).height
+        let headingLineHeight = (headingFontSize * context.pdf.style.leading).height
         context.pdf.page.ensure(height: headingLineHeight)
 
-        let pageNumber = context.pdf.completedPages.count + 1
+        let pageNumber = context.pdf.finished.count + 1
         let yPosition = context.pdf.layout.box.lly
 
         context.section.activeHeading = .init(
@@ -1691,7 +1694,7 @@ extension PDF_HTML_Render.Context {
 
         let colspan = context.attributes["colspan"].flatMap { Int($0) } ?? 1
         let rowspan = context.attributes["rowspan"].flatMap { Int($0) } ?? 1
-        let textAlignment = context.pdf.style.textAlign
+        let textAlignment = context.pdf.style.alignment
 
         let cellContentHeight: ISO.`32000`.UserSpace.Height
         if let tableCtx = context.table {
@@ -1779,7 +1782,7 @@ extension PDF_HTML_Render.Context {
 extension PDF_HTML_Render.Context {
 
     /// Holds the characters of a text the renderer could not encode, for the pages to throw.
-    mutating func refuse(_ error: ISO.`32000`.Context.Text.Error) {
+    mutating func refuse(_ error: PDF.Render.Text.Error) {
         switch error {
         case .unencodable(let scalars):
             for scalar in scalars where !unencodable.contains(scalar) {
@@ -1789,7 +1792,7 @@ extension PDF_HTML_Render.Context {
     }
 
     /// Throws for the characters held by ``refuse(_:)``.
-    func check() throws(ISO.`32000`.Context.Text.Error) {
+    func check() throws(PDF.Render.Text.Error) {
         guard unencodable.isEmpty else { throw .unencodable(unencodable) }
     }
 }

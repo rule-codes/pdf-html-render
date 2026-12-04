@@ -1,6 +1,6 @@
 import CSS_HTML_Rendering
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 import W3C_CSS_Values
 
 extension W3C.CSS.BorderBottom: PDF_HTML_Render.Style.Context.Modifier {
@@ -11,7 +11,7 @@ extension W3C.CSS.BorderBottom: PDF_HTML_Render.Style.Context.Modifier {
         guard style != .none, style != .hidden else { return }
 
         let baseFontSize = context.configuration.text.size
-        let currentSize = context.pdf.style.fontSize
+        let currentSize = context.pdf.style.size
 
         guard
             let width = properties.width.flatMap({

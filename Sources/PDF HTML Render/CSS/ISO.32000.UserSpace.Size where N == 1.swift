@@ -1,5 +1,5 @@
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 import Space
 
 extension ISO.`32000`.UserSpace.Size where N == 1 {

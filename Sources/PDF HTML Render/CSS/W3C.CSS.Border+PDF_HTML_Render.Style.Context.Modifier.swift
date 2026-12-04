@@ -1,12 +1,12 @@
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 
 extension W3C.CSS.Border: PDF_HTML_Render.Style.Context.Modifier {
     func apply(to context: inout PDF_HTML_Render.Context) {
         switch self {
         case .properties(let width, let style, let color):
             let baseFontSize = context.configuration.text.size
-            let currentSize = context.pdf.style.fontSize
+            let currentSize = context.pdf.style.size
 
             let pdfColor: ISO.`32000`.Color? = color.flatMap { ISO.`32000`.Color($0) }
             let declaredWidth: ISO.`32000`.UserSpace.Size<1>? = width.flatMap {

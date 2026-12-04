@@ -1,16 +1,16 @@
 extension PDF_HTML_Render.Context {
 
     struct Snapshot: Sendable {
-        let style: ISO.`32000`.Context.Style.Resolved
+        let style: PDF.Render.Style
 
-        init(from context: ISO.`32000`.Context) {
+        init(from context: PDF.Render) {
             self.style = context.style
         }
     }
 }
 
 extension PDF_HTML_Render.Context.Snapshot {
-    func restore(to context: inout ISO.`32000`.Context) {
+    func restore(to context: inout PDF.Render) {
         context.style = style
 
     }

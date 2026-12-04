@@ -1,7 +1,7 @@
-import PDF_Rendering
+import PDF_Render
 
 extension W3C.CSS.BreakBefore: PDF_HTML_Render.Style.Modifier {
-    func apply(to context: inout ISO.`32000`.Context, configuration: PDF_HTML_Render.Configuration) {
+    func apply(to context: inout PDF.Render, configuration: PDF_HTML_Render.Configuration) {
         switch self {
 
         case .always, .all, .page:

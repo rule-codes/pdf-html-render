@@ -1,5 +1,5 @@
 import ISO_32000
-import PDF_Rendering
+import PDF_Render
 import Standard_Library_Extensions
 
 extension PDF_HTML_Render.CSS {

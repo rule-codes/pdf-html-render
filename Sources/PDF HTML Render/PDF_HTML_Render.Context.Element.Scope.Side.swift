@@ -1,4 +1,4 @@
-import PDF_Rendering
+import PDF_Render
 import W3C_CSS_Values
 
 extension PDF_HTML_Render.Context.Element.Scope {

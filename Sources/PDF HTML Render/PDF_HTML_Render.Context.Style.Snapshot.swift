@@ -1,10 +1,10 @@
 extension PDF_HTML_Render.Context.Style {
 
     struct Snapshot {
-        let style: ISO.`32000`.Context.Style.Resolved
-        let margin: ISO.`32000`.Context.Margin
-        let padding: ISO.`32000`.Context.Padding
-        let constraint: ISO.`32000`.Context.Constraint
+        let style: PDF.Render.Style
+        let margin: PDF.Render.Margin
+        let padding: PDF.Render.Padding
+        let constraint: PDF.Render.Constraint
         let layoutBoxLLX: ISO.`32000`.UserSpace.X
         let layoutBoxURX: ISO.`32000`.UserSpace.X
         let forcePageBreakAfter: Bool

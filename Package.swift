@@ -73,7 +73,7 @@ let package = Package(
             name: "PDF HTML Render",
             dependencies: [
                 .product(name: "HTML Rendering Core", package: "html-render"),
-                .product(name: "PDF Rendering", package: "pdf-render"),
+                .product(name: "PDF Render", package: "pdf-render"),
                 .product(name: "Copy on Write Macro", package: "copy-on-write"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "CSS", package: "css"),

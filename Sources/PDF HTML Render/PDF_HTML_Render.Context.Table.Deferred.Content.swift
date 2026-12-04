@@ -1,4 +1,4 @@
-import PDF_Rendering
+import PDF_Render
 
 extension PDF_HTML_Render.Context.Table.Deferred {
 

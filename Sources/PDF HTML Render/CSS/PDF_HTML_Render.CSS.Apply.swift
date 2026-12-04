@@ -1,4 +1,4 @@
-import PDF_Rendering
+import PDF_Render
 import Space
 import Standard_Library_Extensions
 import W3C_CSS_Fonts

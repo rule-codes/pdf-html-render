@@ -1,6 +1,6 @@
 import HTML_Rendering_Core
 import Ownership
-import PDF_Rendering
+import PDF_Render
 import Renderer
 import Renderer_Document
 
@@ -12,7 +12,7 @@ extension PDF_HTML_Render {
     public static func render<H: Renderer::Renderer.Document.View>(
         configuration: PDF_HTML_Render.Configuration = .init(),
         @WHATWG.HTML.Builder html: () -> H
-    ) throws(ISO.`32000`.Context.Text.Error) -> PDF_HTML_Render.Result {
+    ) throws(PDF.Render.Text.Error) -> PDF_HTML_Render.Result {
         let state = Ownership.Mutable(prepareContext(configuration: configuration))
         var renderCtx = Renderer::Renderer.Document.Context.pdfHTML(state: state)
         renderCtx.render(html())
@@ -35,7 +35,7 @@ extension PDF_HTML_Render {
         @WHATWG.HTML.Builder footer: @escaping (Page.Info) -> Footer = { _ in
             Renderer::Renderer.Document.Empty()
         }
-    ) throws(ISO.`32000`.Context.Text.Error) -> [ISO.`32000`.Page] {
+    ) throws(PDF.Render.Text.Error) -> [ISO.`32000`.Page] {
 
         let adjustedMargins = ISO.`32000`.UserSpace.Insets(
             top: configuration.margins.top + configuration.header.height.underlying,
@@ -69,8 +69,8 @@ extension PDF_HTML_Render {
                 date: configuration.date
             )
 
-            var headerContext = ISO.`32000`.Context(
-                mediaBox: configuration.paper,
+            var headerContext = PDF.Render(
+                paper: configuration.paper,
                 margins: ISO.`32000`.UserSpace.Insets(
                     top: configuration.margins.top,
                     leading: configuration.margins.leading,
@@ -89,8 +89,8 @@ extension PDF_HTML_Render {
             headerState.value.pdf.flush.inline()
             try headerState.value.check()
 
-            var footerContext = ISO.`32000`.Context(
-                mediaBox: configuration.paper,
+            var footerContext = PDF.Render(
+                paper: configuration.paper,
                 margins: ISO.`32000`.UserSpace.Insets(
                     top: configuration.paper.height.underlying - configuration.margins.bottom
                         - configuration.footer.height.underlying,
@@ -151,14 +151,14 @@ extension PDF_HTML_Render {
     static func prepareContext(
         configuration: PDF_HTML_Render.Configuration
     ) -> PDF_HTML_Render.Context {
-        var pdfContext = ISO.`32000`.Context(
-            mediaBox: configuration.paper,
+        var pdfContext = PDF.Render(
+            paper: configuration.paper,
             margins: configuration.margins
         )
         pdfContext.style.font = configuration.text.font
-        pdfContext.style.fontSize = configuration.text.size
+        pdfContext.style.size = configuration.text.size
         pdfContext.style.color = configuration.text.color
-        pdfContext.style.lineHeight = Scale::Scale(
+        pdfContext.style.leading = Scale::Scale(
             configuration.resolveLineHeight(
                 for: configuration.text.font,
                 fontSize: configuration.text.size
@@ -169,7 +169,7 @@ extension PDF_HTML_Render {
 
     static func finalizeRendering(
         context: inout PDF_HTML_Render.Context
-    ) throws(ISO.`32000`.Context.Text.Error) -> PDF_HTML_Render.Result {
+    ) throws(PDF.Render.Text.Error) -> PDF_HTML_Render.Result {
         context.pdf.flush.inline()
 
         return PDF_HTML_Render.Result(
@@ -184,12 +184,12 @@ extension PDF_HTML_Render {
 
     static func resolvedPages(
         context: PDF_HTML_Render.Context
-    ) throws(ISO.`32000`.Context.Text.Error) -> [ISO.`32000`.Page] {
+    ) throws(PDF.Render.Text.Error) -> [ISO.`32000`.Page] {
         try context.check()
-        return ISO.`32000`.Context.resolveInternalLinks(
+        return PDF.Render.resolve(
             pages: context.pdf.pages,
-            pendingLinks: context.pdf.link.pending,
-            namedDestinations: context.link.destinations.mapValues { destination in
+            pending: context.pdf.link.pending,
+            destinations: context.link.destinations.mapValues { destination in
                 (pageNumber: destination.page, yPosition: destination.y)
             }
         )

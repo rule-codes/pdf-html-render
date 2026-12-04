@@ -1,5 +1,5 @@
 import HTML_Rendering_Core
-import PDF_Rendering
+import PDF_Render
 
 extension WHATWG.HTML.Tag.Element {
 
@@ -154,27 +154,27 @@ extension WHATWG.HTML.Tag.Element {
 
         case "h1":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 1)
+            context.pdf.style.size = context.configuration.headingSize(level: 1)
 
         case "h2":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 2)
+            context.pdf.style.size = context.configuration.headingSize(level: 2)
 
         case "h3":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 3)
+            context.pdf.style.size = context.configuration.headingSize(level: 3)
 
         case "h4":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 4)
+            context.pdf.style.size = context.configuration.headingSize(level: 4)
 
         case "h5":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 5)
+            context.pdf.style.size = context.configuration.headingSize(level: 5)
 
         case "h6":
             context.pdf.style.font = context.pdf.style.font.bold
-            context.pdf.style.fontSize = context.configuration.headingSize(level: 6)
+            context.pdf.style.size = context.configuration.headingSize(level: 6)
 
         case "strong", "b":
             context.pdf.style.font = context.pdf.style.font.bold
@@ -185,46 +185,46 @@ extension WHATWG.HTML.Tag.Element {
         case "code", "kbd", "samp":
             context.pdf.style.font = .courier
 
-            context.pdf.style.fontSize = (context.pdf.style.fontSize) * 0.9
+            context.pdf.style.size = (context.pdf.style.size) * 0.9
 
         case "pre":
             context.pdf.style.font = .courier
-            context.pdf.style.fontSize = (context.pdf.style.fontSize) * 0.9
-            context.pdf.mode.preserveWhitespace = true
+            context.pdf.style.size = (context.pdf.style.size) * 0.9
+            context.pdf.mode.preformatted = true
 
         case "s", "strike", "del":
-            context.pdf.style.textMarkup = .strikeOut
+            context.pdf.style.markup = .strikeOut
 
         case "u", "ins":
-            context.pdf.style.textMarkup = .underline
+            context.pdf.style.markup = .underline
 
         case "mark":
-            context.pdf.style.textMarkup = .highlight(.rgb(red: 1.0, green: 1.0, blue: 0.0))
+            context.pdf.style.markup = .highlight(.rgb(red: 1.0, green: 1.0, blue: 0.0))
 
         case "sub":
-            let currentSize = context.pdf.style.fontSize
-            context.pdf.style.fontSize =
+            let currentSize = context.pdf.style.size
+            context.pdf.style.size =
                 currentSize * context.configuration.typography.sub.scale
 
-            context.pdf.style.verticalOffset -=
+            context.pdf.style.rise -=
                 (currentSize * context.configuration.typography.sub.offset).height
 
         case "sup":
-            let currentSize = context.pdf.style.fontSize
-            context.pdf.style.fontSize =
+            let currentSize = context.pdf.style.size
+            context.pdf.style.size =
                 currentSize * context.configuration.typography.sup.scale
 
-            context.pdf.style.verticalOffset +=
+            context.pdf.style.rise +=
                 (currentSize * context.configuration.typography.sup.offset).height
 
         case "small":
-            let currentSize = context.pdf.style.fontSize
-            context.pdf.style.fontSize =
+            let currentSize = context.pdf.style.size
+            context.pdf.style.size =
                 currentSize * context.configuration.typography.small
 
         case "a":
             context.pdf.style.color = .blue
-            context.pdf.style.textMarkup = .underline
+            context.pdf.style.markup = .underline
 
         case "blockquote", "dd":
             let indent = context.configuration.indent.blockquote
@@ -290,7 +290,7 @@ extension WHATWG.HTML.Tag.Element {
         tagName == "ol" || tagName == "ul"
     }
 
-    static func listType(for tagName: String) -> ISO.`32000`.Context.List.Kind? {
+    static func listType(for tagName: String) -> PDF.Render.List? {
         switch tagName {
         case "ol": return .ordered(startNumber: 1)
         case "ul": return .unordered
