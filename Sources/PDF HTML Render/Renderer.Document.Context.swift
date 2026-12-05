@@ -1,4 +1,4 @@
-import HTML_Rendering_Core
+import HTML_Render
 import Layout
 import Ownership
 import PDF_Render

@@ -1,4 +1,4 @@
-import HTML_Rendering_Core
+import HTML_Render
 import PDF_Render
 
 extension WHATWG.HTML.Tag.Element {
@@ -140,7 +140,7 @@ extension WHATWG.HTML.Tag.Element {
         let insetX = borderWidth.width / 2
         let insetY = borderWidth.height / 2
         context.pdf.emit.rectangle(
-            bounds.insetBy(dx: insetX, dy: insetY),
+            bounds.inset(dx: insetX, dy: insetY),
             fill: color,
             stroke: nil
         )

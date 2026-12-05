@@ -54,6 +54,6 @@ extension PDF_HTML_Render.Context.Table.Cell {
     }
 
     var content: ISO.`32000`.UserSpace.Rectangle {
-        bounds.insetBy(dx: table._cellPadding.width, dy: table._cellPadding.height)
+        bounds.inset(dx: table._cellPadding.width, dy: table._cellPadding.height)
     }
 }

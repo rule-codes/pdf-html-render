@@ -1,5 +1,5 @@
 import Dictionary
-import HTML_Rendering_Core
+import HTML_Render
 import Layout
 import PDF_Render
 import Renderer

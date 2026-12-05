@@ -1,14 +1,14 @@
-import HTML_Rendering_Core
+import HTML_Render
 import ISO_32000
 import PDF_Render
 
 extension ISO.`32000`.Document {
 
     /// Renders `html` into a document, with an outline when `configuration.outline` asks for one.
-    public init<H: HTML_Rendering_Core::WHATWG.HTML.View>(
+    public init<H: HTML_Render::WHATWG.HTML.View>(
         info: ISO.`32000`.Document.Info? = nil,
         configuration: PDF_HTML_Render.Configuration = .init(),
-        @HTML_Rendering_Core::WHATWG.HTML.Builder _ html: () -> H
+        @HTML_Render::WHATWG.HTML.Builder _ html: () -> H
     ) throws(PDF.Render.Text.Error) {
         let viewer: ISO.`32000`.Viewer? = configuration.viewer == .init() ? nil : configuration.viewer
 
@@ -31,7 +31,7 @@ extension ISO.`32000`.Document {
                     yPosition: heading.y
                 )
             },
-            openToLevel: Int(outline.expanded.rawValue),
+            openToLevel: outline.expanded,
             color: outline.color,
             flags: outline.flags
         )

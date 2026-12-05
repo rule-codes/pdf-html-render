@@ -1,7 +1,7 @@
 import Binary
 import Byte
 import Foundation
-import HTML_Rendering
+import HTML_Render
 import PDF_Render
 import Testing
 

@@ -26,6 +26,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/css", branch: "main"),
         .package(url: "https://github.com/rule-codes/css-html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(
@@ -72,13 +73,14 @@ let package = Package(
         .target(
             name: "PDF HTML Render",
             dependencies: [
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "PDF Render", package: "pdf-render"),
-                .product(name: "Copy on Write Macro", package: "copy-on-write"),
+                .product(name: "Copy on Write", package: "copy-on-write"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "ISO 32000", package: "iso-32000"),
+                .product(name: "IEC 61966", package: "iec-61966"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "W3C CSS Fonts", package: "w3c-css"),
                 .product(name: "W3C CSS Text", package: "w3c-css"),
@@ -89,7 +91,6 @@ let package = Package(
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Dictionary", package: "dictionary"),
                 .product(name: "Dictionary Ordered", package: "dictionary"),
-                .product(name: "Dictionary Ordered Core", package: "dictionary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Stack", package: "stack"),
                 .product(name: "Property", package: "property"),
@@ -110,7 +111,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .target(name: "PDF HTML Render"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Binary", package: "binary"),
             ]

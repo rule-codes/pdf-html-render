@@ -3,11 +3,10 @@ import Buffer_Linear
 import Buffer_Ring
 import Buffer_Sharing
 import Byte
-import Copy_on_Write_Macro
+import Copy_on_Write
 import Dictionary
 import Dictionary_Ordered
-import Dictionary_Ordered_Core
-import HTML_Rendering_Core
+import HTML_Render
 import Hash_Table_Indexed
 import Layout
 import Memory
