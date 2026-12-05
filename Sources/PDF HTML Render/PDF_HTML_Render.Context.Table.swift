@@ -68,9 +68,9 @@ extension PDF_HTML_Render.Context {
 
         var verticalLineSkips: [Int: [(start: Int, end: Int)]] = [:]
 
-        var currentRowMaxAscent: ISO.`32000`.UserSpace.Height = .init(0)
+        var currentRowMaxAscent: ISO.`32000`.UserSpace.Height = .quantized(0)
 
-        var currentRowMaxDescent: ISO.`32000`.UserSpace.Height = .init(0)
+        var currentRowMaxDescent: ISO.`32000`.UserSpace.Height = .quantized(0)
 
         var currentFragmentStartY: ISO.`32000`.UserSpace.Y = ISO.`32000`.UserSpace.Y(0)
 

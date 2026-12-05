@@ -8,7 +8,7 @@ extension PDF_HTML_Render.Context.Table {
         let colspan: Int
         let rowspan: Int
         let isHeader: Bool
-        let textAlignment: Horizontal.Alignment
+        let textAlignment: Direction::Direction.Horizontal.Alignment
 
         let pendingBorderTop: PDF_HTML_Render.Context.Element.Scope.Side?
         let pendingBorderRight: PDF_HTML_Render.Context.Element.Scope.Side?
@@ -20,7 +20,7 @@ extension PDF_HTML_Render.Context.Table {
             colspan: Int,
             rowspan: Int,
             isHeader: Bool,
-            textAlignment: Horizontal.Alignment,
+            textAlignment: Direction::Direction.Horizontal.Alignment,
             pendingBorderTop: PDF_HTML_Render.Context.Element.Scope.Side? = nil,
             pendingBorderRight: PDF_HTML_Render.Context.Element.Scope.Side? = nil,
             pendingBorderBottom: PDF_HTML_Render.Context.Element.Scope.Side? = nil,

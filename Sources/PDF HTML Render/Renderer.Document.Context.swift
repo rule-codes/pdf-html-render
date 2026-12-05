@@ -202,7 +202,7 @@ extension Renderer.Document.Context {
                 },
                 check: { minimumRequired in
                     resolveSpeculative(
-                        minimumRequired: ISO.`32000`.UserSpace.Height(Double(minimumRequired))
+                        minimumRequired: ISO.`32000`.UserSpace.Height.quantized(Double(minimumRequired))
                     )
                 }
             )

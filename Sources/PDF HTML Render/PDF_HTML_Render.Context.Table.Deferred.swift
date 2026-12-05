@@ -14,6 +14,6 @@ extension PDF_HTML_Render.Context.Table {
         let content: Content
         let savedStyle: PDF.Render.Style
         let text: String
-        let textAlignment: Horizontal.Alignment
+        let textAlignment: Direction::Direction.Horizontal.Alignment
     }
 }

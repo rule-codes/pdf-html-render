@@ -11,9 +11,9 @@ extension PDF_HTML_Render.Configuration {
         public var figure: ISO.`32000`.UserSpace.Width
 
         public init(
-            list: ISO.`32000`.UserSpace.Width = .init(30),
-            blockquote: ISO.`32000`.UserSpace.Width = .init(30),
-            figure: ISO.`32000`.UserSpace.Width = .init(40)
+            list: ISO.`32000`.UserSpace.Width = .quantized(30),
+            blockquote: ISO.`32000`.UserSpace.Width = .quantized(30),
+            figure: ISO.`32000`.UserSpace.Width = .quantized(40)
         ) {
             self.list = list
             self.blockquote = blockquote

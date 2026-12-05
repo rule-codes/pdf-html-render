@@ -1,19 +1,16 @@
 import Buffer
 import Buffer_Linear
 import Buffer_Ring
-import Buffer_Shared
+import Buffer_Sharing
 import Byte
 import Copy_on_Write_Macro
 import Dictionary
 import Dictionary_Ordered
 import Dictionary_Ordered_Core
 import HTML_Rendering_Core
-import Hash_Indexed_Primitive
+import Hash_Table_Indexed
 import Layout
 import Memory
-import Memory_Allocator
-import Memory_Allocator_Pool
-import Memory_Pool
 import PDF_Render
 import Renderer
 import Renderer_Document
@@ -46,7 +43,7 @@ extension PDF_HTML_Render {
 
         var link: Link = .init()
 
-        var pendingBottomMargin: ISO.`32000`.UserSpace.Height = .init(0)
+        var pendingBottomMargin: ISO.`32000`.UserSpace.Height = .quantized(0)
 
         var avoidPageBreakAfter: Bool = false
         var forcePageBreakAfter: Bool = false
@@ -92,7 +89,7 @@ extension PDF_HTML_Render.Context {
 
         let collapsedMargin = max(pendingBottomMargin, topMargin)
 
-        if collapsedMargin > .init(0) {
+        if collapsedMargin > .quantized(0) {
             pdf.advance(collapsedMargin)
         }
 
@@ -100,7 +97,7 @@ extension PDF_HTML_Render.Context {
     }
 
     mutating func resetMarginCollapsing() {
-        pendingBottomMargin = .init(0)
+        pendingBottomMargin = .quantized(0)
     }
 }
 
@@ -301,8 +298,8 @@ extension PDF_HTML_Render.Context {
                     of: [Byte(UInt8.ascii.space)],
                     atSize: pdf.style.size
                 )
-                var maxToken: ISO.`32000`.UserSpace.Width = .init(0)
-                var lineWidth: ISO.`32000`.UserSpace.Width = .init(0)
+                var maxToken: ISO.`32000`.UserSpace.Width = .quantized(0)
+                var lineWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
                 for run in runs {
                     var tokenStart = 0
                     for (i, byte) in run.bytes.enumerated() {
@@ -369,7 +366,7 @@ extension PDF_HTML_Render.Context {
                 if lw > recording.currentCellMaxWidth {
                     recording.currentCellMaxWidth = lw
                 }
-                recording.currentLineWidth = .init(0)
+                recording.currentLineWidth = .quantized(0)
             }
             table?.recording = recording
             return
@@ -391,7 +388,7 @@ extension PDF_HTML_Render.Context {
             from: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
             to: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
             color: .gray(0.5),
-            width: .init(1)
+            width: .quantized(1)
         )
         pdf.advance(spacing)
     }
@@ -731,9 +728,9 @@ extension PDF_HTML_Render.Context {
                         )
                     }
                     recording.currentCellColumn = columnIdx
-                    recording.currentCellMinWidth = .init(0)
-                    recording.currentCellMaxWidth = .init(0)
-                    recording.currentLineWidth = .init(0)
+                    recording.currentCellMinWidth = .quantized(0)
+                    recording.currentCellMaxWidth = .quantized(0)
+                    recording.currentLineWidth = .quantized(0)
                     recording.currentCellPadding =
                         recording.pendingCellHorizontalPadding
                     recording.pendingCellHorizontalPadding = 0
@@ -747,7 +744,7 @@ extension PDF_HTML_Render.Context {
                     if lw > recording.currentCellMaxWidth {
                         recording.currentCellMaxWidth = lw
                     }
-                    recording.currentLineWidth = .init(0)
+                    recording.currentLineWidth = .quantized(0)
                 }
                 recording.elementDepth += 1
             }
@@ -871,7 +868,7 @@ extension PDF_HTML_Render.Context {
                     baseFontSize: context.configuration.text.size
                 ).height
 
-                if marginTop > .init(0) || marginBottom > .init(0) {
+                if marginTop > .quantized(0) || marginBottom > .quantized(0) {
                     context.applyCollapsedMargin(top: marginTop, bottom: marginBottom)
                 }
             }
@@ -909,17 +906,17 @@ extension PDF_HTML_Render.Context {
                     if lw > recording.currentCellMaxWidth {
                         recording.currentCellMaxWidth = lw
                     }
-                    recording.currentLineWidth = .init(0)
+                    recording.currentLineWidth = .quantized(0)
 
                     let pad = recording.currentCellPadding
                     if pad > 0 {
                         recording.currentCellMaxWidth +=
-                            ISO.`32000`.UserSpace.Width(pad)
+                            ISO.`32000`.UserSpace.Width.quantized(pad)
                         recording.currentCellMinWidth +=
-                            ISO.`32000`.UserSpace.Width(pad)
+                            ISO.`32000`.UserSpace.Width.quantized(pad)
                     }
-                    let prevMin = recording.columnMinContentWidths[col] ?? .init(0)
-                    let prevMax = recording.columnMaxContentWidths[col] ?? .init(0)
+                    let prevMin = recording.columnMinContentWidths[col] ?? .quantized(0)
+                    let prevMax = recording.columnMaxContentWidths[col] ?? .quantized(0)
                     if recording.currentCellMinWidth > prevMin {
                         recording.columnMinContentWidths[col] =
                             recording.currentCellMinWidth
@@ -1078,7 +1075,7 @@ extension PDF_HTML_Render.Context {
                 from: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.llx, y: layoutBox.lly),
                 to: ISO.`32000`.UserSpace.Coordinate(x: layoutBox.urx, y: layoutBox.lly),
                 color: .gray(0.5),
-                width: .init(1)
+                width: .quantized(1)
             )
             context.pdf.advance(spacing)
 
@@ -1231,7 +1228,7 @@ extension PDF_HTML_Render.Context {
                 let indent = context.configuration.indent.list
                 context.pdf.layout.box.llx += indent
                 let savedPendingMargin = context.pendingBottomMargin
-                context.pendingBottomMargin = .init(0)
+                context.pendingBottomMargin = .quantized(0)
 
                 if let last = context.elementStack.popLast() {
                     context.elementStack.append(
@@ -1454,7 +1451,7 @@ extension PDF_HTML_Render.Context {
             }
             if rawSum > 0 && rawSum <= totalWidth.underlying {
                 for raw in rawWidths {
-                    columnWidths.append(.init(raw))
+                    columnWidths.append(.quantized(raw))
                 }
             } else {
                 for raw in rawWidths {
@@ -1492,7 +1489,7 @@ extension PDF_HTML_Render.Context {
         tableCtx.spans.preallocate(rows: 64, columns: recording.columnCount)
 
         tableCtx.currentColumn = 0
-        tableCtx.maxCellHeightInCurrentRow = .init(0)
+        tableCtx.maxCellHeightInCurrentRow = .quantized(0)
         tableCtx.pendingCellBorders = []
         context.table = tableCtx
 
@@ -1702,7 +1699,7 @@ extension PDF_HTML_Render.Context {
                 (context.pdf.layout.box.lly - tableCtx.bounds.lly)
                 .retag(Space::Space.Extent.Y<UserSpace>.self) + tableCtx.cell.padding.height
         } else {
-            cellContentHeight = .init(0)
+            cellContentHeight = .quantized(0)
         }
 
         context.with(\.table) { tc in

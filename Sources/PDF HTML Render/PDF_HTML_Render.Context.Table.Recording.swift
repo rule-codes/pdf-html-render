@@ -30,11 +30,11 @@ extension PDF_HTML_Render.Context.Table {
         var topLevelRowIndex: Int = 0
 
         var currentCellColumn: Int? = nil
-        var currentCellMinWidth: ISO.`32000`.UserSpace.Width = .init(0)
-        var currentCellMaxWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var currentCellMinWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
+        var currentCellMaxWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
 
         var currentCellPadding: Double = 0
 
-        var currentLineWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var currentLineWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
     }
 }

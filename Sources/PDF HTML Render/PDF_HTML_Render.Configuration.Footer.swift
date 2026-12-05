@@ -7,7 +7,7 @@ extension PDF_HTML_Render.Configuration {
         public var height: ISO.`32000`.UserSpace.Height
 
         public init(
-            height: ISO.`32000`.UserSpace.Height = .init(0)
+            height: ISO.`32000`.UserSpace.Height = .quantized(0)
         ) {
             self.height = height
         }
