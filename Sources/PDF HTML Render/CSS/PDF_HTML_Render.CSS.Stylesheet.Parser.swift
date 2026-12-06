@@ -25,6 +25,7 @@ extension PDF_HTML_Render.CSS.Stylesheet.Parser {
 
     private mutating func parseStylesheet() -> PDF_HTML_Render.CSS.Stylesheet {
         var rules: [PDF_HTML_Render.CSS.Rule] = []
+        rules.reserveCapacity(input.count { $0 == "}" })
         skipNoise()
         while index < input.count {
             if peek() == "@" {
@@ -177,6 +178,7 @@ extension PDF_HTML_Render.CSS.Stylesheet.Parser {
 
     private mutating func parseDeclarations() -> [PDF_HTML_Render.CSS.Declaration] {
         var decls: [PDF_HTML_Render.CSS.Declaration] = []
+        decls.reserveCapacity(input[index...].prefix { $0 != "}" }.count { $0 == ";" } + 1)
         skipNoise()
         while index < input.count, peek() != "}" {
             if let decl = parseDeclaration() {

@@ -59,6 +59,7 @@ extension PDF_HTML_Render {
         let pageSectionTitles = pass1State.value.section.pageTitles
 
         var finalPages: [ISO.`32000`.Page] = []
+        finalPages.reserveCapacity(totalPages)
 
         for pageNumber in 1...totalPages {
             let pageInfo = Page.Info(

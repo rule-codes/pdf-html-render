@@ -1423,64 +1423,42 @@ extension PDF_HTML_Render.Context {
         let totalWidth = tableCtx.bounds.width
         let uniformPercentHint = 100.0 / Double(n)
 
-        var measuredSum = 0.0
-        var measuredCount = 0
-        (0..<n).forEach { i in
-            if let m = recording.columnMaxContentWidths[i], m.underlying > 0 {
-                measuredSum += m.underlying
-                measuredCount += 1
-            }
-        }
-        let avgMeasured = measuredCount > 0 ? measuredSum / Double(measuredCount) : 0.0
+        let columns = 0..<n
+        let measuredWidths = columns.compactMap { column in
+            recording.columnMaxContentWidths[column]?.underlying
+        }.filter { $0 > 0 }
+        let measuredCount = measuredWidths.count
+        let avgMeasured =
+            measuredCount > 0 ? measuredWidths.reduce(0, +) / Double(measuredCount) : 0.0
 
         let hasPercentHints = !recording.columnWidthWeights.isEmpty
         let useShrinkToFit =
             !tableCtx.hasExplicitWidth
             && !hasPercentHints
             && measuredCount > 0
-        var columnWidths: [ISO.`32000`.UserSpace.Width] = []
-        columnWidths.reserveCapacity(n)
-        if useShrinkToFit {
-            var rawWidths: [Double] = []
-            var rawSum = 0.0
-            (0..<n).forEach { i in
-                let raw = recording.columnMaxContentWidths[i]?.underlying ?? avgMeasured
-                rawWidths.append(raw)
-                rawSum += raw
-            }
-            if rawSum > 0 && rawSum <= totalWidth.underlying {
-                for raw in rawWidths {
-                    columnWidths.append(.quantized(raw))
+        let rawWidths: [Double] =
+            if useShrinkToFit {
+                columns.map { column in
+                    recording.columnMaxContentWidths[column]?.underlying ?? avgMeasured
                 }
             } else {
-                for raw in rawWidths {
-                    let w = totalWidth * Scale::Scale(raw / max(rawSum, .ulpOfOne))
-                    columnWidths.append(w)
+                columns.map { column in
+                    let pct = recording.columnWidthWeights[column] ?? uniformPercentHint
+                    let measured = recording.columnMaxContentWidths[column]?.underlying ?? 0
+                    let content = measured > 0 ? measured : avgMeasured
+                    return pct + content
                 }
             }
-        } else {
+        let rawSum = rawWidths.reduce(0, +)
+        let fitsAsMeasured = useShrinkToFit && rawSum > 0 && rawSum <= totalWidth.underlying
+        var columnWidths: [ISO.`32000`.UserSpace.Width] =
+            fitsAsMeasured
+            ? rawWidths.map { .quantized($0) }
+            : rawWidths.map { raw in totalWidth * Scale::Scale(raw / max(rawSum, .ulpOfOne)) }
 
-            var weights: [Double] = []
-            weights.reserveCapacity(n)
-            var weightSum = 0.0
-            (0..<n).forEach { i in
-                let pct = recording.columnWidthWeights[i] ?? uniformPercentHint
-                let measured = recording.columnMaxContentWidths[i]?.underlying ?? 0
-                let content = measured > 0 ? measured : avgMeasured
-                let w = pct + content
-                weights.append(w)
-                weightSum += w
-            }
-            (0..<n).forEach { i in
-                let w =
-                    totalWidth * Scale::Scale(weights[i] / max(weightSum, .ulpOfOne))
-                columnWidths.append(w)
-            }
-        }
-
-        (0..<n).forEach { i in
-            if let minC = recording.columnMinContentWidths[i], columnWidths[i] < minC {
-                columnWidths[i] = minC
+        for column in columnWidths.indices {
+            if let minC = recording.columnMinContentWidths[column], columnWidths[column] < minC {
+                columnWidths[column] = minC
             }
         }
         tableCtx.columnWidths = columnWidths
@@ -1651,7 +1629,7 @@ extension PDF_HTML_Render.Context {
         let currentRow = tableCtx.totalRowsRendered
         let borderColor = tableCtx.borderColor
         let borderWidth = tableCtx.borderWidth.width
-        (0..<tableCtx.columnCount).forEach { col in
+        for col in tableCtx.columnWidths.indices {
             if let span = tableCtx.spans.span(atRow: currentRow, column: col),
                 col == span.originColumn
             {

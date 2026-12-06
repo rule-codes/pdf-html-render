@@ -48,6 +48,7 @@ internal func parseBorderShorthand(
 
 private func tokenizeBorderShorthand(_ value: String) -> [String] {
     var result: [String] = []
+    result.reserveCapacity(value.count { $0.isWhitespace } + 1)
     var current = ""
     var depth = 0
     for ch in value {

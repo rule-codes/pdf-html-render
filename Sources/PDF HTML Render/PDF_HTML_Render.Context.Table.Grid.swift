@@ -47,7 +47,7 @@ extension PDF_HTML_Render.Context.Table.Grid {
             }
         }
 
-        (originRow..<requiredRows).forEach { r in
+        for r in grid[originRow..<requiredRows].indices {
 
             if grid[r].count < columnCount {
                 grid[r].append(
@@ -55,12 +55,9 @@ extension PDF_HTML_Render.Context.Table.Grid {
                 )
             }
 
-            (originColumn..<(originColumn + colspan)).forEach { c in
-
-                if r == originRow && c == originColumn { return }
-                if c < grid[r].count {
-                    grid[r][c] = span
-                }
+            let columns = grid[r].indices.clamped(to: originColumn..<(originColumn + colspan))
+            for c in columns where !(r == originRow && c == originColumn) {
+                grid[r][c] = span
             }
         }
     }
