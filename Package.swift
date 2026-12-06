@@ -68,6 +68,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
+        .package(url: "https://github.com/rule-codes/space", branch: "main"),
+        .package(url: "https://github.com/rule-codes/geometry", branch: "main"),
     ],
     targets: [
         .target(
@@ -104,6 +106,9 @@ let package = Package(
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Store", package: "store"),
+                .product(name: "Space", package: "space"),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "Renderer", package: "renderer"),
             ]
         ),
         .testTarget(
@@ -114,6 +119,10 @@ let package = Package(
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Binary", package: "binary"),
+                .product(name: "CSS", package: "css"),
+                .product(name: "PDF Render", package: "pdf-render"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Renderer", package: "renderer"),
             ]
         ),
     ],
