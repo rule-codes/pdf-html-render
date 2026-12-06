@@ -1674,7 +1674,7 @@ extension PDF_HTML_Render.Context {
         if let tableCtx = context.table {
             cellContentHeight =
                 (context.pdf.layout.box.lly - tableCtx.bounds.lly)
-                .retag(Space::Space.Extent.Y<UserSpace>.self) + tableCtx.cell.padding.height
+                .retag(Space::Space.Extent.Y<ISO.`32000`.Space>.self) + tableCtx.cell.padding.height
         } else {
             cellContentHeight = .quantized(0)
         }
