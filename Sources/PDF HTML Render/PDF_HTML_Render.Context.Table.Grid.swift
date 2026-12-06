@@ -55,8 +55,8 @@ extension PDF_HTML_Render.Context.Table.Grid {
                 )
             }
 
-            let columns = grid[r].indices.clamped(to: originColumn..<(originColumn + colspan))
-            for c in columns where !(r == originRow && c == originColumn) {
+            let spanned = originColumn..<(originColumn + colspan)
+            for c in grid[r].indices where spanned.contains(c) && !(r == originRow && c == originColumn) {
                 grid[r][c] = span
             }
         }
