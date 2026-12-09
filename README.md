@@ -1,6 +1,6 @@
 # pdf-html-render
 
-Use this package when you write a PDF's content as HTML views and want it laid out on paged media. Build a `` ISO.`32000`.Document `` from HTML with `` ISO.`32000`.Document.init(info:configuration:_:) ``, or use `PDF_HTML_Render.pages(configuration:content:header:footer:)` when every page needs a header or footer that knows its page number. `PDF_HTML_Render.render(configuration:html:)` also returns the headings and named destinations it found. Tune paper, margins, text, tables, the outline and viewer preferences through `PDF_HTML_Render.Configuration`. If you also want Markdown input and file output, use swift-pdf. If you lay out pages with `` ISO.`32000`.View `` rather than HTML, use swift-pdf-render.
+Use this package when you write a PDF's content as HTML views and want it laid out on paged media. Build a `` ISO.`32000`.Document `` from HTML with `` ISO.`32000`.Document.init(info:configuration:_:) ``, or use `PDF_HTML_Render.pages(configuration:content:header:footer:)` when every page needs a header or footer that knows its page number. `PDF_HTML_Render.render(configuration:html:)` also returns the headings and named destinations it found. Tune paper, margins, text, tables, the outline and viewer preferences through `PDF_HTML_Render.Configuration`. If you also want Markdown input and file output, use pdf. If you lay out pages with `` ISO.`32000`.View `` rather than HTML, use pdf-render.
 
 ## Laws
 
