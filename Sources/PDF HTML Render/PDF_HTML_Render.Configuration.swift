@@ -6,7 +6,7 @@ import Space
 
 extension PDF_HTML_Render {
 
-    public struct Configuration: Sendable {
+    @frozen public struct Configuration: Sendable {
 
         public var paper: ISO.`32000`.UserSpace.Rectangle
 
@@ -28,12 +28,10 @@ extension PDF_HTML_Render {
 
         public var indent: Indent
 
-        /// The space between inline boxes set side by side, in ems.
         public var gap: Scale::Scale<1, Double>
 
         public var table: Table
 
-        /// The outline to build from the headings; nil builds none.
         public var outline: Outline?
 
         public var viewer: ISO.`32000`.Viewer
@@ -74,7 +72,6 @@ extension PDF_HTML_Render {
 
 extension PDF_HTML_Render.Configuration {
 
-    /// The page area inside the margins.
     public var content: ISO.`32000`.UserSpace.Rectangle {
         ISO.`32000`.UserSpace.Rectangle(
             x: .zero + ISO.`32000`.UserSpace.Width(_unchecked: margins.leading),

@@ -1,15 +1,11 @@
 extension PDF_HTML_Render.Page {
 
-    /// What a page header or footer can show about the page it is drawn on.
-    public struct Info: Sendable {
+    @frozen public struct Info: Sendable {
 
-        /// The page, counted from 1.
         public let number: Int
 
-        /// How many pages the document has.
         public let count: Int
 
-        /// The text of the last level 1 to 3 heading that starts on this page; nil on a page without one.
         public let section: String?
 
         public let title: String?

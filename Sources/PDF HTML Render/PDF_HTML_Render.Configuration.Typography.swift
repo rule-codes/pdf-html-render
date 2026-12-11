@@ -2,14 +2,12 @@ import Space
 
 extension PDF_HTML_Render.Configuration {
 
-    /// How `<sub>`, `<sup>` and `<small>` text is set.
-    public struct Typography: Sendable, Equatable {
+    @frozen public struct Typography: Sendable, Equatable {
 
         public var sub: PDF_HTML_Render.Configuration.Script
 
         public var sup: PDF_HTML_Render.Configuration.Script
 
-        /// The size of `<small>` text as a fraction of the surrounding text.
         public var small: Scale::Scale<1, Double>
 
         public init(

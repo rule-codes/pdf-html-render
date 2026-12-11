@@ -4,8 +4,7 @@ import PDF_Render
 import Renderer
 import Renderer_Document
 
-/// Renders HTML views, styled with CSS, into ISO 32000 (PDF) pages.
-public enum PDF_HTML_Render {}
+@frozen public enum PDF_HTML_Render {}
 
 extension PDF_HTML_Render {
 

@@ -2,7 +2,7 @@ import ISO_32000
 
 extension PDF_HTML_Render.Configuration {
 
-    public struct Footer: Sendable, Equatable {
+    @frozen public struct Footer: Sendable, Equatable {
 
         public var height: ISO.`32000`.UserSpace.Height
 

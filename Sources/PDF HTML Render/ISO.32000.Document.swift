@@ -4,7 +4,6 @@ import PDF_Render
 
 extension ISO.`32000`.Document {
 
-    /// Renders `html` into a document, with an outline when `configuration.outline` asks for one.
     public init<H: HTML_Render::WHATWG.HTML.View>(
         info: ISO.`32000`.Document.Info? = nil,
         configuration: PDF_HTML_Render.Configuration = .init(),

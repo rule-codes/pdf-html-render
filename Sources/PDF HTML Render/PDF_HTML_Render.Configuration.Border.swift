@@ -3,8 +3,7 @@ import PDF_Render
 
 extension PDF_HTML_Render.Configuration {
 
-    /// The stroke drawn around a table and its cells.
-    public struct Border: Sendable, Equatable {
+    @frozen public struct Border: Sendable, Equatable {
 
         public var color: ISO.`32000`.Color
 

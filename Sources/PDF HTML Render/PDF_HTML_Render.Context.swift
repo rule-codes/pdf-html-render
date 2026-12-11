@@ -50,9 +50,6 @@ extension PDF_HTML_Render {
 
         var speculativeSnapshot: PDF_HTML_Render.Context?
 
-        /// The characters met so far that no built-in encoding holds, once each in order.
-        /// The renderer's text callbacks cannot throw, so they are held here and thrown
-        /// when the pages are taken.
         var unencodable: [Unicode.Scalar] = []
 
         var speculativeActions: [Renderer::Renderer.Document.Action]?
@@ -1755,7 +1752,6 @@ extension PDF_HTML_Render.Context {
 
 extension PDF_HTML_Render.Context {
 
-    /// Holds the characters of a text the renderer could not encode, for the pages to throw.
     mutating func refuse(_ error: PDF.Render.Text.Error) {
         switch error {
         case .unencodable(let scalars):
@@ -1765,7 +1761,6 @@ extension PDF_HTML_Render.Context {
         }
     }
 
-    /// Throws for the characters held by ``refuse(_:)``.
     func check() throws(PDF.Render.Text.Error) {
         guard unencodable.isEmpty else { throw .unencodable(unencodable) }
     }

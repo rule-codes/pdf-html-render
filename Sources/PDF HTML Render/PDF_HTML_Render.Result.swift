@@ -2,8 +2,7 @@ import PDF_Render
 
 extension PDF_HTML_Render {
 
-    /// The pages of a rendered document, with the headings and named destinations found while rendering it.
-    public struct Result: Sendable {
+    @frozen public struct Result: Sendable {
 
         public let pages: [ISO.`32000`.Page]
 

@@ -4,7 +4,6 @@ import Standard_Library_Extensions
 
 extension PDF_HTML_Render.CSS {
 
-    /// A border property for one side, set from the parts of a `border-<side>` shorthand.
     protocol Side: W3C.CSS.Property {
 
         static func applyParsedShorthand(

@@ -1,4 +1,4 @@
 extension PDF_HTML_Render {
 
-    public enum Page {}
+    @frozen public enum Page {}
 }

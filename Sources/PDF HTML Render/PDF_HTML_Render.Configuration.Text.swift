@@ -4,8 +4,7 @@ import W3C_CSS_Text
 
 extension PDF_HTML_Render.Configuration {
 
-    /// The text style a document starts from, before any CSS applies.
-    public struct Text: Sendable {
+    @frozen public struct Text: Sendable {
 
         public var font: ISO.`32000`.Font
 
@@ -13,7 +12,6 @@ extension PDF_HTML_Render.Configuration {
 
         public var color: ISO.`32000`.Color
 
-        /// The CSS `line-height` of body text.
         public var leading: W3C.CSS.LineHeight
 
         public init(

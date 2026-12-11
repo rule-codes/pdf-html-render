@@ -2,7 +2,7 @@ import ISO_32000
 
 extension PDF_HTML_Render.Configuration {
 
-    public struct Indent: Sendable, Equatable {
+    @frozen public struct Indent: Sendable, Equatable {
 
         public var list: ISO.`32000`.UserSpace.Width
 

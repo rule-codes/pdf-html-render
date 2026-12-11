@@ -7,10 +7,5 @@ extension PDF_HTML_Render.CSS {
         var property: String
 
         var value: String
-
-        init(property: String, value: String) {
-            self.property = property
-            self.value = value
-        }
     }
 }
