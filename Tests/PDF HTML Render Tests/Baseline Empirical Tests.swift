@@ -297,16 +297,16 @@ extension `BaselineEmpirical Tests` {
                     WHATWG.HTML.Table.Element {
                         WHATWG.HTML.TableRow.Element {
                             WHATWG.HTML.TableDataCell.Element {
-                                WHATWG.HTML.Tag.Element(tag: "b") { "LBOLD" }
-                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.B.Element { "LBOLD" }
+                                WHATWG.HTML.BR.Element()
                                 "L1"
-                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.BR.Element()
                                 "L2"
-                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.BR.Element()
                                 "L3"
-                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.BR.Element()
                                 "L4"
-                                WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                WHATWG.HTML.BR.Element()
                                 WHATWG.HTML.Table.Element {
                                     WHATWG.HTML.TableRow.Element {
                                         WHATWG.HTML.TableDataCell.Element { "" }
@@ -315,7 +315,7 @@ extension `BaselineEmpirical Tests` {
                                 }
                             }.css.verticalAlign(.top).width(.percent(100))
                             WHATWG.HTML.TableDataCell.Element {
-                                WHATWG.HTML.Tag.Element(tag: "h3") { "HEADING" }
+                                WHATWG.HTML.H3.Element { "HEADING" }
                             }.css.verticalAlign(.top)
                         }
                     }
@@ -460,7 +460,7 @@ extension `BaselineEmpirical Tests` {
                             WHATWG.HTML.TableDataCell.Element { "v28" }
                         }
                     }
-                    WHATWG.HTML.Tag.Element<Never>(tag: "hr")
+                    WHATWG.HTML.ThematicBreak.Element()
 
                     WHATWG.HTML.Table.Element {
                         WHATWG.HTML.TableRow.Element {
@@ -483,8 +483,8 @@ extension `BaselineEmpirical Tests` {
                             }
                         }
                     }.css.borderCollapse(.collapse)
-                    WHATWG.HTML.Tag.Element<Never>(tag: "br")
-                    WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                    WHATWG.HTML.BR.Element()
+                    WHATWG.HTML.BR.Element()
                     WHATWG.HTML.Paragraph.Element { "AFTER_PAYMENT_MARKER" }
                 }
             }
@@ -521,7 +521,7 @@ extension `BaselineEmpirical Tests` {
                             WHATWG.HTML.TableDataCell.Element { "LEFT" }
                                 .css.verticalAlign(.top).width(.percent(100))
                             WHATWG.HTML.TableDataCell.Element {
-                                WHATWG.HTML.Tag.Element(tag: "h3") { "RIGHT" }
+                                WHATWG.HTML.H3.Element { "RIGHT" }
                                     .css.margin(top: 0).margin(bottom: 0)
                                     .textAlign(.right)
                             }.css.verticalAlign(.top)
@@ -616,30 +616,30 @@ extension `BaselineEmpirical Tests` {
                             WHATWG.HTML.TableDataCell.Element {
                                 WHATWG.HTML.Table.Element {
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L1" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "L1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "alpha beta gamma delta" }
+                                            WHATWG.HTML.Small.Element { "alpha beta gamma delta" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L2" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "L2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "no-spaces-here" }
+                                            WHATWG.HTML.Small.Element { "no-spaces-here" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "L3" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "L3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "still-no-spaces" }
+                                            WHATWG.HTML.Small.Element { "still-no-spaces" }
                                         }
                                     }
                                 }
@@ -680,48 +680,48 @@ extension `BaselineEmpirical Tests` {
                                     WHATWG.HTML.TableRow.Element {
                                         WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Empty() }
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR1" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR2" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR3" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Small.Element { "ADDR1" }
+                                            WHATWG.HTML.BR.Element()
+                                            WHATWG.HTML.Small.Element { "ADDR2" }
+                                            WHATWG.HTML.BR.Element()
+                                            WHATWG.HTML.Small.Element { "ADDR3" }
+                                            WHATWG.HTML.BR.Element()
                                         }
                                     }
 
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M1" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "value one two three" }
+                                            WHATWG.HTML.Small.Element { "value one two three" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M2" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "nospaces-here" }
+                                            WHATWG.HTML.Small.Element { "nospaces-here" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M3" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "anothernospaces" }
+                                            WHATWG.HTML.Small.Element { "anothernospaces" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M4" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M4" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "fourthrow" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "fourthrow" } }
                                     }
                                 }
                                 .css.borderCollapse(.collapse)
@@ -763,51 +763,51 @@ extension `BaselineEmpirical Tests` {
                             WHATWG.HTML.TableDataCell.Element { "RECIPIENT" }
                                 .css.verticalAlign(.top).width(.percent(100))
                             WHATWG.HTML.TableDataCell.Element {
-                                WHATWG.HTML.Tag.Element(tag: "h3") { "SENDER_NAME" }
+                                WHATWG.HTML.H3.Element { "SENDER_NAME" }
                                     .css.margin(top: 0).margin(bottom: 0).textAlign(.right)
                                 WHATWG.HTML.Table.Element {
                                     WHATWG.HTML.TableRow.Element {
                                         WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Empty() }
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR1" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR2" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "ADDR3" }
-                                            WHATWG.HTML.Tag.Element<Never>(tag: "br")
+                                            WHATWG.HTML.Small.Element { "ADDR1" }
+                                            WHATWG.HTML.BR.Element()
+                                            WHATWG.HTML.Small.Element { "ADDR2" }
+                                            WHATWG.HTML.BR.Element()
+                                            WHATWG.HTML.Small.Element { "ADDR3" }
+                                            WHATWG.HTML.BR.Element()
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M1" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M1" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "v one two three" }
+                                            WHATWG.HTML.Small.Element { "v one two three" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M2" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M2" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "nospaces" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "nospaces" } }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M3" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M3" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
                                         WHATWG.HTML.TableDataCell.Element {
-                                            WHATWG.HTML.Tag.Element(tag: "small") { "anothernospaces" }
+                                            WHATWG.HTML.Small.Element { "anothernospaces" }
                                         }
                                     }
                                     WHATWG.HTML.TableRow.Element {
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "M4" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "M4" } }
                                             .css.textAlign(.right).verticalAlign(.top).padding(
                                                 right: .px(10)
                                             )
-                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Tag.Element(tag: "small") { "fourthrow" } }
+                                        WHATWG.HTML.TableDataCell.Element { WHATWG.HTML.Small.Element { "fourthrow" } }
                                     }
                                 }
                                 .css.borderCollapse(.collapse)
