@@ -26,4 +26,18 @@ struct `Unencodable Tests` {
         let pages = try PDF_HTML_Render.pages { "Café “quoted” ✈" }
         #expect(pages.count == 1)
     }
+
+    @Test
+    func `Table cell text with octets of 0x80 or more renders`() throws {
+        let pages = try PDF_HTML_Render.pages {
+            WHATWG.HTML.Table.Element {
+                WHATWG.HTML.TableBody.Element {
+                    WHATWG.HTML.TableRow.Element {
+                        WHATWG.HTML.TableDataCell.Element { "Café ÿ “quoted” naïve" }
+                    }
+                }
+            }
+        }
+        #expect(pages.count == 1)
+    }
 }

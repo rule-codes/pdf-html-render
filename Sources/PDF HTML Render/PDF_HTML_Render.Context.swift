@@ -299,7 +299,7 @@ extension PDF_HTML_Render.Context {
                 for run in runs {
                     var tokenStart = 0
                     for (i, byte) in run.bytes.enumerated() {
-                        if ASCII.Code(unchecked: byte).isWhitespace {
+                        if ASCII.Classification.isWhitespace(byte.underlying) {
                             if i > tokenStart {
                                 let tokenBytes = Array(run.bytes[tokenStart..<i])
                                 let w = run.font.winAnsi.width(of: tokenBytes, atSize: run.size)
